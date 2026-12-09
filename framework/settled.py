@@ -1,0 +1,146 @@
+"""Every settled line of the framework, as a guard. Run before any computation: `py -m framework.settled`.
+If a guard fails, nothing is computed until it is fixed. Add a guard for every new settled line.
+"""
+import inspect
+
+
+def _src(mod):
+    return inspect.getsource(mod)
+
+
+def guards():
+    from . import pylons, movement, weigh, measure
+    from .model import END
+    out = []
+
+    def g(name, f):
+        try:
+            ok = f()
+            out.append((name, bool(ok), ''))
+        except Exception as e:
+            out.append((name, False, f'{type(e).__name__}: {e}'))
+
+    # one kind of break
+    g('no special breaks', pylons.check_uniform)
+    g('relations: last three from span strength', pylons.check_relations)
+    # no history; an orphan has whatever depth it is
+    g('no history; orphans at their own depth', pylons.check_no_history)
+
+    # one rule for every relation: span AND foundation strength, 1/(s + 1)
+    def foundation():
+        s = pylons.Structure()
+        for _ in range(9):
+            s.step()                                  # ten places, one part
+        assert s.relations_held(foundation=False) == 24
+        assert s.relations_held() == 12, 'relations must stop where the foundation is too weak (steps 0 to 3 only)'
+        src = _src(weigh.Weigher.releases)
+        assert 'p in front' in src, 'the sides of a cut join only where it has a foundation (front part)'
+        return True
+    g('relations: span and foundation strength', foundation)
+
+    # 9.899 is per node, never a cap on a structure's depth
+    def per_node():
+        src = _src(pylons.parts)
+        assert 'min(depth, END)' not in src and 'min(best, END)' not in _src(pylons.actualisation_depth)
+        s = pylons.Structure()
+        for _ in range(9):
+            s.step()                                  # ten places
+        d = pylons.parts(s)[0][0]
+        assert d == 10.0, f'a ten-place structure read at {d}: 9.899 used as a structure-wide cap'
+        return True
+    g('9.899 is per node, not a cap', per_node)
+
+    # actualisation depth: from the top of the current earliest active pylon
+    def earliest_active():
+        s = pylons.Structure()
+        for _ in range(13):
+            s.step()                                  # 14 places: the top 4 are past 9.899 from the front
+        d = pylons.actualisation_depth(s)
+        assert d == 10.0, f'14 places: the earliest active pylon is 9 steps behind the front, depth 10; got {d}'
+        s2 = pylons.Structure(); [s2.step() for _ in range(4)]
+        assert pylons.actualisation_depth(s2) == 5.0
+        return True
+    g('actualisation depth: from the current earliest active pylon', earliest_active)
+
+    # the movement and its exact conversion
+    g('movement: shares are squares of amplitudes; 1836.152674', movement.check_movement)
+    g('weigher: weight read from the movement', weigh.check_weigher)
+
+    # light is purely the actualisation depth, read in the funnel of the deepest break
+    def light_by_depth():
+        src = _src(weigh.Weigher.light)
+        assert 'actualisation depth' in src and 'funnel depth' in src
+        return True
+    g('light is a function of the actualisation depth alone', light_by_depth)
+
+    # every light reading goes through the movement's curve
+    def light_through_movement():
+        from . import light_tests
+        src = _src(light_tests.light_curve)
+        assert 'actualisation_depth(structure)' in src, 'the light curve must read the actualisation depth'
+        body = src.split('"""', 2)[2]
+        for bad in ('shares(', 'amplitudes(', 'TWIST', 'relations_held'):
+            assert bad not in body, f'the light curve reads something besides the actualisation depth: {bad}'
+        return True
+    g('light: the sine curve read at the actualisation depth, nothing else', light_through_movement)
+
+    # weight is node count through depth, the nodes with their lean and turn
+    def weight_through_depth():
+        src = _src(weigh.Weigher.weight_of_nodes)
+        assert 'actualisation_depth(structure)' in src, 'weight must use the actualisation depth'
+        assert 'W / x' not in src, 'weight must not use W / x as its depth'
+        assert 'structure.turns' in src, 'weight must include the held turns (the extras) already in the classes'
+        from .pylons import build_atom
+        st = build_atom(26, 4, 'b')                     # x 26, four held turns
+        got = weigh.Weigher().weight_of_nodes(st, lambda n, d: (0.0, 0.0, 0.0), 'per')
+        want = sum(len(n) ** 2 / d for d, n in pylons.parts(st)) + st.turns
+        assert abs(got - want) < 1e-9, 'weight must read every part (orphans) at its own depth, plus the held turns'
+        try:
+            weigh.Weigher().weight_of_nodes(__import__('framework.pylons', fromlist=['build']).build(6)); return False
+        except weigh.NotDerived:
+            return True
+    g('weight: actualised nodes through the actualisation depth, with lean and turn', weight_through_depth)
+
+    # one weigher uses every derived piece
+    def every_piece_used():
+        src = _src(weigh.shortfall)
+        for piece in ('holds(', 'relations_held(', 'nine_step_lost(', 'join_light_per_act_ref(', 's_he4'):
+            assert piece in src, f'a derived piece is not used by the shortfall: {piece}'
+        assert 'lack_against_breaks' in src, 'the instantiation (electron share) must be named'
+        return True
+    g('the shortfall uses every derived piece', every_piece_used)
+
+    # the derived weight runs through the classes only
+    def derived_through_classes():
+        from . import derived_weight
+        body = _src(derived_weight.run)
+        for need in ('configuration_of(', 'w.mass_released(', 'mass_in_electrons(', 'lasting_forms('):
+            assert need in body, f'derived weight bypasses a class: {need}'
+        for bad in ('lambda', 'cos(', 'ME_U', 'csv'):
+            assert bad not in body, f'derived weight computes something inline: {bad}'
+        src_w = _src(weigh.Weigher.lean_turn_of_node)
+        assert 'radius()' in src_w and 'TWIST' in src_w, 'each node leans and turns as the break alone'
+        return True
+    g('the derived weight goes through the classes only', derived_through_classes)
+
+    # the releases take their relations from the classes
+    def releases_use_relations():
+        src = _src(weigh.Weigher.releases)
+        assert 'relations_held()' in src, 'the releases must take every relation that holds from the classes'
+        return True
+    g('the releases use every relation that holds', releases_use_relations)
+
+    # hydrogen: not an atom, a unit (the break described alone); the act yardstick has no hydrogen in it
+    g('measure: act yardstick without hydrogen', measure.check_no_hydrogen)
+    return out
+
+
+def main():
+    res = guards()
+    for name, ok, msg in res:
+        print(f'{"ok  " if ok else "FAIL"} {name} {msg}')
+    print('ALL SETTLED LINES HOLD' if all(ok for _, ok, _ in res) else 'STOP: a settled line is broken')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,99 @@
+"""The exact numbers, each built the way the synthesis builds it. Nothing fitted.
+
+Blueprint side (before the act): k, ranges, depths, s(n).
+Instance side (made in the act): c, E, tension, pull, gravity's part, light.
+Keep them apart: `Blueprint` and `Instance` values are different types and do not add.
+"""
+from math import sqrt, pi, acos, cos, sin
+from .rules import use
+
+
+class Blueprint(float):
+    """A value before actualisation (structure). Has no weight, no energy, no light."""
+    side = 'blueprint'
+    def __add__(self, o):
+        if isinstance(o, Instance):
+            raise TypeError('blueprint + instance: keep them apart (k = c + E is the one bridge, see the_act)')
+        return Blueprint(float(self) + float(o))
+
+
+class Instance(float):
+    """A value after actualisation (stuff): c, E, light, gravity's part."""
+    side = 'instance'
+    def __add__(self, o):
+        if isinstance(o, Blueprint):
+            raise TypeError('instance + blueprint: keep them apart')
+        return Instance(float(self) + float(o))
+
+
+def half_rule(t):
+    """Share of all directions within angle t of a given one (step 9)."""
+    use('HALF_RULE')
+    return sin(t / 2) ** 2
+
+def angle_of_share(s):
+    """The way back from a share to an angle (step 9)."""
+    use('HALF_RULE')
+    return 2 * acos(sqrt(1 - s))
+
+# k: equal among three -> equal among two (step 13)
+K = Blueprint((1 - sqrt(2 / 3)) / 2)
+
+def s_open(n):
+    """Not cohering of n strokes that all agree: (1 - sqrt(n/(n+2)))/2 (step 29). s(4) = k."""
+    use('NOT_COHERING')
+    return Blueprint((1 - sqrt(n / (n + 2))) / 2)
+
+# 0.2411481: strokes joined with nothing deciding how each sits (step 29). The record gives the number
+# (rebuilt exactly on 6 Dec, H6 3.10). Taken as recorded here, not recomputed.
+S_CHANCE = Blueprint(0.2411481)
+
+
+def the_act(tol=1e-18, max_iter=10000):
+    """The constant's loop, in the order of the act (step 24). Returns instance-side values.
+    k = c + E (step 21); tension (c/4pi)^2 (step 22); pull = k/(1 + (2/3)/(1 + E)); E = tension/(1 + pull)."""
+    use('LEVELS'); use('TENSION'); use('P17_ACT'); use('GRAVITY_PART')
+    k = float(K)
+    c, E = 0.0917, 0.0
+    for _ in range(max_iter):
+        pull = k / (1 + (2 / 3) / (1 + E))
+        E_new = (c / (4 * pi)) ** 2 / (1 + pull)
+        c_new = k - E_new
+        if abs(c_new - c) < tol and abs(E_new - E) < tol:
+            c, E = c_new, E_new
+            break
+        c, E = c_new, E_new
+    tension = (c / (4 * pi)) ** 2
+    return {
+        'c': Instance(c), 'E': Instance(E), 'pull': pull, 'tension': Instance(tension),
+        'gravity_part': Instance(E * pull), 'light': Instance(1 - k),
+        'inv_alpha': 4 * pi / c,
+    }
+
+ACT = the_act()
+C, E, PULL = ACT['c'], ACT['E'], ACT['pull']
+EPS = E / (float(K) - float(s_open(5)))            # step 37: the rate of one more joined (0.35225 %)
+EPS2 = (float(K) ** 2 - C ** 2) / (float(K) ** 2 - float(K) * float(s_open(5)))   # 7 Dec: the atom layer's creation
+
+# limits (blueprint)
+LADDER_END = Blueprint(1 / float(K) - 1)          # 9.899 depths (step 13a)
+TURN = Blueprint(2 * (1 / float(K) - 1))          # 19.798 places, two per depth in 720 deg (16:30)
+LAST_KIND = Blueprint((1 / float(K)) ** 2)        # 118.788 (step 37g, k of k); with c: 1/c^2 = 118.92 (C7)
+STACK_PER_TURN = 2 * pi / acos(-2 / 3)            # 2.7312 nodes per full turn (step 37 stack; S)
+NEIGHBOURS_STACK = 12                              # step 268, forced by touching (S, exact)
+NEIGHBOURS_SHEET = 6                               # step 253 (S)
+
+def range_at(d):
+    """M2: the front at depth d has range 1/(d + 1)."""
+    use('M2_RANGE')
+    return Blueprint(1 / (d + 1))
+
+def funnel(r):
+    """M4: child gets r/(1 + r), the parent keeps r^2/(1 + r)."""
+    use('M4_FUNNEL')
+    return Blueprint(r / (1 + r)), Blueprint(r * r / (1 + r))
+
+def remaining_gradient(D):
+    """What a break D deep still has at its front: 1/(D + 2) (ledger; 18:45)."""
+    use('LEDGER')
+    return Blueprint(1 / (D + 2))

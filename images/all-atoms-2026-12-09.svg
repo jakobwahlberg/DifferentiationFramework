@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="560" viewBox="0 0 1360 560" font-family="Arial, sans-serif">
+<rect width="1360" height="560" fill="#ffffff"/>
+<text x="70" y="30" font-size="18" fill="#2C2C2A">Every lasting atom to x = 30, computed by the classes: predicted mass ÷ measured − 1 (%)</text>
+<text x="70" y="50" font-size="13" fill="#5F5E5A">Relations hold by span and foundation strength 1/(s+1); orphan places keep only their held end. Layer ε₂, E + E/2 per join. 9 Dec 2026.</text>
+<line x1="70" y1="60.0" x2="1340" y2="60.0" stroke="#E5E3DC" stroke-width="0.5"/>
+<text x="62" y="64.0" font-size="12" fill="#5F5E5A" text-anchor="end">+0.05</text>
+<line x1="70" y1="87.9" x2="1340" y2="87.9" stroke="#888780" stroke-width="1"/>
+<text x="62" y="91.9" font-size="12" fill="#5F5E5A" text-anchor="end">+0.00</text>
+<line x1="70" y1="143.6" x2="1340" y2="143.6" stroke="#E5E3DC" stroke-width="0.5"/>
+<text x="62" y="147.6" font-size="12" fill="#5F5E5A" text-anchor="end">-0.10</text>
+<line x1="70" y1="199.3" x2="1340" y2="199.3" stroke="#E5E3DC" stroke-width="0.5"/>
+<text x="62" y="203.3" font-size="12" fill="#5F5E5A" text-anchor="end">-0.20</text>
+<line x1="70" y1="255.0" x2="1340" y2="255.0" stroke="#E5E3DC" stroke-width="0.5"/>
+<text x="62" y="259.0" font-size="12" fill="#5F5E5A" text-anchor="end">-0.30</text>
+<line x1="70" y1="310.7" x2="1340" y2="310.7" stroke="#E5E3DC" stroke-width="0.5"/>
+<text x="62" y="314.7" font-size="12" fill="#5F5E5A" text-anchor="end">-0.40</text>
+<line x1="70" y1="366.4" x2="1340" y2="366.4" stroke="#E5E3DC" stroke-width="0.5"/>
+<text x="62" y="370.4" font-size="12" fill="#5F5E5A" text-anchor="end">-0.50</text>
+<line x1="70" y1="422.1" x2="1340" y2="422.1" stroke="#E5E3DC" stroke-width="0.5"/>
+<text x="62" y="426.1" font-size="12" fill="#5F5E5A" text-anchor="end">-0.60</text>
+<rect x="71.0" y="87.9" width="15.4" height="349.9" fill="#E24B4A"/>
+<text x="81.7" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 81.7 462)">H-2</text>
+<rect x="88.4" y="87.9" width="15.4" height="0.8" fill="#1D9E75"/>
+<text x="99.1" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 99.1 462)">He-4</text>
+<rect x="105.8" y="87.9" width="15.4" height="108.2" fill="#E24B4A"/>
+<text x="116.5" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 116.5 462)">Li-6</text>
+<rect x="123.2" y="87.9" width="15.4" height="95.2" fill="#E24B4A"/>
+<text x="133.9" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 133.9 462)">Li-7</text>
+<rect x="140.6" y="87.9" width="15.4" height="47.6" fill="#BA7517"/>
+<text x="151.3" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 151.3 462)">Be-9</text>
+<rect x="158.0" y="87.9" width="15.4" height="52.8" fill="#BA7517"/>
+<text x="168.7" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 168.7 462)">B-10</text>
+<rect x="175.4" y="87.9" width="15.4" height="27.9" fill="#BA7517"/>
+<text x="186.1" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 186.1 462)">B-11</text>
+<rect x="192.8" y="72.9" width="15.4" height="15.0" fill="#BA7517"/>
+<text x="203.5" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 203.5 462)">C-12</text>
+<rect x="210.2" y="87.2" width="15.4" height="0.8" fill="#1D9E75"/>
+<text x="220.9" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 220.9 462)">C-13</text>
+<rect x="227.6" y="87.9" width="15.4" height="10.0" fill="#BA7517"/>
+<text x="238.3" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 238.3 462)">N-14</text>
+<rect x="245.0" y="86.0" width="15.4" height="1.8" fill="#1D9E75"/>
+<text x="255.7" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 255.7 462)">N-15</text>
+<rect x="262.4" y="72.2" width="15.4" height="15.7" fill="#BA7517"/>
+<text x="273.1" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 273.1 462)">O-16</text>
+<rect x="279.8" y="87.0" width="15.4" height="0.8" fill="#1D9E75"/>
+<text x="290.5" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 290.5 462)">O-17</text>
+<rect x="297.2" y="87.3" width="15.4" height="0.8" fill="#1D9E75"/>
+<text x="307.9" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 307.9 462)">O-18</text>
+<rect x="314.6" y="87.9" width="15.4" height="10.1" fill="#BA7517"/>
+<text x="325.3" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 325.3 462)">F-19</text>
+<rect x="332.0" y="85.8" width="15.4" height="2.0" fill="#1D9E75"/>
+<text x="342.7" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 342.7 462)">Ne-20</text>
+<rect x="349.4" y="87.9" width="15.4" height="2.7" fill="#1D9E75"/>
+<text x="360.1" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 360.1 462)">Ne-21</text>
+<rect x="366.8" y="85.1" width="15.4" height="2.8" fill="#1D9E75"/>
+<text x="377.5" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 377.5 462)">Ne-22</text>
+<rect x="384.2" y="87.9" width="15.4" height="2.7" fill="#1D9E75"/>
+<text x="394.8" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 394.8 462)">Na-23</text>
+<rect x="401.5" y="84.9" width="15.4" height="3.0" fill="#1D9E75"/>
+<text x="412.2" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 412.2 462)">Mg-24</text>
+<rect x="418.9" y="87.9" width="15.4" height="0.8" fill="#1D9E75"/>
+<text x="429.6" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 429.6 462)">Mg-25</text>
+<rect x="436.3" y="82.3" width="15.4" height="5.5" fill="#1D9E75"/>
+<text x="447.0" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 447.0 462)">Mg-26</text>
+<rect x="453.7" y="85.8" width="15.4" height="2.1" fill="#1D9E75"/>
+<text x="464.4" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 464.4 462)">Al-27</text>
+<rect x="471.1" y="82.2" width="15.4" height="5.6" fill="#BA7517"/>
+<text x="481.8" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 481.8 462)">Si-28</text>
+<rect x="488.5" y="83.0" width="15.4" height="4.9" fill="#1D9E75"/>
+<text x="499.2" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 499.2 462)">Si-29</text>
+<rect x="505.9" y="79.4" width="15.4" height="8.5" fill="#BA7517"/>
+<text x="516.6" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 516.6 462)">Si-30</text>
+<rect x="523.3" y="81.0" width="15.4" height="6.9" fill="#BA7517"/>
+<text x="534.0" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 534.0 462)">P-31</text>
+<rect x="540.7" y="83.7" width="15.4" height="4.1" fill="#1D9E75"/>
+<text x="551.4" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 551.4 462)">S-32</text>
+<rect x="558.1" y="84.2" width="15.4" height="3.7" fill="#1D9E75"/>
+<text x="568.8" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 568.8 462)">S-33</text>
+<rect x="575.5" y="79.7" width="15.4" height="8.1" fill="#BA7517"/>
+<text x="586.2" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 586.2 462)">S-34</text>
+<rect x="592.9" y="81.4" width="15.4" height="6.4" fill="#BA7517"/>
+<text x="603.6" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 603.6 462)">S-36</text>
+<rect x="610.3" y="82.8" width="15.4" height="5.1" fill="#1D9E75"/>
+<text x="621.0" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 621.0 462)">Cl-35</text>
+<rect x="627.7" y="81.0" width="15.4" height="6.8" fill="#BA7517"/>
+<text x="638.4" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 638.4 462)">Cl-37</text>
+<rect x="645.1" y="86.4" width="15.4" height="1.5" fill="#1D9E75"/>
+<text x="655.8" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 655.8 462)">Ar-36</text>
+<rect x="662.5" y="82.0" width="15.4" height="5.9" fill="#BA7517"/>
+<text x="673.2" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 673.2 462)">Ar-38</text>
+<rect x="679.9" y="84.2" width="15.4" height="3.6" fill="#1D9E75"/>
+<text x="690.6" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 690.6 462)">Ar-40</text>
+<rect x="697.3" y="84.8" width="15.4" height="3.1" fill="#1D9E75"/>
+<text x="708.0" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 708.0 462)">K-39</text>
+<rect x="714.7" y="84.8" width="15.4" height="3.1" fill="#1D9E75"/>
+<text x="725.4" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 725.4 462)">K-41</text>
+<rect x="732.1" y="87.9" width="15.4" height="0.9" fill="#1D9E75"/>
+<text x="742.8" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 742.8 462)">Ca-40</text>
+<rect x="749.5" y="86.0" width="15.4" height="1.9" fill="#1D9E75"/>
+<text x="760.2" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 760.2 462)">Ca-42</text>
+<rect x="766.9" y="87.5" width="15.4" height="0.8" fill="#1D9E75"/>
+<text x="777.6" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 777.6 462)">Ca-43</text>
+<rect x="784.3" y="84.5" width="15.4" height="3.4" fill="#1D9E75"/>
+<text x="795.0" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 795.0 462)">Ca-44</text>
+<rect x="801.7" y="84.8" width="15.4" height="3.1" fill="#1D9E75"/>
+<text x="812.4" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 812.4 462)">Ca-46</text>
+<rect x="819.1" y="85.8" width="15.4" height="2.1" fill="#1D9E75"/>
+<text x="829.8" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 829.8 462)">Ca-48</text>
+<rect x="836.5" y="83.4" width="15.4" height="4.4" fill="#1D9E75"/>
+<text x="847.2" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 847.2 462)">Sc-45</text>
+<rect x="853.9" y="84.9" width="15.4" height="2.9" fill="#1D9E75"/>
+<text x="864.6" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 864.6 462)">Ti-46</text>
+<rect x="871.3" y="85.1" width="15.4" height="2.8" fill="#1D9E75"/>
+<text x="882.0" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 882.0 462)">Ti-47</text>
+<rect x="888.7" y="81.9" width="15.4" height="6.0" fill="#BA7517"/>
+<text x="899.4" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 899.4 462)">Ti-48</text>
+<rect x="906.1" y="83.0" width="15.4" height="4.8" fill="#1D9E75"/>
+<text x="916.8" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 916.8 462)">Ti-49</text>
+<rect x="923.5" y="80.8" width="15.4" height="7.1" fill="#BA7517"/>
+<text x="934.2" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 934.2 462)">Ti-50</text>
+<rect x="940.9" y="78.2" width="15.4" height="9.6" fill="#BA7517"/>
+<text x="951.6" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 951.6 462)">V-51</text>
+<rect x="958.3" y="83.6" width="15.4" height="4.3" fill="#1D9E75"/>
+<text x="969.0" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 969.0 462)">Cr-50</text>
+<rect x="975.7" y="80.0" width="15.4" height="7.9" fill="#BA7517"/>
+<text x="986.4" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 986.4 462)">Cr-52</text>
+<rect x="993.1" y="81.3" width="15.4" height="6.5" fill="#BA7517"/>
+<text x="1003.8" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1003.8 462)">Cr-53</text>
+<rect x="1010.5" y="80.6" width="15.4" height="7.2" fill="#BA7517"/>
+<text x="1021.2" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1021.2 462)">Cr-54</text>
+<rect x="1027.8" y="78.1" width="15.4" height="9.8" fill="#BA7517"/>
+<text x="1038.5" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1038.5 462)">Mn-55</text>
+<rect x="1045.2" y="82.8" width="15.4" height="5.0" fill="#1D9E75"/>
+<text x="1055.9" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1055.9 462)">Fe-54</text>
+<rect x="1062.6" y="80.4" width="15.4" height="7.5" fill="#BA7517"/>
+<text x="1073.3" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1073.3 462)">Fe-56</text>
+<rect x="1080.0" y="82.0" width="15.4" height="5.9" fill="#BA7517"/>
+<text x="1090.7" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1090.7 462)">Fe-57</text>
+<rect x="1097.4" y="81.0" width="15.4" height="6.8" fill="#BA7517"/>
+<text x="1108.1" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1108.1 462)">Fe-58</text>
+<rect x="1114.8" y="79.2" width="15.4" height="8.7" fill="#BA7517"/>
+<text x="1125.5" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1125.5 462)">Co-59</text>
+<rect x="1132.2" y="84.4" width="15.4" height="3.4" fill="#1D9E75"/>
+<text x="1142.9" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1142.9 462)">Ni-58</text>
+<rect x="1149.6" y="82.3" width="15.4" height="5.6" fill="#BA7517"/>
+<text x="1160.3" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1160.3 462)">Ni-60</text>
+<rect x="1167.0" y="83.6" width="15.4" height="4.3" fill="#1D9E75"/>
+<text x="1177.7" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1177.7 462)">Ni-61</text>
+<rect x="1184.4" y="82.2" width="15.4" height="5.7" fill="#BA7517"/>
+<text x="1195.1" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1195.1 462)">Ni-62</text>
+<rect x="1201.8" y="83.8" width="15.4" height="4.0" fill="#1D9E75"/>
+<text x="1212.5" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1212.5 462)">Ni-64</text>
+<rect x="1219.2" y="81.4" width="15.4" height="6.4" fill="#BA7517"/>
+<text x="1229.9" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1229.9 462)">Cu-63</text>
+<rect x="1236.6" y="81.8" width="15.4" height="6.0" fill="#BA7517"/>
+<text x="1247.3" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1247.3 462)">Cu-65</text>
+<rect x="1254.0" y="86.3" width="15.4" height="1.6" fill="#1D9E75"/>
+<text x="1264.7" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1264.7 462)">Zn-64</text>
+<rect x="1271.4" y="85.5" width="15.4" height="2.3" fill="#1D9E75"/>
+<text x="1282.1" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1282.1 462)">Zn-66</text>
+<rect x="1288.8" y="87.4" width="15.4" height="0.8" fill="#1D9E75"/>
+<text x="1299.5" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1299.5 462)">Zn-67</text>
+<rect x="1306.2" y="86.4" width="15.4" height="1.5" fill="#1D9E75"/>
+<text x="1316.9" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1316.9 462)">Zn-68</text>
+<rect x="1323.6" y="87.9" width="15.4" height="0.8" fill="#1D9E75"/>
+<text x="1334.3" y="462" font-size="10" fill="#444441" text-anchor="end" transform="rotate(-90 1334.3 462)">Zn-70</text>
+<rect x="70" y="538" width="12" height="12" fill="#1D9E75"/><text x="88" y="548" font-size="12" fill="#444441">within 0.01 %</text>
+<rect x="240" y="538" width="12" height="12" fill="#BA7517"/><text x="258" y="548" font-size="12" fill="#444441">0.01 to 0.1 %</text>
+<rect x="410" y="538" width="12" height="12" fill="#E24B4A"/><text x="428" y="548" font-size="12" fill="#444441">over 0.1 %</text>
+</svg>

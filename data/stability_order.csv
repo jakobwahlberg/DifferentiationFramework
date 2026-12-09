@@ -1,0 +1,1259 @@
+rank,atom,kind,weight,half_life_seconds,status
+1,H-1,1,1,inf,stable (found in nature)
+2,H-2,1,2,inf,stable (found in nature)
+3,He-3,2,3,inf,stable (found in nature)
+4,He-4,2,4,inf,stable (found in nature)
+5,Li-6,3,6,inf,stable (found in nature)
+6,Li-7,3,7,inf,stable (found in nature)
+7,Be-9,4,9,inf,stable (found in nature)
+8,B-10,5,10,inf,stable (found in nature)
+9,B-11,5,11,inf,stable (found in nature)
+10,C-12,6,12,inf,stable (found in nature)
+11,C-13,6,13,inf,stable (found in nature)
+12,N-14,7,14,inf,stable (found in nature)
+13,N-15,7,15,inf,stable (found in nature)
+14,O-16,8,16,inf,stable (found in nature)
+15,O-17,8,17,inf,stable (found in nature)
+16,O-18,8,18,inf,stable (found in nature)
+17,F-19,9,19,inf,stable (found in nature)
+18,Ne-20,10,20,inf,stable (found in nature)
+19,Ne-21,10,21,inf,stable (found in nature)
+20,Ne-22,10,22,inf,stable (found in nature)
+21,Na-23,11,23,inf,stable (found in nature)
+22,Mg-24,12,24,inf,stable (found in nature)
+23,Mg-25,12,25,inf,stable (found in nature)
+24,Mg-26,12,26,inf,stable (found in nature)
+25,Al-27,13,27,inf,stable (found in nature)
+26,Si-28,14,28,inf,stable (found in nature)
+27,Si-29,14,29,inf,stable (found in nature)
+28,Si-30,14,30,inf,stable (found in nature)
+29,P-31,15,31,inf,stable (found in nature)
+30,S-32,16,32,inf,stable (found in nature)
+31,S-33,16,33,inf,stable (found in nature)
+32,S-34,16,34,inf,stable (found in nature)
+33,S-36,16,36,inf,stable (found in nature)
+34,Cl-35,17,35,inf,stable (found in nature)
+35,Cl-37,17,37,inf,stable (found in nature)
+36,Ar-36,18,36,inf,stable (found in nature)
+37,Ar-38,18,38,inf,stable (found in nature)
+38,Ar-40,18,40,inf,stable (found in nature)
+39,K-39,19,39,inf,stable (found in nature)
+40,K-41,19,41,inf,stable (found in nature)
+41,Ca-40,20,40,inf,stable (found in nature)
+42,Ca-42,20,42,inf,stable (found in nature)
+43,Ca-43,20,43,inf,stable (found in nature)
+44,Ca-44,20,44,inf,stable (found in nature)
+45,Ca-46,20,46,inf,stable (found in nature)
+46,Ca-48,20,48,inf,stable (found in nature)
+47,Sc-45,21,45,inf,stable (found in nature)
+48,Ti-46,22,46,inf,stable (found in nature)
+49,Ti-47,22,47,inf,stable (found in nature)
+50,Ti-48,22,48,inf,stable (found in nature)
+51,Ti-49,22,49,inf,stable (found in nature)
+52,Ti-50,22,50,inf,stable (found in nature)
+53,V-51,23,51,inf,stable (found in nature)
+54,Cr-50,24,50,inf,stable (found in nature)
+55,Cr-52,24,52,inf,stable (found in nature)
+56,Cr-53,24,53,inf,stable (found in nature)
+57,Cr-54,24,54,inf,stable (found in nature)
+58,Mn-55,25,55,inf,stable (found in nature)
+59,Fe-54,26,54,inf,stable (found in nature)
+60,Fe-56,26,56,inf,stable (found in nature)
+61,Fe-57,26,57,inf,stable (found in nature)
+62,Fe-58,26,58,inf,stable (found in nature)
+63,Co-59,27,59,inf,stable (found in nature)
+64,Ni-58,28,58,inf,stable (found in nature)
+65,Ni-60,28,60,inf,stable (found in nature)
+66,Ni-61,28,61,inf,stable (found in nature)
+67,Ni-62,28,62,inf,stable (found in nature)
+68,Ni-64,28,64,inf,stable (found in nature)
+69,Cu-63,29,63,inf,stable (found in nature)
+70,Cu-65,29,65,inf,stable (found in nature)
+71,Zn-64,30,64,inf,stable (found in nature)
+72,Zn-66,30,66,inf,stable (found in nature)
+73,Zn-67,30,67,inf,stable (found in nature)
+74,Zn-68,30,68,inf,stable (found in nature)
+75,Zn-70,30,70,inf,stable (found in nature)
+76,Ga-69,31,69,inf,stable (found in nature)
+77,Ga-71,31,71,inf,stable (found in nature)
+78,Ge-70,32,70,inf,stable (found in nature)
+79,Ge-72,32,72,inf,stable (found in nature)
+80,Ge-73,32,73,inf,stable (found in nature)
+81,Ge-74,32,74,inf,stable (found in nature)
+82,Ge-76,32,76,inf,stable (found in nature)
+83,As-75,33,75,inf,stable (found in nature)
+84,Se-74,34,74,inf,stable (found in nature)
+85,Se-76,34,76,inf,stable (found in nature)
+86,Se-77,34,77,inf,stable (found in nature)
+87,Se-78,34,78,inf,stable (found in nature)
+88,Se-80,34,80,inf,stable (found in nature)
+89,Se-82,34,82,inf,stable (found in nature)
+90,Br-79,35,79,inf,stable (found in nature)
+91,Br-81,35,81,inf,stable (found in nature)
+92,Kr-78,36,78,inf,stable (found in nature)
+93,Kr-80,36,80,inf,stable (found in nature)
+94,Kr-82,36,82,inf,stable (found in nature)
+95,Kr-83,36,83,inf,stable (found in nature)
+96,Kr-84,36,84,inf,stable (found in nature)
+97,Kr-86,36,86,inf,stable (found in nature)
+98,Rb-85,37,85,inf,stable (found in nature)
+99,Sr-84,38,84,inf,stable (found in nature)
+100,Sr-86,38,86,inf,stable (found in nature)
+101,Sr-87,38,87,inf,stable (found in nature)
+102,Sr-88,38,88,inf,stable (found in nature)
+103,Y-89,39,89,inf,stable (found in nature)
+104,Zr-90,40,90,inf,stable (found in nature)
+105,Zr-91,40,91,inf,stable (found in nature)
+106,Zr-92,40,92,inf,stable (found in nature)
+107,Zr-94,40,94,inf,stable (found in nature)
+108,Zr-96,40,96,inf,stable (found in nature)
+109,Nb-93,41,93,inf,stable (found in nature)
+110,Mo-92,42,92,inf,stable (found in nature)
+111,Mo-94,42,94,inf,stable (found in nature)
+112,Mo-95,42,95,inf,stable (found in nature)
+113,Mo-96,42,96,inf,stable (found in nature)
+114,Mo-97,42,97,inf,stable (found in nature)
+115,Mo-98,42,98,inf,stable (found in nature)
+116,Mo-100,42,100,inf,stable (found in nature)
+117,Ru-96,44,96,inf,stable (found in nature)
+118,Ru-98,44,98,inf,stable (found in nature)
+119,Ru-99,44,99,inf,stable (found in nature)
+120,Ru-100,44,100,inf,stable (found in nature)
+121,Ru-101,44,101,inf,stable (found in nature)
+122,Ru-102,44,102,inf,stable (found in nature)
+123,Ru-104,44,104,inf,stable (found in nature)
+124,Rh-103,45,103,inf,stable (found in nature)
+125,Pd-102,46,102,inf,stable (found in nature)
+126,Pd-104,46,104,inf,stable (found in nature)
+127,Pd-105,46,105,inf,stable (found in nature)
+128,Pd-106,46,106,inf,stable (found in nature)
+129,Pd-108,46,108,inf,stable (found in nature)
+130,Pd-110,46,110,inf,stable (found in nature)
+131,Ag-107,47,107,inf,stable (found in nature)
+132,Ag-109,47,109,inf,stable (found in nature)
+133,Cd-106,48,106,inf,stable (found in nature)
+134,Cd-108,48,108,inf,stable (found in nature)
+135,Cd-110,48,110,inf,stable (found in nature)
+136,Cd-111,48,111,inf,stable (found in nature)
+137,Cd-112,48,112,inf,stable (found in nature)
+138,Cd-114,48,114,inf,stable (found in nature)
+139,Cd-116,48,116,inf,stable (found in nature)
+140,In-113,49,113,inf,stable (found in nature)
+141,Sn-112,50,112,inf,stable (found in nature)
+142,Sn-114,50,114,inf,stable (found in nature)
+143,Sn-115,50,115,inf,stable (found in nature)
+144,Sn-116,50,116,inf,stable (found in nature)
+145,Sn-117,50,117,inf,stable (found in nature)
+146,Sn-118,50,118,inf,stable (found in nature)
+147,Sn-119,50,119,inf,stable (found in nature)
+148,Sn-120,50,120,inf,stable (found in nature)
+149,Sn-122,50,122,inf,stable (found in nature)
+150,Sn-124,50,124,inf,stable (found in nature)
+151,Sb-121,51,121,inf,stable (found in nature)
+152,Sb-123,51,123,inf,stable (found in nature)
+153,Te-120,52,120,inf,stable (found in nature)
+154,Te-122,52,122,inf,stable (found in nature)
+155,Te-124,52,124,inf,stable (found in nature)
+156,Te-125,52,125,inf,stable (found in nature)
+157,Te-126,52,126,inf,stable (found in nature)
+158,Te-128,52,128,inf,stable (found in nature)
+159,Te-130,52,130,inf,stable (found in nature)
+160,I-127,53,127,inf,stable (found in nature)
+161,Xe-124,54,124,inf,stable (found in nature)
+162,Xe-126,54,126,inf,stable (found in nature)
+163,Xe-128,54,128,inf,stable (found in nature)
+164,Xe-129,54,129,inf,stable (found in nature)
+165,Xe-130,54,130,inf,stable (found in nature)
+166,Xe-131,54,131,inf,stable (found in nature)
+167,Xe-132,54,132,inf,stable (found in nature)
+168,Xe-134,54,134,inf,stable (found in nature)
+169,Xe-136,54,136,inf,stable (found in nature)
+170,Cs-133,55,133,inf,stable (found in nature)
+171,Ba-130,56,130,inf,stable (found in nature)
+172,Ba-132,56,132,inf,stable (found in nature)
+173,Ba-134,56,134,inf,stable (found in nature)
+174,Ba-135,56,135,inf,stable (found in nature)
+175,Ba-136,56,136,inf,stable (found in nature)
+176,Ba-137,56,137,inf,stable (found in nature)
+177,Ba-138,56,138,inf,stable (found in nature)
+178,La-139,57,139,inf,stable (found in nature)
+179,Ce-136,58,136,inf,stable (found in nature)
+180,Ce-138,58,138,inf,stable (found in nature)
+181,Ce-140,58,140,inf,stable (found in nature)
+182,Ce-142,58,142,inf,stable (found in nature)
+183,Pr-141,59,141,inf,stable (found in nature)
+184,Nd-142,60,142,inf,stable (found in nature)
+185,Nd-143,60,143,inf,stable (found in nature)
+186,Nd-145,60,145,inf,stable (found in nature)
+187,Nd-146,60,146,inf,stable (found in nature)
+188,Nd-148,60,148,inf,stable (found in nature)
+189,Nd-150,60,150,inf,stable (found in nature)
+190,Sm-144,62,144,inf,stable (found in nature)
+191,Sm-149,62,149,inf,stable (found in nature)
+192,Sm-150,62,150,inf,stable (found in nature)
+193,Sm-152,62,152,inf,stable (found in nature)
+194,Sm-154,62,154,inf,stable (found in nature)
+195,Eu-151,63,151,inf,stable (found in nature)
+196,Eu-153,63,153,inf,stable (found in nature)
+197,Gd-154,64,154,inf,stable (found in nature)
+198,Gd-155,64,155,inf,stable (found in nature)
+199,Gd-156,64,156,inf,stable (found in nature)
+200,Gd-157,64,157,inf,stable (found in nature)
+201,Gd-158,64,158,inf,stable (found in nature)
+202,Gd-160,64,160,inf,stable (found in nature)
+203,Tb-159,65,159,inf,stable (found in nature)
+204,Dy-156,66,156,inf,stable (found in nature)
+205,Dy-158,66,158,inf,stable (found in nature)
+206,Dy-160,66,160,inf,stable (found in nature)
+207,Dy-161,66,161,inf,stable (found in nature)
+208,Dy-162,66,162,inf,stable (found in nature)
+209,Dy-163,66,163,inf,stable (found in nature)
+210,Dy-164,66,164,inf,stable (found in nature)
+211,Ho-165,67,165,inf,stable (found in nature)
+212,Er-162,68,162,inf,stable (found in nature)
+213,Er-164,68,164,inf,stable (found in nature)
+214,Er-166,68,166,inf,stable (found in nature)
+215,Er-167,68,167,inf,stable (found in nature)
+216,Er-168,68,168,inf,stable (found in nature)
+217,Er-170,68,170,inf,stable (found in nature)
+218,Tm-169,69,169,inf,stable (found in nature)
+219,Yb-168,70,168,inf,stable (found in nature)
+220,Yb-170,70,170,inf,stable (found in nature)
+221,Yb-171,70,171,inf,stable (found in nature)
+222,Yb-172,70,172,inf,stable (found in nature)
+223,Yb-173,70,173,inf,stable (found in nature)
+224,Yb-174,70,174,inf,stable (found in nature)
+225,Yb-176,70,176,inf,stable (found in nature)
+226,Lu-175,71,175,inf,stable (found in nature)
+227,Hf-176,72,176,inf,stable (found in nature)
+228,Hf-177,72,177,inf,stable (found in nature)
+229,Hf-178,72,178,inf,stable (found in nature)
+230,Hf-179,72,179,inf,stable (found in nature)
+231,Hf-180,72,180,inf,stable (found in nature)
+232,Ta-181,73,181,inf,stable (found in nature)
+233,W-180,74,180,inf,stable (found in nature)
+234,W-182,74,182,inf,stable (found in nature)
+235,W-183,74,183,inf,stable (found in nature)
+236,W-184,74,184,inf,stable (found in nature)
+237,W-186,74,186,inf,stable (found in nature)
+238,Re-185,75,185,inf,stable (found in nature)
+239,Os-184,76,184,inf,stable (found in nature)
+240,Os-187,76,187,inf,stable (found in nature)
+241,Os-188,76,188,inf,stable (found in nature)
+242,Os-189,76,189,inf,stable (found in nature)
+243,Os-190,76,190,inf,stable (found in nature)
+244,Os-192,76,192,inf,stable (found in nature)
+245,Ir-191,77,191,inf,stable (found in nature)
+246,Ir-193,77,193,inf,stable (found in nature)
+247,Pt-192,78,192,inf,stable (found in nature)
+248,Pt-194,78,194,inf,stable (found in nature)
+249,Pt-195,78,195,inf,stable (found in nature)
+250,Pt-196,78,196,inf,stable (found in nature)
+251,Pt-198,78,198,inf,stable (found in nature)
+252,Au-197,79,197,inf,stable (found in nature)
+253,Hg-196,80,196,inf,stable (found in nature)
+254,Hg-198,80,198,inf,stable (found in nature)
+255,Hg-199,80,199,inf,stable (found in nature)
+256,Hg-200,80,200,inf,stable (found in nature)
+257,Hg-201,80,201,inf,stable (found in nature)
+258,Hg-202,80,202,inf,stable (found in nature)
+259,Hg-204,80,204,inf,stable (found in nature)
+260,Tl-203,81,203,inf,stable (found in nature)
+261,Tl-205,81,205,inf,stable (found in nature)
+262,Pb-204,82,204,inf,stable (found in nature)
+263,Pb-206,82,206,inf,stable (found in nature)
+264,Pb-207,82,207,inf,stable (found in nature)
+265,Pb-208,82,208,inf,stable (found in nature)
+266,Bi-209,83,209,inf,stable (found in nature)
+267,V-50,23,50,4.73354e+24,"found in nature, very long-lived"
+268,Cd-113,48,113,2.42988e+23,"found in nature, very long-lived"
+269,Sm-148,62,148,2.20898e+23,"found in nature, very long-lived"
+270,Nd-144,60,144,7.22654e+22,"found in nature, very long-lived"
+271,Hf-174,72,174,6.31139e+22,"found in nature, very long-lived"
+272,Os-186,76,186,6.31139e+22,"found in nature, very long-lived"
+273,Te-123,52,123,1.89342e+22,"found in nature, very long-lived"
+274,In-115,49,115,1.39166e+22,"found in nature, very long-lived"
+275,Gd-152,64,152,3.40815e+21,"found in nature, very long-lived"
+276,Pt-190,78,190,2.0512e+19,"found in nature, very long-lived"
+277,Sm-147,62,147,3.34503e+18,"found in nature, very long-lived"
+278,La-138,57,138,3.21881e+18,"found in nature, very long-lived"
+279,Rb-87,37,87,1.55355e+18,"found in nature, very long-lived"
+280,Re-187,75,187,1.30015e+18,"found in nature, very long-lived"
+281,Lu-176,71,176,1.21494e+18,"found in nature, very long-lived"
+282,Th-232,90,232,4.43375e+17,"found in nature, very long-lived"
+283,U-238,92,238,1.40996e+17,not stable
+284,K-40,19,40,3.94777e+16,"found in nature, very long-lived"
+285,U-235,92,235,2.22161e+16,not stable
+286,Sm-146,62,146,3.25036e+15,not stable
+287,Pu-244,94,244,2.52455e+15,not stable
+288,Nb-92,41,92,1.09503e+15,not stable
+289,U-236,92,236,7.39063e+14,not stable
+290,I-129,53,129,4.95444e+14,not stable
+291,Cm-247,96,247,4.92288e+14,not stable
+292,Pb-205,82,205,4.82821e+14,not stable
+293,Hf-182,72,182,2.84012e+14,not stable
+294,Pd-107,46,107,2.0512e+14,not stable
+295,Tc-98,43,98,1.32539e+14,not stable
+296,Mn-53,25,53,1.16761e+14,not stable
+297,Dy-154,66,154,9.46708e+13,not stable
+298,Tc-97,43,97,8.2048e+13,not stable
+299,Cs-135,55,135,7.25809e+13,not stable
+300,Np-237,93,237,6.7658e+13,not stable
+301,Gd-150,64,150,5.64869e+13,not stable
+302,Zr-93,40,93,4.82821e+13,not stable
+303,Be-10,4,10,4.7651e+13,not stable
+304,Fe-60,26,60,4.73354e+13,not stable
+305,Al-26,13,26,2.26263e+13,not stable
+306,Pu-242,94,242,1.18338e+13,not stable
+307,Bi-208,83,208,1.16129e+13,not stable
+308,Cm-248,96,248,1.09818e+13,not stable
+309,Cl-36,17,36,9.49863e+12,not stable
+310,Se-79,34,79,9.30929e+12,not stable
+311,U-234,92,234,7.74723e+12,not stable
+312,Sn-126,50,126,7.25809e+12,not stable
+313,Kr-81,36,81,7.22654e+12,not stable
+314,Tc-99,43,99,6.66167e+12,not stable
+315,U-233,92,233,5.02386e+12,not stable
+316,Np-236,93,236,4.85977e+12,not stable
+317,Ca-41,20,41,3.21881e+12,not stable
+318,Ni-59,28,59,3.18725e+12,not stable
+319,Th-230,90,230,2.37876e+12,"found in nature, very long-lived"
+320,La-137,57,137,1.89342e+12,not stable
+321,Pb-202,82,202,1.65674e+12,not stable
+322,Pa-231,91,231,1.0338e+12,"found in nature, very long-lived"
+323,Pu-239,94,239,7.60837e+11,not stable
+324,Nb-94,41,94,6.40606e+11,not stable
+325,Cm-245,96,245,2.68234e+11,not stable
+326,Cm-250,96,250,2.61922e+11,not stable
+327,Am-243,95,243,2.32575e+11,not stable
+328,Th-229,90,229,2.31628e+11,not stable
+329,Pu-240,94,240,2.0714e+11,not stable
+330,C-14,6,14,1.79874e+11,not stable
+331,Cm-246,96,246,1.50211e+11,not stable
+332,Ho-163,67,163,1.44215e+11,not stable
+333,Mo-93,42,93,1.26228e+11,not stable
+334,Ra-226,88,226,5.04911e+10,not stable
+335,Bk-247,97,247,4.35486e+10,not stable
+336,Cf-251,98,251,2.84012e+10,not stable
+337,Nb-91,41,91,2.14587e+10,not stable
+338,Hg-194,80,194,1.3885e+10,not stable
+339,Am-241,95,241,1.36389e+10,not stable
+340,Cf-249,98,249,1.10765e+10,not stable
+341,Ar-39,18,39,8.48881e+09,not stable
+342,Tb-158,65,158,5.68025e+09,not stable
+343,Si-32,14,32,4.16551e+09,not stable
+344,Po-209,84,209,3.21881e+09,not stable
+345,Ni-63,28,63,3.15885e+09,not stable
+346,Sm-151,62,151,2.84012e+09,not stable
+347,Pu-238,94,238,2.76754e+09,not stable
+348,Gd-148,64,148,2.35415e+09,not stable
+349,Tb-157,65,157,2.24054e+09,not stable
+350,U-232,92,232,2.17427e+09,not stable
+351,Ti-44,22,44,1.89342e+09,not stable
+352,Pt-193,78,193,1.57785e+09,not stable
+353,Eu-150,63,150,1.16445e+09,not stable
+354,Ar-42,18,42,1.03822e+09,not stable
+355,Bi-207,83,207,1.03822e+09,not stable
+356,Cs-137,55,137,9.51981e+08,not stable
+357,Cm-243,96,243,9.18307e+08,not stable
+358,Sr-90,38,90,9.08524e+08,not stable
+359,Pb-210,82,210,7.00564e+08,not stable
+360,Ac-227,89,227,6.87057e+08,not stable
+361,Cm-244,96,244,5.7118e+08,not stable
+362,Pm-145,61,145,5.58558e+08,not stable
+363,Pu-241,94,241,4.52842e+08,not stable
+364,Eu-152,63,152,4.27186e+08,not stable
+365,Cf-250,98,250,4.12765e+08,not stable
+366,H-3,1,3,3.88781e+08,not stable
+367,Kr-85,36,85,3.39426e+08,not stable
+368,Ba-133,56,133,3.31979e+08,not stable
+369,Eu-154,63,154,2.71169e+08,not stable
+370,Os-194,76,194,1.89342e+08,not stable
+371,Ra-228,88,228,1.81452e+08,not stable
+372,Pm-146,61,146,1.7451e+08,not stable
+373,Co-60,27,60,1.66346e+08,not stable
+374,Eu-155,63,155,1.50246e+08,not stable
+375,Tl-204,81,204,1.19285e+08,not stable
+376,Lu-174,71,174,1.04453e+08,not stable
+377,Rh-101,45,101,1.04138e+08,not stable
+378,Po-208,84,208,9.1452e+07,not stable
+379,Pu-236,94,236,9.01897e+07,not stable
+380,Sb-125,51,125,8.70517e+07,not stable
+381,Fe-55,26,55,8.63713e+07,not stable
+382,Cf-252,98,252,8.34681e+07,not stable
+383,Pm-147,61,147,8.27864e+07,not stable
+384,Na-22,11,22,8.2108e+07,not stable
+385,Cs-134,55,134,6.51587e+07,not stable
+386,Tm-171,69,171,6.05893e+07,not stable
+387,Th-228,90,228,6.03242e+07,not stable
+388,Hf-172,72,172,5.90115e+07,not stable
+389,Ta-179,73,179,5.74336e+07,not stable
+390,Lu-173,71,173,4.3233e+07,not stable
+391,Cd-109,48,109,3.9865e+07,not stable
+392,Np-235,93,235,3.4223e+07,not stable
+393,Ru-106,44,106,3.22782e+07,not stable
+394,Pm-144,61,144,3.13632e+07,not stable
+395,Sm-145,62,145,2.9376e+07,not stable
+396,Cf-248,98,248,2.88576e+07,not stable
+397,V-49,23,49,2.8512e+07,not stable
+398,Bk-249,97,249,2.8512e+07,not stable
+399,Mn-54,25,54,2.69672e+07,not stable
+400,Ce-144,58,144,2.46162e+07,not stable
+401,Es-254,99,254,2.38205e+07,not stable
+402,Co-57,27,57,2.34783e+07,not stable
+403,Ge-68,32,68,2.34101e+07,not stable
+404,Pm-143,61,143,2.2896e+07,not stable
+405,Zn-65,30,65,2.10868e+07,not stable
+406,Gd-153,64,153,2.07706e+07,not stable
+407,Rh-102,45,102,1.78848e+07,not stable
+408,Au-195,79,195,1.60789e+07,not stable
+409,Cm-242,96,242,1.40659e+07,not stable
+410,Ca-45,20,45,1.40547e+07,not stable
+411,Dy-159,66,159,1.24762e+07,not stable
+412,Po-210,84,210,1.19557e+07,not stable
+413,Ce-139,58,139,1.18922e+07,not stable
+414,Sn-123,50,123,1.11629e+07,not stable
+415,Tm-170,69,170,1.1111e+07,not stable
+416,Gd-151,64,151,1.07136e+07,not stable
+417,W-181,74,181,1.04717e+07,not stable
+418,Se-75,34,75,1.03489e+07,not stable
+419,Sn-113,50,113,9.94378e+06,not stable
+420,Ta-182,73,182,9.88675e+06,not stable
+421,Y-88,39,88,9.21456e+06,not stable
+422,Fm-257,100,257,8.6832e+06,not stable
+423,Os-185,76,185,8.08704e+06,not stable
+424,Eu-149,63,149,8.04384e+06,not stable
+425,Tm-168,69,168,8.04384e+06,not stable
+426,S-35,16,35,7.56086e+06,not stable
+427,Rb-83,37,83,7.44768e+06,not stable
+428,Sc-46,21,46,7.23946e+06,not stable
+429,Zr-88,40,88,7.20576e+06,not stable
+430,As-73,33,73,6.93792e+06,not stable
+431,Co-56,27,56,6.67267e+06,not stable
+432,W-185,74,185,6.48864e+06,not stable
+433,Ir-192,77,192,6.37865e+06,not stable
+434,Tb-160,65,160,6.24672e+06,not stable
+435,Co-58,27,58,6.1223e+06,not stable
+436,Hf-175,72,175,6.048e+06,not stable
+437,Re-183,75,183,6.048e+06,not stable
+438,W-188,74,188,6.02899e+06,not stable
+439,Sr-85,38,85,5.60218e+06,not stable
+440,Zr-95,40,95,5.53236e+06,not stable
+441,Cf-254,98,254,5.2272e+06,not stable
+442,Sb-124,51,124,5.20128e+06,not stable
+443,I-125,53,125,5.13216e+06,not stable
+444,Y-91,39,91,5.05526e+06,not stable
+445,Eu-148,63,148,4.7088e+06,not stable
+446,Be-7,4,7,4.59821e+06,not stable
+447,Sr-89,38,89,4.36579e+06,not stable
+448,Gd-146,64,146,4.17053e+06,not stable
+449,Hg-203,80,203,4.02728e+06,not stable
+450,Pu-237,94,237,3.90528e+06,not stable
+451,Fe-59,26,59,3.84437e+06,not stable
+452,Hf-181,72,181,3.6625e+06,not stable
+453,Ag-105,47,105,3.56746e+06,not stable
+454,Es-255,99,255,3.43872e+06,not stable
+455,Ru-103,44,103,3.39206e+06,not stable
+456,Re-184,75,184,3.2832e+06,not stable
+457,Xe-127,54,127,3.14496e+06,not stable
+458,Ar-37,18,37,3.02746e+06,not stable
+459,Nb-95,41,95,3.02322e+06,not stable
+460,Cm-241,96,241,2.83392e+06,not stable
+461,Rb-84,37,84,2.83133e+06,not stable
+462,Ce-141,58,141,2.80869e+06,not stable
+463,Yb-169,70,169,2.76705e+06,not stable
+464,Cr-51,24,51,2.3935e+06,not stable
+465,Cm-240,96,240,2.3328e+06,not stable
+466,Pa-233,91,233,2.32995e+06,not stable
+467,Sr-82,38,82,2.1911e+06,not stable
+468,P-33,15,33,2.18938e+06,not stable
+469,Eu-147,63,147,2.08224e+06,not stable
+470,Th-234,90,234,2.08224e+06,not stable
+471,W-178,74,178,1.86624e+06,not stable
+472,U-230,92,230,1.79712e+06,not stable
+473,Es-253,99,253,1.76861e+06,not stable
+474,Te-121,52,121,1.65542e+06,not stable
+475,Th-227,90,227,1.61395e+06,not stable
+476,Rb-86,37,86,1.61067e+06,not stable
+477,Cf-253,98,253,1.53878e+06,not stable
+478,As-74,33,74,1.53533e+06,not stable
+479,Pa-230,91,230,1.50336e+06,not stable
+480,Pd-103,46,103,1.46802e+06,not stable
+481,Rh-99,45,99,1.39104e+06,not stable
+482,V-48,23,48,1.38011e+06,not stable
+483,Os-191,76,191,1.33056e+06,not stable
+484,Bi-205,83,205,1.32278e+06,not stable
+485,Eu-156,63,156,1.31242e+06,not stable
+486,Ra-225,88,225,1.28736e+06,not stable
+487,P-32,15,32,1.23232e+06,not stable
+488,Pr-143,59,143,1.17245e+06,not stable
+489,Ir-189,77,189,1.14048e+06,not stable
+490,Cs-136,55,136,1.13702e+06,not stable
+491,I-126,53,126,1.11715e+06,not stable
+492,Ba-140,56,140,1.10177e+06,not stable
+493,Sb-126,51,126,1.06704e+06,not stable
+494,Tl-202,81,202,1.05667e+06,not stable
+495,Ir-190,77,190,1.01779e+06,not stable
+496,Ba-131,56,131,993600,not stable
+497,Ge-71,32,71,987552,not stable
+498,Ra-223,88,223,987552,not stable
+499,Nd-147,60,147,948672,not stable
+500,Pu-246,94,246,936576,not stable
+501,Pt-188,78,188,881280,not stable
+502,Ac-225,89,225,864000,not stable
+503,Cs-131,55,131,837130,not stable
+504,Sn-125,50,125,832896,not stable
+505,Er-169,68,169,812160,not stable
+506,Gd-149,64,149,801792,not stable
+507,Tm-167,69,167,799200,not stable
+508,Po-206,84,206,760320,not stable
+509,Se-72,34,72,725760,not stable
+510,Lu-171,71,171,711936,not stable
+511,I-131,53,131,692988,not stable
+512,Ag-111,47,111,643680,not stable
+513,Tb-161,65,161,596678,not stable
+514,U-237,92,237,583200,not stable
+515,Lu-172,71,172,578880,not stable
+516,Lu-177,71,177,574301,not stable
+517,Cs-132,55,132,559786,not stable
+518,Bi-206,83,206,539395,not stable
+519,Au-196,79,196,534211,not stable
+520,Ni-56,28,56,524880,not stable
+521,Te-118,52,118,518400,not stable
+522,Eu-145,63,145,512352,not stable
+523,Mn-52,25,52,483062,not stable
+524,Pm-148,61,148,463795,not stable
+525,Tb-156,65,156,462240,not stable
+526,Tb-155,65,155,459648,not stable
+527,Xe-133,54,133,452995,not stable
+528,Ta-183,73,183,440640,not stable
+529,Bi-210,83,210,433123,not stable
+530,Bk-245,97,245,426816,not stable
+531,Eu-146,63,146,398304,not stable
+532,Ca-47,20,47,391910,not stable
+533,Np-234,93,234,380160,not stable
+534,Tc-96,43,96,369792,not stable
+535,U-231,92,231,362880,not stable
+536,Yb-175,70,175,361584,not stable
+537,I-124,53,124,360806,not stable
+538,Sb-127,51,127,332640,not stable
+539,Rn-222,86,222,330350,not stable
+540,Re-186,75,186,321261,not stable
+541,Ra-224,88,224,316224,not stable
+542,Pd-100,46,100,313632,not stable
+543,Dy-166,66,166,293760,not stable
+544,Nd-140,60,140,291168,not stable
+545,Sc-47,21,47,289371,not stable
+546,Y-87,39,87,287280,not stable
+547,Zr-89,40,89,282276,not stable
+548,Ga-67,31,67,281768,not stable
+549,Te-132,52,132,276826,not stable
+550,Ce-134,58,134,273024,not stable
+551,Au-199,79,199,271210,not stable
+552,Tl-201,81,201,262483,not stable
+553,Fm-253,100,253,259200,not stable
+554,Ru-97,44,97,250560,not stable
+555,In-111,49,111,242326,not stable
+556,Pt-191,78,191,242093,not stable
+557,Mo-99,42,99,237384,not stable
+558,Sb-122,51,122,235336,not stable
+559,As-71,33,71,235008,not stable
+560,Hg-197,80,197,233784,not stable
+561,Au-198,79,198,232863,not stable
+562,Y-90,39,90,230760,not stable
+563,Re-182,75,182,230400,not stable
+564,Tm-172,69,172,228960,not stable
+565,Cu-67,29,67,222588,not stable
+566,Ba-128,56,128,209952,not stable
+567,Br-77,35,77,205330,not stable
+568,Yb-166,70,166,204120,not stable
+569,Ta-177,73,177,203616,not stable
+570,Np-239,93,239,203602,not stable
+571,Tb-153,65,153,202176,not stable
+572,Ni-66,28,66,196560,not stable
+573,Cd-115,48,115,192456,not stable
+574,Pm-149,61,149,191088,not stable
+575,Pb-203,82,203,186743,not stable
+576,Np-238,93,238,182909,not stable
+577,Am-240,95,240,182880,not stable
+578,Er-172,68,172,177480,not stable
+579,Lu-170,71,170,173837,not stable
+580,Zn-72,30,72,167400,not stable
+581,Sm-153,62,153,167400,not stable
+582,Pt-202,78,202,158400,not stable
+583,Sc-48,21,48,157212,not stable
+584,Bk-246,97,246,155520,not stable
+585,Ir-188,77,188,149400,not stable
+586,La-140,57,140,144988,not stable
+587,Ge-69,32,69,140580,not stable
+588,As-77,33,77,139788,not stable
+589,Sb-119,51,119,137484,not stable
+590,Gd-147,64,147,137160,not stable
+591,Au-194,79,194,136872,not stable
+592,Pa-229,91,229,129600,not stable
+593,Cf-246,98,246,128520,not stable
+594,Ni-57,28,57,128160,not stable
+595,Rh-105,45,105,127296,not stable
+596,Br-82,35,82,127080,not stable
+597,Kr-79,36,79,126144,not stable
+598,Lu-169,71,169,122616,not stable
+599,Ce-143,58,143,118940,not stable
+600,Es-251,99,251,118800,not stable
+601,Sr-83,38,83,116676,not stable
+602,Cs-129,55,129,115416,not stable
+603,Pa-232,91,232,113184,not stable
+604,Os-193,76,193,108396,not stable
+605,Tm-165,69,165,108216,not stable
+606,Ac-226,89,226,105732,not stable
+607,Pm-151,61,151,102240,not stable
+608,Sn-121,50,121,97308,not stable
+609,Ho-166,67,166,96480,not stable
+610,Tl-200,81,200,93960,not stable
+611,As-72,33,72,93600,not stable
+612,As-76,33,76,93121.9,not stable
+613,Th-231,90,231,91872,not stable
+614,Fm-252,100,252,91404,not stable
+615,Re-189,75,189,87480,not stable
+616,W-187,74,187,85392,not stable
+617,Hf-173,72,173,84960,not stable
+618,Nb-96,41,96,84060,not stable
+619,K-43,19,43,80280,not stable
+620,Os-182,76,182,79560,not stable
+621,Pa-228,91,228,79200,not stable
+622,Cr-48,24,48,77616,not stable
+623,Tb-154,65,154,77400,not stable
+624,Pb-200,82,200,77400,not stable
+625,Pd-112,46,112,75708,not stable
+626,Mg-28,12,28,75294,not stable
+627,Rh-100,45,100,74880,not stable
+628,I-133,53,133,74880,not stable
+629,Xe-122,54,122,72360,not stable
+630,Fm-255,100,255,72252,not stable
+631,Tc-95,43,95,72000,not stable
+632,Re-181,75,181,71640,not stable
+633,Pt-197,78,197,71609.4,not stable
+634,La-135,57,135,70200,not stable
+635,Ir-194,77,194,69408,not stable
+636,Pr-142,59,142,68832,not stable
+637,Gd-159,64,159,66524.4,not stable
+638,Ce-135,58,135,63720,not stable
+639,Au-193,79,193,63540,not stable
+640,Tb-151,65,151,63392.4,not stable
+641,Co-55,27,55,63108,not stable
+642,Tb-152,65,152,63000,not stable
+643,Re-188,75,188,61214.4,not stable
+644,Xe-125,54,125,60840,not stable
+645,Zr-97,40,97,60278.4,not stable
+646,Ir-186,77,186,59904,not stable
+647,Zr-86,40,86,59400,not stable
+648,Br-76,35,76,58320,not stable
+649,Te-119,52,119,57780,not stable
+650,Am-242,95,242,57672,not stable
+651,Hf-170,72,170,57636,not stable
+652,Eu-157,63,157,54648,not stable
+653,Na-24,11,24,53852.4,not stable
+654,Kr-76,36,76,53280,not stable
+655,Y-86,39,86,53064,not stable
+656,Nb-90,41,90,52560,not stable
+657,Rn-211,86,211,52560,not stable
+658,Ir-185,77,185,51840,not stable
+659,Ga-72,31,72,50760,not stable
+660,U-240,92,240,50760,not stable
+661,Pd-109,46,109,49324.3,not stable
+662,I-123,53,123,47772,not stable
+663,Os-183,76,183,46800,not stable
+664,Cu-64,29,64,45720,not stable
+665,Pt-200,78,200,45000,not stable
+666,K-42,19,42,44496,not stable
+667,I-130,53,130,44496,not stable
+668,Am-239,95,239,42840,not stable
+669,Bi-203,83,203,42336,not stable
+670,Ge-77,32,77,40680,not stable
+671,Bi-204,83,204,40392,not stable
+672,Pt-189,78,189,39132,not stable
+673,Pb-212,82,212,38304,not stable
+674,Hg-195,80,195,37908,not stable
+675,Ta-175,73,175,37800,not stable
+676,Ir-187,77,187,37800,not stable
+677,Pu-245,94,245,37800,not stable
+678,Er-165,68,165,37296,not stable
+679,Y-93,39,93,36648,not stable
+680,Am-244,95,244,36360,not stable
+681,Dy-155,66,155,35640,not stable
+682,Sr-91,38,91,34668,not stable
+683,Ga-66,31,66,34164,not stable
+684,Sm-156,62,156,33840,not stable
+685,Te-127,52,127,33660,not stable
+686,Pb-201,82,201,33588,not stable
+687,Zn-62,30,62,33069.6,not stable
+688,Xe-135,54,135,32904,not stable
+689,Sb-128,51,128,32436,not stable
+690,Ce-137,58,137,32400,not stable
+691,Pu-234,94,234,31680,not stable
+692,Ta-184,73,184,31320,not stable
+693,Es-250,99,250,30960,not stable
+694,Pd-101,46,101,30492,not stable
+695,Fe-52,26,52,29790,not stable
+696,Tm-173,69,173,29664,not stable
+697,Ta-180,73,180,29347.2,"found in nature, very long-lived"
+698,Dy-157,66,157,29304,not stable
+699,At-210,85,210,29160,not stable
+700,Ta-176,73,176,29124,not stable
+701,Tm-166,69,166,27720,not stable
+702,Er-171,68,171,27057.6,not stable
+703,Tl-199,81,199,26712,not stable
+704,At-211,85,211,25970.4,not stable
+705,Se-73,34,73,25740,not stable
+706,Pa-234,91,234,24120,not stable
+707,I-135,53,135,23652,not stable
+708,Cd-107,48,107,23400,not stable
+709,Dy-153,66,153,23040,not stable
+710,Cs-127,55,127,22500,not stable
+711,Ac-228,89,228,22140,not stable
+712,Pr-145,59,145,21542.4,not stable
+713,Po-207,84,207,20880,not stable
+714,Mo-90,42,90,20016,not stable
+715,At-209,85,209,19476,not stable
+716,Ag-113,47,113,19332,not stable
+717,Tl-198,81,198,19080,not stable
+718,Fm-251,100,251,19080,not stable
+719,Nd-138,60,138,18144,not stable
+720,Pu-243,94,243,17841.6,not stable
+721,Au-192,79,192,17784,not stable
+722,In-110,49,110,17640,not stable
+723,Tc-94,43,94,17580,not stable
+724,Ga-73,31,73,17496,not stable
+725,Hg-192,80,192,17460,not stable
+726,La-132,57,132,17280,not stable
+727,Lu-179,71,179,16524,not stable
+728,Rb-81,37,81,16473.6,not stable
+729,Ru-105,44,105,15984,not stable
+730,Pr-139,59,139,15876,not stable
+731,Sb-129,51,129,15840,not stable
+732,In-109,49,109,15120,not stable
+733,Hf-184,72,184,14832,not stable
+734,Tb-149,65,149,14824.8,not stable
+735,Sn-110,50,110,14796,not stable
+736,Sc-44,21,44,14292,not stable
+737,La-141,57,141,14112,not stable
+738,La-133,57,133,14083.2,not stable
+739,Sc-43,21,43,14007.6,not stable
+740,Hg-193,80,193,13680,not stable
+741,Y-92,39,92,12744,not stable
+742,Po-204,84,204,12708,not stable
+743,Ce-132,58,132,12636,not stable
+744,Tb-150,65,150,12528,not stable
+745,Cu-61,29,61,11998.8,not stable
+746,Pb-209,82,209,11710.8,not stable
+747,Fm-254,100,254,11664,not stable
+748,Bk-250,97,250,11563.2,not stable
+749,Er-161,68,161,11556,not stable
+750,Au-191,79,191,11448,not stable
+751,Ta-173,73,173,11304,not stable
+752,Ag-112,47,112,11268,not stable
+753,Cf-247,98,247,11196,not stable
+754,Ho-167,67,167,11160,not stable
+755,Ir-184,77,184,11124,not stable
+756,Ti-45,22,45,11088,not stable
+757,Cm-239,96,239,10440,not stable
+758,Kr-88,36,88,10224,not stable
+759,Tl-197,81,197,10224,not stable
+760,S-38,16,38,10218,not stable
+761,Sb-117,51,117,10080,not stable
+762,Ac-224,89,224,10008,not stable
+763,Tc-93,43,93,9900,not stable
+764,Y-85,39,85,9648,not stable
+765,Pm-150,61,150,9648,not stable
+766,Sr-92,38,92,9576,not stable
+767,Fm-256,100,256,9456,not stable
+768,Si-31,14,31,9438,not stable
+769,Mn-56,25,56,9284.04,not stable
+770,Ni-65,28,65,9061.88,not stable
+771,Ir-195,77,195,9000,not stable
+772,Cd-117,48,117,8964,not stable
+773,Te-116,52,116,8964,not stable
+774,Nd-141,60,141,8964,not stable
+775,Ho-161,67,161,8928,not stable
+776,Br-83,35,83,8640,not stable
+777,Pb-198,82,198,8640,not stable
+778,Rn-210,86,210,8640,not stable
+779,Cm-238,96,238,8640,not stable
+780,Dy-152,66,152,8568,not stable
+781,Pt-187,78,187,8460,not stable
+782,Dy-165,66,165,8402.4,not stable
+783,I-132,53,132,8262,not stable
+784,Ge-66,32,66,8136,not stable
+785,Ba-129,56,129,8028,not stable
+786,W-177,74,177,7920,not stable
+787,I-121,53,121,7632,not stable
+788,Sn-127,50,127,7560,not stable
+789,Xe-123,54,123,7488,not stable
+790,Pt-186,78,186,7488,not stable
+791,Am-245,95,245,7380,not stable
+792,Nb-89,41,89,7308,not stable
+793,Yb-177,70,177,6879.6,not stable
+794,Tl-196,81,196,6624,not stable
+795,F-18,9,18,6586.2,not stable
+796,Ar-41,18,41,6576.6,not stable
+797,Tm-163,69,163,6516,not stable
+798,Bi-201,83,201,6480,not stable
+799,At-207,85,207,6480,not stable
+800,Sr-80,38,80,6378,not stable
+801,Os-181,76,181,6300,not stable
+802,Nd-149,60,149,6220.8,not stable
+803,Bi-202,83,202,6192,not stable
+804,Es-249,99,249,6132,not stable
+805,Zr-87,40,87,6048,not stable
+806,Ba-126,56,126,6000,not stable
+807,Po-205,84,205,5976,not stable
+808,Co-61,27,61,5940,not stable
+809,Ru-95,44,95,5914.8,not stable
+810,Tb-147,65,147,5904,not stable
+811,Am-238,95,238,5880,not stable
+812,At-208,85,208,5868,not stable
+813,Ce-133,58,133,5820,not stable
+814,Br-75,35,75,5802,not stable
+815,Ra-230,88,230,5580,not stable
+816,La-142,57,142,5466,not stable
+817,As-78,33,78,5442,not stable
+818,Pb-199,82,199,5400,not stable
+819,Ge-78,32,78,5280,not stable
+820,Cf-255,98,255,5100,not stable
+821,Ba-139,56,139,4983.6,not stable
+822,Ge-75,32,75,4966.8,not stable
+823,I-120,53,120,4896,not stable
+824,Pr-137,59,137,4608,not stable
+825,Kr-87,36,87,4578,not stable
+826,Yb-164,70,164,4548,not stable
+827,Er-163,68,163,4500,not stable
+828,Kr-77,36,77,4464,not stable
+829,Yb-178,70,178,4440,not stable
+830,Am-237,95,237,4380,not stable
+831,Sm-142,62,142,4349.4,not stable
+832,Nb-97,41,97,4326,not stable
+833,Te-129,52,129,4176,not stable
+834,Tl-195,81,195,4176,not stable
+835,Ag-104,47,104,4152,not stable
+836,Ta-174,73,174,4104,not stable
+837,Ga-68,31,68,4062.6,not stable
+838,Ag-103,47,103,3942,not stable
+839,Cm-249,96,249,3849,not stable
+840,Hf-183,72,183,3841.2,not stable
+841,Te-117,52,117,3720,not stable
+842,Np-240,93,240,3714,not stable
+843,Bi-212,83,212,3633,not stable
+844,Tb-148,65,148,3600,not stable
+845,Sn-128,50,128,3544.2,not stable
+846,La-131,57,131,3540,not stable
+847,In-108,49,108,3480,not stable
+848,Ir-183,77,183,3480,not stable
+849,Cd-104,48,104,3462,not stable
+850,Sc-49,21,49,3432,not stable
+851,Zn-69,30,69,3384,not stable
+852,Ho-156,67,156,3360,not stable
+853,Cl-39,17,39,3336,not stable
+854,Bk-251,97,251,3336,not stable
+855,Cd-105,48,105,3330,not stable
+856,As-70,33,70,3156,not stable
+857,I-134,53,134,3150,not stable
+858,Ru-94,44,94,3108,not stable
+859,Lu-167,71,167,3090,not stable
+860,Nd-136,60,136,3039,not stable
+861,Cd-118,48,118,3018,not stable
+862,Ta-185,73,185,2964,not stable
+863,Au-200,79,200,2904,not stable
+864,Ho-155,67,155,2880,not stable
+865,Mn-51,25,51,2772,not stable
+866,Eu-158,63,158,2754,not stable
+867,Bi-213,83,213,2735.4,not stable
+868,Cs-125,55,125,2700,not stable
+869,In-117,49,117,2592,not stable
+870,Au-190,79,190,2568,not stable
+871,Cr-49,24,49,2538,not stable
+872,Ra-227,88,227,2532,not stable
+873,Te-134,52,134,2508,not stable
+874,Se-70,34,70,2466,not stable
+875,Xe-121,54,121,2406,not stable
+876,Xe-120,54,120,2400,not stable
+877,Sb-130,51,130,2370,not stable
+878,Am-246,95,246,2340,not stable
+879,Nd-137,60,137,2310,not stable
+880,Zn-63,30,63,2308.2,not stable
+881,Pa-227,91,227,2298,not stable
+882,Th-236,90,236,2250,not stable
+883,Cl-38,17,38,2234.4,not stable
+884,W-179,74,179,2223,not stable
+885,Pb-196,82,196,2220,not stable
+886,Ta-172,73,172,2208,not stable
+887,Po-203,84,203,2202,not stable
+888,Bi-200,83,200,2184,not stable
+889,Np-233,93,233,2172,not stable
+890,Pb-211,82,211,2166,not stable
+891,Er-159,68,159,2160,not stable
+892,Sn-111,50,111,2118,not stable
+893,Os-196,76,196,2094,not stable
+894,Pu-232,94,232,2022,not stable
+895,Cs-138,55,138,2004.6,not stable
+896,Ho-159,67,159,1983,not stable
+897,Tl-194,81,194,1980,not stable
+898,V-47,23,47,1956,not stable
+899,In-107,49,107,1944,not stable
+900,Sb-115,51,115,1926,not stable
+901,Br-84,35,84,1908,not stable
+902,Pt-199,78,199,1848,not stable
+903,Rh-97,45,97,1842,not stable
+904,At-206,85,206,1836,not stable
+905,Th-226,90,226,1834.2,not stable
+906,Tm-161,69,161,1812,not stable
+907,W-190,74,190,1800,not stable
+908,Nd-139,60,139,1782,not stable
+909,Cs-130,55,130,1752.6,not stable
+910,Ho-164,67,164,1740,not stable
+911,Rn-209,86,209,1710,not stable
+912,Lu-178,71,178,1704,not stable
+913,Pb-214,82,214,1608,not stable
+914,At-205,85,205,1572,not stable
+915,Au-201,79,201,1560,not stable
+916,Ho-160,67,160,1536,not stable
+917,Br-74,35,74,1524,not stable
+918,Es-256,99,256,1524,not stable
+919,Pu-235,94,235,1518,not stable
+920,Te-131,52,131,1500,not stable
+921,I-128,53,128,1499.4,not stable
+922,Pa-235,91,235,1470,not stable
+923,Rn-223,86,223,1458,not stable
+924,Pr-146,59,146,1449,not stable
+925,Pr-135,59,135,1440,not stable
+926,Ag-106,47,106,1437.6,not stable
+927,Rn-212,86,212,1434,not stable
+928,Cu-60,29,60,1422,not stable
+929,U-239,92,239,1407,not stable
+930,Pd-111,46,111,1404,not stable
+931,Sb-131,51,131,1381.8,not stable
+932,Gd-145,64,145,1380,not stable
+933,Am-247,95,247,1380,not stable
+934,Rb-79,37,79,1374,not stable
+935,Ce-130,58,130,1374,not stable
+936,Se-83,34,83,1338,not stable
+937,Sr-81,38,81,1338,not stable
+938,Sm-155,62,155,1338,not stable
+939,Th-233,90,233,1338,not stable
+940,K-44,19,44,1327.8,not stable
+941,Fr-223,87,223,1320,not stable
+942,Rh-107,45,107,1302,not stable
+943,Tm-162,69,162,1302,not stable
+944,Os-180,76,180,1290,not stable
+945,Pd-99,46,99,1284,not stable
+946,Ga-70,31,70,1268.4,not stable
+947,Pm-141,61,141,1254,not stable
+948,C-11,6,11,1223.4,not stable
+949,Ag-115,47,115,1200,not stable
+950,Hg-190,80,190,1200,not stable
+951,Fr-212,87,212,1200,not stable
+952,Bi-214,83,214,1194,not stable
+953,Tb-163,65,163,1170,not stable
+954,Er-156,68,156,1170,not stable
+955,Re-179,75,179,1170,not stable
+956,Cf-244,98,244,1164,not stable
+957,I-119,53,119,1146,not stable
+958,Ge-67,32,67,1134,not stable
+959,Yb-162,70,162,1132.2,not stable
+960,Y-94,39,94,1122,not stable
+961,Se-81,34,81,1107,not stable
+962,Tc-104,43,104,1098,not stable
+963,Ba-141,56,141,1096.2,not stable
+964,Eu-159,63,159,1086,not stable
+965,Sn-109,50,109,1080,not stable
+966,Dy-151,66,151,1074,not stable
+967,Rb-88,37,88,1066.8,not stable
+968,Pd-98,46,98,1062,not stable
+969,Br-80,35,80,1060.8,not stable
+970,Rb-78,37,78,1059.6,not stable
+971,Yb-167,70,167,1050,not stable
+972,K-45,19,45,1038,not stable
+973,Pt-184,78,184,1038,not stable
+974,Pr-144,59,144,1036.8,not stable
+975,U-242,92,242,1008,not stable
+976,Cm-251,96,251,1008,not stable
+977,Sb-120,51,120,953.4,not stable
+978,Sb-116,51,116,948,not stable
+979,Mo-91,42,91,929.4,not stable
+980,As-69,33,69,913.8,not stable
+981,Ga-65,31,65,912,not stable
+982,Te-114,52,114,912,not stable
+983,Tm-175,69,175,912,not stable
+984,Rb-89,37,89,909,not stable
+985,Ho-162,67,162,900,not stable
+986,Ir-182,77,182,900,not stable
+987,In-112,49,112,898.2,not stable
+988,Sm-140,62,140,889.2,not stable
+989,Np-232,93,232,882,not stable
+990,Mo-101,42,101,876.6,not stable
+991,Nb-88,41,88,870,not stable
+992,Tc-101,43,101,852,not stable
+993,La-143,57,143,852,not stable
+994,Fr-222,87,222,852,not stable
+995,Xe-138,54,138,844.8,not stable
+996,Np-241,93,241,834,not stable
+997,I-118,53,118,822,not stable
+998,Pr-147,59,147,804,not stable
+999,Re-178,75,178,792,not stable
+1000,Pr-136,59,136,786,not stable
+1001,Ag-102,47,102,774,not stable
+1002,Ba-127,56,127,762,not stable
+1003,Ho-157,67,157,756,not stable
+1004,Te-133,52,133,750,not stable
+1005,Nd-151,60,151,746.4,not stable
+1006,Nd-135,60,135,744,not stable
+1007,Pb-194,82,194,720,not stable
+1008,Ar-44,18,44,712.2,not stable
+1009,Ho-154,67,154,705.6,not stable
+1010,La-129,57,129,696,not stable
+1011,Kr-74,36,74,690,not stable
+1012,Nd-152,60,152,684,not stable
+1013,Mo-102,42,102,678,not stable
+1014,Ag-101,47,101,666,not stable
+1015,Yb-163,70,163,663,not stable
+1016,Ba-124,56,124,660,not stable
+1017,Pr-134,59,134,660,not stable
+1018,Lu-165,71,165,644.4,not stable
+1019,Au-186,79,186,642,not stable
+1020,Ba-142,56,142,636,not stable
+1021,Ta-186,73,186,630,not stable
+1022,Y-95,39,95,618,not stable
+1023,Sn-108,50,108,618,not stable
+1024,Ce-131,58,131,612,not stable
+1025,Sm-141,62,141,612,not stable
+1026,N-13,7,13,597.9,not stable
+1027,Rh-96,45,96,594,not stable
+1028,Yb-165,70,165,594,not stable
+1029,La-136,57,136,592.2,not stable
+1030,Cu-62,29,62,580.38,not stable
+1031,Mg-27,12,27,567.48,not stable
+1032,Ta-178,73,178,558.6,not stable
+1033,Bi-197,83,197,558,not stable
+1034,Cs-139,55,139,556.2,not stable
+1035,Rn-207,86,207,555,not stable
+1036,At-204,85,204,552,not stable
+1037,Pa-236,91,236,546,not stable
+1038,U-228,92,228,546,not stable
+1039,As-79,33,79,540.6,not stable
+1040,Sm-143,62,143,525,not stable
+1041,Ca-49,20,49,523.08,not stable
+1042,Rh-98,45,98,522,not stable
+1043,La-130,57,130,522,not stable
+1044,Dy-168,66,168,522,not stable
+1045,Pa-237,91,237,522,not stable
+1046,Fe-53,26,53,510.6,not stable
+1047,Nd-134,60,134,510,not stable
+1048,Gd-162,64,162,504,not stable
+1049,Au-187,79,187,504,not stable
+1050,Hg-206,80,206,489,not stable
+1051,Ga-74,31,74,487.2,not stable
+1052,Sm-157,62,157,481.8,not stable
+1053,Yb-179,70,179,480,not stable
+1054,Pb-197,82,197,480,not stable
+1055,Zr-85,40,85,471.6,not stable
+1056,K-38,19,38,458.16,not stable
+1057,Tc-105,43,105,456,not stable
+1058,Tb-162,65,162,456,not stable
+1059,Bi-215,83,215,456,not stable
+1060,Ac-231,89,231,450,not stable
+1061,Sr-93,38,93,445.38,not stable
+1062,Cd-103,48,103,438,not stable
+1063,Dy-150,66,150,430.2,not stable
+1064,Th-235,90,235,426,not stable
+1065,Y-83,39,83,424.8,not stable
+1066,Ta-170,73,170,405.6,not stable
+1067,Sb-113,51,113,400.2,not stable
+1068,Al-29,13,29,393.6,not stable
+1069,Br-78,35,78,387.6,not stable
+1070,La-134,57,134,387,not stable
+1071,In-106,49,106,372,not stable
+1072,Dy-167,66,167,372,not stable
+1073,Fe-61,26,61,358.8,not stable
+1074,Cr-56,24,56,356.4,not stable
+1075,Cs-123,55,123,352.8,not stable
+1076,Te-115,52,115,348,not stable
+1077,Ti-51,22,51,345.6,not stable
+1078,Lu-180,71,180,342,not stable
+1079,Cd-102,48,102,330,not stable
+1080,Tm-174,69,174,324,not stable
+1081,Ar-43,18,43,322.2,not stable
+1082,Pm-153,61,153,315,not stable
+1083,Hg-205,80,205,312,not stable
+1084,La-128,57,128,310.8,not stable
+1085,Cu-66,29,66,307.2,not stable
+1086,In-105,49,105,304.2,not stable
+1087,S-37,16,37,303,not stable
+1088,Rh-95,45,95,301.2,not stable
+1089,Fr-221,87,221,294,not stable
+1090,Tl-207,81,207,286.2,not stable
+1091,Se-71,34,71,284.4,not stable
+1092,Ru-108,44,108,273,not stable
+1093,Gd-144,64,144,268.2,not stable
+1094,Kr-75,36,75,257.4,not stable
+1095,Tc-92,43,92,255,not stable
+1096,Dy-149,66,149,252,not stable
+1097,Tl-206,81,206,252,not stable
+1098,Pm-139,61,139,249,not stable
+1099,Pm-152,61,152,247.2,not stable
+1100,Xe-137,54,137,229.08,not stable
+1101,Rb-77,37,77,226.2,not stable
+1102,Nb-87,41,87,225,not stable
+1103,Ru-107,44,107,225,not stable
+1104,V-52,23,52,224.58,not stable
+1105,Er-154,68,154,223.8,not stable
+1106,Sn-130,50,130,223.2,not stable
+1107,At-220,85,220,222.6,not stable
+1108,Ru-92,44,92,219,not stable
+1109,Cs-128,55,128,218.4,not stable
+1110,I-122,53,122,217.8,not stable
+1111,Sb-118,51,118,216,not stable
+1112,Lu-181,71,181,210,not stable
+1113,Cr-55,24,55,209.82,not stable
+1114,Sb-114,51,114,209.4,not stable
+1115,Br-73,35,73,204,not stable
+1116,Pr-140,59,140,203.4,not stable
+1117,Ne-24,10,24,202.8,not stable
+1118,Fr-224,87,224,199.8,not stable
+1119,Dy-148,66,148,198,not stable
+1120,Hf-169,72,169,194.4,not stable
+1121,Kr-89,36,89,189,not stable
+1122,Tc-91,43,91,188.4,not stable
+1123,Se-84,34,84,186,not stable
+1124,Pd-97,46,97,186,not stable
+1125,Re-190,75,190,186,not stable
+1126,Po-218,84,218,186,not stable
+1127,Tl-208,81,208,183.18,not stable
+1128,Ce-145,58,145,180.6,not stable
+1129,Tb-164,65,164,180,not stable
+1130,Ho-168,67,168,179.4,not stable
+1131,Br-85,35,85,174,not stable
+1132,Hg-207,80,207,174,not stable
+1133,Cu-69,29,69,171,not stable
+1134,Ho-170,67,170,165.6,not stable
+1135,Cd-119,48,119,161.4,not stable
+1136,Ag-116,47,116,160.8,not stable
+1137,Rb-90,37,90,158,not stable
+1138,Ga-64,31,64,157.62,not stable
+1139,Tl-190,81,190,156,not stable
+1140,Eu-143,63,143,155.4,not stable
+1141,Cs-121,55,121,155,not stable
+1142,Sm-139,62,139,154.2,not stable
+1143,As-68,33,68,151.6,not stable
+1144,Sb-133,51,133,150,not stable
+1145,P-30,15,30,149.88,not stable
+1146,Fr-227,87,227,148.2,not stable
+1147,Zn-71,30,71,147,not stable
+1148,Re-180,75,180,146.4,not stable
+1149,Pd-114,46,114,145.2,not stable
+1150,Ac-233,89,233,145,not stable
+1151,In-119,49,119,144,not stable
+1152,Zn-60,30,60,142.8,not stable
+1153,Ag-108,47,108,142.2,not stable
+1154,Pr-148,59,148,137.4,not stable
+1155,Sr-79,38,79,135,not stable
+1156,Al-28,13,28,134.484,not stable
+1157,Sn-129,50,129,133.8,not stable
+1158,Np-242,93,242,132,not stable
+1159,Bi-216,83,216,130.2,not stable
+1160,Tl-209,81,209,129.66,not stable
+1161,Bi-211,83,211,128.4,not stable
+1162,Mo-89,42,89,126.6,not stable
+1163,Tb-165,65,165,126.6,not stable
+1164,Ac-223,89,223,126,not stable
+1165,Ag-99,47,99,124,not stable
+1166,Hf-167,72,167,123,not stable
+1167,O-15,8,15,122.24,not stable
+1168,Pd-96,46,96,122,not stable
+1169,Ac-230,89,230,122,not stable
+1170,Ho-153,67,153,120.6,not stable
+1171,Tm-164,69,164,120,not stable
+1172,Ac-232,89,232,119,not stable
+1173,Sn-106,50,106,115.2,not stable
+1174,Tm-176,69,176,111,not stable
+1175,Pm-136,61,136,107,not stable
+1176,K-46,19,46,105,not stable
+1177,Pm-154,61,154,103.8,not stable
+1178,Sc-50,21,50,102.5,not stable
+1179,Ti-52,22,52,102,not stable
+1180,Te-113,52,113,102,not stable
+1181,Cs-126,55,126,98.4,not stable
+1182,V-53,23,53,96.6,not stable
+1183,Co-62,27,62,90,not stable
+1184,Ir-180,77,180,90,not stable
+1185,Zn-61,30,61,89.1,not stable
+1186,Pr-138,59,138,87,not stable
+1187,Er-173,68,173,86.04,not stable
+1188,Mn-57,25,57,85.4,not stable
+1189,Cd-101,48,101,81.6,not stable
+1190,Cu-59,29,59,81.5,not stable
+1191,Cl-40,17,40,81,not stable
+1192,Rh-109,45,109,80,not stable
+1193,Br-72,35,72,78.6,not stable
+1194,Tl-210,81,210,78,not stable
+1195,Ho-150,67,150,76.8,not stable
+1196,Rb-82,37,82,76.38,not stable
+1197,Sr-94,38,94,75.3,not stable
+1198,Sb-111,51,111,75,not stable
+1199,Ag-117,47,117,73.6,not stable
+1200,In-114,49,114,71.9,not stable
+1201,O-14,8,14,70.606,not stable
+1202,Rh-94,45,94,70.6,not stable
+1203,Y-81,39,81,70.4,not stable
+1204,Gd-142,64,142,70.2,not stable
+1205,Fe-62,26,62,68,not stable
+1206,U-227,92,227,66,not stable
+1207,F-17,9,17,64.49,not stable
+1208,Cs-140,55,140,63.7,not stable
+1209,In-103,49,103,60,not stable
+1210,At-219,85,219,56,not stable
+1211,Rn-220,86,220,55.6,not stable
+1212,Ir-196,77,196,52,not stable
+1213,Rh-104,45,104,42.3,not stable
+1214,Pm-142,61,142,40.5,not stable
+1215,Ra-222,88,222,38,not stable
+1216,Rb-80,37,80,33.4,not stable
+1217,Cs-124,55,124,30.8,not stable
+1218,Rh-106,45,106,29.8,not stable
+1219,Au-202,79,202,28.8,not stable
+1220,Ra-221,88,221,28,not stable
+1221,Fr-220,87,220,27.4,not stable
+1222,O-19,8,19,26.464,not stable
+1223,Ag-110,47,110,24.6,not stable
+1224,In-121,49,121,23.1,not stable
+1225,Tb-146,65,146,23,not stable
+1226,C-10,6,10,19.255,not stable
+1227,Ne-19,10,19,17.22,not stable
+1228,Rh-108,45,108,16.8,not stable
+1229,Nb-99,41,99,15,not stable
+1230,Eu-144,63,144,10.2,not stable
+1231,Pm-140,61,140,9.2,not stable
+1232,N-16,7,16,7.13,not stable
+1233,Tc-102,43,102,5.28,not stable
+1234,In-118,49,118,5,not stable
+1235,Ag-114,47,114,4.6,not stable
+1236,Rn-219,86,219,3.96,not stable
+1237,Eu-142,63,142,2.34,not stable
+1238,Cl-34,17,34,1.5264,not stable
+1239,At-218,85,218,1.5,not stable
+1240,Th-224,90,224,1.05,not stable
+1241,Th-223,90,223,0.6,not stable
+1242,Po-211,84,211,0.516,not stable
+1243,Cu-57,29,57,0.1963,not stable
+1244,Po-216,84,216,0.145,not stable
+1245,Rn-218,86,218,0.035,not stable
+1246,At-217,85,217,0.0323,not stable
+1247,Fr-219,87,219,0.02,not stable
+1248,Ra-220,88,220,0.0179,not stable
+1249,Ra-219,88,219,0.01,not stable
+1250,Po-215,84,215,0.001781,not stable
+1251,Rn-217,86,217,0.00054,not stable
+1252,At-216,85,216,0.0003,not stable
+1253,Po-214,84,214,0.0001643,not stable
+1254,At-215,85,215,0.0001,not stable
+1255,Rn-216,86,216,4.5e-05,not stable
+1256,Po-213,84,213,4.2e-06,not stable
+1257,Rn-215,86,215,2.3e-06,not stable
+1258,Po-212,84,212,2.99e-07,not stable
