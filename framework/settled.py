@@ -63,7 +63,7 @@ def guards():
     g('actualisation depth: from the current earliest active pylon', earliest_active)
 
     # the movement and its exact conversion
-    g('movement: shares are squares of amplitudes; 1836.152674', movement.check_movement)
+    g('movement: shares are squares of amplitudes; proton/electron 1836.152670', movement.check_movement)
     g('weigher: weight read from the movement', weigh.check_weigher)
 
     # light is purely the actualisation depth, read in the funnel of the deepest break

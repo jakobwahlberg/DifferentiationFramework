@@ -10,7 +10,7 @@ What the exact results (1/alpha = 137.035999198; proton/electron = 1836.152670 w
   2. It leans at the edge of coherence: lean^2 = 1/2 - 0.2411481 * E * pull, so r = sqrt(2 (1/lean^2 - 1)) ~ sqrt 2.
   3. THE EXACT CONVERSION: the movement gives amplitudes  a_i = 1 + r cos(t + phi_i),  phi = 0, -120, +120 degrees.
      What is read out (weight, light) is the SQUARE of the amplitude, normalised over the three:  share_i = a_i^2 / sum.
-     This is what made 1836.152674 exact. Any reading of weight or light goes through it: square the movement's
+     This is what brings proton/electron to nine digits. Any reading of weight or light goes through it: square the movement's
      amplitude, never a bare count.
   4. It closes over a whole turn: 1/alpha = 4 pi / c; the tension (c / 4 pi)^2, two ends multiply.
 """
@@ -82,10 +82,11 @@ def shares(r=None, t=TWIST):
 
 
 def check_movement():
-    """Guard: the conversion reproduces the exact results it came from. Fails if anyone changes it."""
+    """Guard: the conversion stays where it is, beside the measured ratios (CODATA 2022: 206.7682827(46) and
+    1836.152673426(32)). Fails if anyone changes it. The measured values are only what it is set beside."""
     s = shares()
     mu_e = s[1] / s[2]
     p_e = 1 / (2 * s[2] * (1 + float(EPS)))
-    assert abs(mu_e - 206.7682827) < 5e-5, mu_e
-    assert abs(p_e - 1836.152674) < 5e-5, p_e
+    assert abs(mu_e - 206.7682827) < 1e-5, mu_e
+    assert abs(p_e - 1836.152673426) < 1e-5, p_e
     return True

@@ -118,7 +118,7 @@ class Proton:
         self.energy = Instance(E)
         self.twist_end = Instance(C / (4 * pi))          # each end holds c/4 pi (step 22)
         self.gravity_part = Instance(E * PULL)
-        self.gravity_side = gravity_side                 # 'structure' (P17) or 'instance' (22:30): choice C5
+        self.gravity_side = gravity_side                 # 'instance' (7 Dec 22:30; 10 Dec: energy = gravity) or 'structure' (P17, 6 Dec wording): choice C5
         self.light = Instance(1 - float(K))
         self.colour_depth = node.depth
         # Weight: the number of nodes involved in actualizing the front: the front and the nodes it
@@ -250,7 +250,7 @@ class Configuration:
         self.thread.record(Event.COHERES, 'range_as_alignment', 'exact_shares', 'direction')
         return n
 
-    def actualise_at_front(self, share=None, gravity_side='structure'):
+    def actualise_at_front(self, share=None, gravity_side='instance'):
         """Event 4: an attempt outside the front's range: the act. Twist on the instance and on the node (P17): the
         instance's end leaves with the proton; the node's end goes on its tether's ledger. The node stays."""
         f = self.live_front()
@@ -267,7 +267,7 @@ class Configuration:
                            'direction', 'tension')
         return p
 
-    def join(self, other, at_node, u, D, spread_way=0, gravity_side='structure'):
+    def join(self, other, at_node, u, D, spread_way=0, gravity_side='instance'):
         """Event 7 (8 if at_node is in a joiner, 11 if `other` was cut off): `other` arrives pointing any way with
         disagreement u. Inside the range it meets, it joins; the connection is the act (one, once): a proton, with the
         twist split (joiner's end leaves; host's end held on the host's tether while it bears). Depth-weighted
@@ -384,7 +384,7 @@ class Configuration:
                 self.let_go(j)
         return bearing
 
-    def constellation_acts(self, nodes, gravity_side='structure'):
+    def constellation_acts(self, nodes, gravity_side='instance'):
         """Event 5: a constellation actualises whole, at one depth (P19): one act count. Which nodes form one is not
         stated as a rule; the caller must say."""
         use('P19_ONE_DEPTH')

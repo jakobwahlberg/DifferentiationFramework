@@ -203,7 +203,7 @@ class Weigher:
 def check_weigher():
     """Guards: same movement for the break alone and for structures; weight compared with weight."""
     w = Weigher()
-    assert abs(w.m_p / w.m_e - 1836.152674) < 5e-5, w.m_p
+    assert abs(w.m_p / w.m_e - 1836.152673426) < 1e-5, w.m_p
     assert w.s is not None and len(w.s) == 3
     return True
 

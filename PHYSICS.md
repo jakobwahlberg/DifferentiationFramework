@@ -12,7 +12,7 @@ A reading aid for physicists. It maps the framework's words onto the nearest sta
 | light | the mass an atom lacks against its parts (the mass defect) | photons |
 | neutron | a node of the structure, before it acts | the neutron as a particle with its own mass |
 | proton | a node read when the structure acts; x counts them | a separate constituent beside neutrons |
-| gravity's part | the product E × pull, a small correction | a gravitational prediction |
+| gravity's part | the product E × pull: the remaining tension at work. It sets the small departures of the lean and the twist | a gravitational prediction |
 
 ## Dictionary
 
