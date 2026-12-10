@@ -169,12 +169,12 @@ def guards():
         return True
     g('not cohering by chance: computed from its definition', not_cohering_by_chance_is_computed)
 
-    # the twist is computed, with nothing measured put in (10 Dec): half of g off, and twist back to the configuration
-    # through the two ends as a product, each end with the rest: (2/3)(2/3) k
+    # the twist is computed, with nothing measured put in (10 Dec): half of g off, twist back to the configuration
+    # through the two ends as a product, each end with the rest, (2/3)(2/3) k; the amount through its own level twice
     def twist_is_computed():
         from . import constants as K_
         g_ = float(K_.E) * K_.PULL
-        want = 2 / 9 - g_ / 2 + (2 / 3) ** 2 * float(K_.K) * g_
+        want = 2 / 9 - (1 / 2 - (2 / 3) ** 2 * float(K_.K)) * g_ / (1 + g_) ** 2
         assert movement.TWIST == movement.twist() and abs(movement.TWIST - want) < 1e-18
         assert abs(movement.TWIST - movement.TWIST_RECORDED) < 0.000143 * g_, 'inside what the measured muon allows'
         src = _src(movement)

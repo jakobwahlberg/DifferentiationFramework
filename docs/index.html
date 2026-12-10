@@ -177,7 +177,7 @@ footer{padding-top:26px;padding-bottom:44px;font-size:13px;color:var(--muted)}
 const K = (1 - Math.sqrt(2 / 3)) / 2;
 const sOpen = n => (1 - Math.sqrt(n / (n + 2))) / 2;
 const S_CHANCE = 0.2411481;            // computed in constants.py (not_cohering_by_chance); its value
-const TWIST = (() => { const a = theAct(), g = a.E * a.pull; return 2 / 9 - g / 2 + (4 / 9) * K * g; })();   // computed as movement.twist: half of g off, twist back to the configuration through the two ends, (2/3)(2/3) k
+const TWIST = (() => { const a = theAct(), g = a.E * a.pull; return 2 / 9 - (1 / 2 - (4 / 9) * K) * g / ((1 + g) * (1 + g)); })();   // computed as movement.twist: half of g off, twist back to the configuration through the two ends, (2/3)(2/3) k; the amount through its own level twice
 const END = 1 / K - 1;                 // 9.899 steps a node bears
 const LONE = (1 - 1 / Math.sqrt(3)) / 2; // 0.211325, the load of one turn
 const ME_U = 0.000548579909065;        // electron mass in u (measure.py)

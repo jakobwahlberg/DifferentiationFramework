@@ -23,8 +23,8 @@ from .rules import use
 TWIST_RECORDED = 0.2222209462
 
 
-def twist(ends='rest'):
-    """THE TWIST, COMPUTED (10 Dec): 2/9 - g/2 + (2/3)^2 k g, with g = E x pull. Nothing measured goes in.
+def twist(ends='rest', level=True):
+    """THE TWIST, COMPUTED (10 Dec): 2/9 - (1/2 - (2/3)^2 k) g / (1 + g)^2, with g = E x pull. Nothing measured goes in.
 
     What it says happens (README). The act twists by 2/9, the break done to itself. The twist leaves a tension; what
     has not settled is the remaining tension, which wants to resolve: energy and gravity are that one thing (author,
@@ -34,22 +34,28 @@ def twist(ends='rest'):
       - the configuration, k, gets twist back through the cut's two ends. The double is a product, never the ends
         added (record, 8 Dec): each end falls with the rest, 2/3, so (2/3) (2/3) k g. The same count gives the twist
         itself: one end with the picked, one with the rest, 1/3 x 2/3 = 2/9;
-      - the two ends live with the tension, so this is on the twist and not on the lean (tried on the lean: the muon
-        misses by hundreds of uncertainties).
+      - the amount passes its own level once for each end: an amount passing a level of range x arrives divided by
+        1 + x (step 23), so g arrives as g / (1 + g)^2;
+      - the two ends live with the tension, so all of this is on the twist and not on the lean (tried on the lean: it
+        misses).
     The same g takes the not-cohering share off the lean (`lean_squared`).
 
-    STANDING: A READING, NOT A DERIVATION. The expression was found on 10 Dec by trying simple ones against what the
-    muon and the proton ask (0.459216 +- 0.000143 and 0.4592189 +- 0.0000001 of g; the two agree). In a family of 533
-    simple expressions it stands alone; a made-up target gets a hit that close 0.4 % of the time, and the family was
-    drawn up afterwards. The reading in the author's statements was put together after the number was seen.
-    Result: muon/electron 0.04 uncertainties from measured; proton/electron 1836.1526728 against 1836.152673426(32),
-    0.37 parts per billion apart. What is left is of the size of the next order in g (0.92 +- 0.04 of g squared).
-    ends='k_and_c' reads the two ends at k and at c, (2/9)(k + c): proton 2.0 parts per billion low. Tried 10 Dec and
-    set aside; printed by `python -m framework.last_amounts`."""
-    use('ENERGY_IS_GRAVITY'); use('TWO_ENDS_PRODUCT'); use('LOCAL_HALF'); use('GRAVITY_PART')
+    Result: proton/electron 1836.152673424 against the measured 1836.152673426(32), inside it; muon/electron 0.02
+    uncertainties from measured.
+
+    STANDING: A READING, NOT A DERIVATION. The first-order form was found on 10 Dec by trying simple expressions
+    against what the muon and the proton ask (0.459216 +- 0.000143 and 0.4592189 +- 0.0000001 of g; the two agree).
+    In a family of 533 it stands alone; a made-up target gets a hit that close 0.4 % of the time, and the family was
+    drawn up afterwards. The level step was added after seeing that what was left (0.37 parts per billion) was of the
+    size of the next order; other next-order forms land inside the proton's measurement too, and the proton cannot
+    tell them apart. This one is taken because it is the framework's own level rule.
+    level=False leaves the level out (proton 0.37 parts per billion low). ends='k_and_c' reads the two ends at k and
+    at c (2.0 low; set aside). `python -m framework.last_amounts` prints them."""
+    use('ENERGY_IS_GRAVITY'); use('TWO_ENDS_PRODUCT'); use('LOCAL_HALF'); use('GRAVITY_PART'); use('LEVELS')
     g = float(E) * PULL
     back = (2 / 3) ** 2 * float(K) if ends == 'rest' else (2 / 9) * (float(K) + float(C))
-    return 2 / 9 - g / 2 + back * g
+    amount = g / (1 + g) ** 2 if level else g
+    return 2 / 9 - (1 / 2 - back) * amount
 
 
 TWIST = twist()
