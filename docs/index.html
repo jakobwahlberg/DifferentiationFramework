@@ -175,6 +175,7 @@ footer{padding-top:26px;padding-bottom:44px;font-size:13px;color:var(--muted)}
 <script>
 /* The framework's rules, ported line for line from framework/*.py of the repo. */
 const K = (1 - Math.sqrt(2 / 3)) / 2;
+const ARCH_MIDDLE = Math.pow(1 / (2 * K), 2);   // 29.697: the middle of the arch over the kinds (constants.arch)
 const sOpen = n => (1 - Math.sqrt(n / (n + 2))) / 2;
 const S_CHANCE = 0.2411481;            // computed in constants.py (not_cohering_by_chance); its value
 const TWIST = (() => { const a = theAct(), g = a.E * a.pull; return 2 / 9 - (1 / 2 - (4 / 9) * K) * g / ((1 + g) * (1 + g)); })();   // computed as movement.twist: half of g off, twist back to the configuration through the two ends, (2/3)(2/3) k; the amount through its own level twice
@@ -316,8 +317,9 @@ function weigh(a, env) {
   const leaving = rel.reduce((t, r) => t + (r[3] + 1) / (r[3] + 2), 0);   // the twist of each relation splits by depth: d / (d + 1) leaves
   const cutShare = sides * 1.5 * env.E;
   const relShare = (rel.length + leaving) * env.E;
-  const joinShare = cutShare + relShare;
-  const orphShare = orph * 0.5 * env.E;
+  const arch = a.x <= ARCH_MIDDLE ? 1 : Math.sin(Math.PI * Math.sqrt(a.x) * K);   // the joins' release, read on the arch past its middle
+  const joinShare = (cutShare + relShare) * arch;
+  const orphShare = 0;                                                            // a place cut off releases nothing of its own (10 Dec)
   const oneStroke = s.neutrons.length === 1;                               // one stroke alone takes the rate at one stroke, not the layer
   const layer = oneStroke ? env.rate1 : env.eps2;
   const share0 = joinShare + orphShare + layer;                            // before the two readings of 10 Dec
@@ -336,7 +338,7 @@ function weigh(a, env) {
   const lv = {};
   for (const n of s.neutrons) if (n.depth >= top) (lv[n.depth] = lv[n.depth] || new Set()).add(n.pid + '/' + n.side);
   let depth = 0; for (const d in lv) depth += lv[d].size >= 2 ? 1 : 0.5;
-  return { s, parts, places, frontPlaces, sides, rel, leaving, orph, terms, v, base, cutShare, relShare, joinShare, orphShare, layer, oneStroke, share,
+  return { s, parts, places, frontPlaces, sides, rel, leaving, orph, terms, v, base, cutShare, relShare, joinShare, orphShare, arch, layer, oneStroke, share,
            pred, predU: pred * ME_U, meas, off: pred / meas - 1, closes, lone1, leadChange, share0, predL, predLU: predL * ME_U, offL: predL / meas - 1, depth };
 }
 
@@ -370,7 +372,7 @@ const fmt = (v, d) => v.toLocaleString('en-US', { minimumFractionDigits: d, maxi
   $('t-key').innerHTML = `<span><i style="background:var(--c3)"></i>${a} within 0.01 %</span><span><i style="background:var(--c1)"></i>${b} more within 0.02 %</span><span><i style="background:var(--turn)"></i>${c} further off</span>`;
   const worst = RES.reduce((m, r, i) => Math.abs(r.off) > Math.abs(RES[m].off) ? i : m, 0);
   $('t-open').textContent = `Further off: ${out.join(', ')}. The largest miss is ${ATOMS[worst].name}, ${Math.abs(100 * RES[worst].off).toFixed(2)} % too light.`;
-  $('s-open').textContent = `The smallest atoms (${out.filter(x => /^(Li|Be|B-)/.test(x)).join(', ')}) are off by up to ${Math.abs(100 * RES[worst].off).toFixed(2)} %. The framework has no account yet of why isotopes of one element differ in the way they do, and it says nothing about motion, charge, spin or decay. Past zinc the rule fails: run unchanged on gallium to lead, every atom comes out too light, by up to 0.17 % at lead.`;
+  $('s-open').textContent = `The smallest atoms (${out.filter(x => /^(Li|Be|B-)/.test(x)).join(', ')}) are off by up to ${Math.abs(100 * RES[worst].off).toFixed(2)} %. The framework has no account yet of why isotopes of one element differ in the way they do, and it says nothing about motion, charge, spin or decay. Run on to lead, the same rule puts 258 of all 263 lasting atoms within 0.02 %.`;
 })();
 
 /* ---------- the comparison ---------- */

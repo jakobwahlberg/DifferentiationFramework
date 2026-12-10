@@ -182,6 +182,27 @@ def guards():
         return True
     g('the twist: computed, nothing measured put in', twist_is_computed)
 
+    # the arch over the kinds is in the mass (10 Dec): the joins' release is read on it past its middle, with no step;
+    # a place cut off releases nothing of its own
+    def arch_in_the_mass():
+        from . import constants as K_
+        from math import sin as _sin, pi as _pi, sqrt as _sqrt
+        from .configurations import configuration_of
+        k_ = float(K_.K)
+        assert K_.arch(2) == 1.0 and K_.arch(29) == 1.0 and abs(K_.arch(float(K_.ARCH_MIDDLE)) - 1.0) < 1e-12
+        assert abs(K_.arch(30) - _sin(_pi * _sqrt(30) * k_)) < 1e-15 and 1 - K_.arch(30) < 1e-4, 'no step at the middle'
+        assert abs(_sin(_pi * _sqrt(float(K_.LAST_KIND)) * k_)) < 1e-12, 'nothing at the last kind'
+        w = weigh.Weigher()
+        for x, W in ((20, 40), (50, 120), (82, 208)):
+            s = configuration_of(x, W)
+            joins = w.releases(s, arch=False) - float(K_.EPS2)
+            assert abs(w.releases(s) - (float(K_.EPS2) + joins * K_.arch(x))) < 1e-15, (x, W)
+            assert w.releases(s, arch=False) == w.releases(s, arch=False, cut_off_ends=False)
+        s = configuration_of(82, 208)
+        assert w.releases(s, arch=False, cut_off_ends=True) > w.releases(s, arch=False), 'the old count gave cut-off places a release'
+        return True
+    g('the arch over the kinds: on the joins past its middle; cut-off places release nothing', arch_in_the_mass)
+
     # the closing and the lone stroke on one whole cut are in the reported reading (10 Dec); each rests on two atoms
     def closing_and_lone_stroke():
         from . import constants as K_

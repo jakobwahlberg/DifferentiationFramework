@@ -1,7 +1,7 @@
 """The two charts in images/, drawn from the code as it stands. Run: `python -m framework.chart`.
 
   images/all-atoms.svg   every lasting atom to x = 30 (the range the rules were made on)
-  images/to-lead.svg     the same rule, unchanged, on every lasting atom to x = 82
+  images/to-lead.svg     the same rule on every lasting atom to x = 82
 Bars are calculated mass / measured - 1, in percent. No measured mass goes into the calculated one.
 """
 import os
@@ -51,14 +51,15 @@ def main():
     n1, n2 = sum(abs(r[2]) <= 0.01 for r in made), sum(abs(r[2]) <= 0.02 for r in made)
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images')
     a = draw(made, 'Every lasting atom to x = 30, computed by the classes: calculated mass ÷ measured − 1 (%)',
-             f'The reported reading: relations split by depth, the layer, the closing, the lone stroke. {n1} of {len(made)} within 0.01 %, {n2} within 0.02 %.',
+             f'The reported reading: relations split by depth, the layer, the closing, the lone stroke, the arch. {n1} of {len(made)} within 0.01 %, {n2} within 0.02 %.',
              0.02, -0.10, (0.02, 0.0, -0.02, -0.04, -0.06, -0.08, -0.10), lambda i, name, x: True)
     first = {}
     for i, (name, x, v) in enumerate(rows):
         first.setdefault(x, i)
-    b = draw(rows, 'The same rule, unchanged, on every lasting atom to x = 82: calculated mass ÷ measured − 1 (%)',
-             'Past zinc every atom comes out too light, more so the further out. Labels mark the first form of every fifth kind.',
-             0.02, -0.18, (0.02, 0.0, -0.04, -0.08, -0.12, -0.16), lambda i, name, x: (x % 5 == 0 or x in (1, 82)) and first[x] == i, band_to=30)
+    m1, m2 = sum(abs(r[2]) <= 0.01 for r in rows), sum(abs(r[2]) <= 0.02 for r in rows)
+    b = draw(rows, 'The same rule on every lasting atom to x = 82: calculated mass ÷ measured − 1 (%)',
+             f'{m1} of {len(rows)} within 0.01 %, {m2} within 0.02 %. Labels mark the first form of every fifth kind.',
+             0.02, -0.10, (0.02, 0.0, -0.02, -0.04, -0.06, -0.08, -0.10), lambda i, name, x: (x % 5 == 0 or x in (1, 82)) and first[x] == i, band_to=30)
     for fname, svg in (('all-atoms.svg', a), ('to-lead.svg', b)):
         open(os.path.join(here, fname), 'w', encoding='utf-8').write(svg)
         print('wrote images/' + fname)

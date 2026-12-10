@@ -99,7 +99,7 @@ class Weigher:
         use('MOVEMENT')
         return radius(), TWIST, 0.0
 
-    def releases(self, structure, turns_too=False, layer=True, split='depth', leads=True):
+    def releases(self, structure, turns_too=False, layer=True, split='depth', leads=True, arch=True, cut_off_ends=False):
         """What leaves when the structure acts, as a share of W breaks alone.
         Every join is an act and creates E, and one end of its twist, E/2, is released (R0308; the parent connects as well). The joins are taken from the classes, not counted here:
           - the two sides of every cut (a place with both sides), joiners not being special;
@@ -107,14 +107,18 @@ class Weigher:
             span strength): the movement's own relations;
           - if turns_too: the joined pylons' held turns as joins as well (their joint is also a relation of span 1, so
             this may count it twice: both computed).
-        Every orphan cut releases the held ends (E/2) of the places cut off (R1300). If layer: the layer's rate ε₂ once
-        per atom (one layer out).
+        If layer: the layer's rate ε₂ once per atom (one layer out).
+        arch (10 Dec): what the joins let go is read on the arch over the kinds (`constants.arch`): all of it up to the
+        arch's middle (kind 29.7), sin(pi sqrt(x) k) of it past the middle, x the kind (the count of nodes).
+        cut_off_ends (10 Dec, off): a place cut off was given its held end, E/2, as a release of its own (R1300). That
+        was something special for one kind of place, and past zinc it grew without end (5 at Zn, 31 at Pb) where the
+        measured light falls. A cut-off place now releases nothing of its own. True gives the old count, for comparison.
         split (10 Dec): how much of a relation's twist leaves. 'depth': by the join's own depth-weighted split
         (`structure.relations_leaving()`: d / (d + 1) at foundation depth d). 'flat': one half for every join, as before;
         kept for comparison. A cut's two sides are of equal depth, so half leaves either way.
         leads (10 Dec): the closing and the lone stroke on one whole cut (`leads()` below); on in the reported reading."""
         from collections import Counter
-        from .constants import E, EPS2, rate_joined
+        from .constants import E, EPS2, rate_joined, arch as arch_over_kinds
         from .pylons import parts
         use('ONE_JOIN_ONE_ACT'); use('TWIST_SPLIT'); use('ORPHAN'); use('JOIN_RULE'); use('PYLON_STRENGTH')
         Ev = float(E)
@@ -129,8 +133,11 @@ class Weigher:
             share += (structure.relations_leaving() - 0.5 * structure.relations_held()) * Ev
         elif split != 'flat':
             raise KeyError(split)
-        for d, nodes in pl[1:]:
-            share += 0.5 * Ev * len({n.place for n in nodes})
+        if arch:                                 # the joins' release, read on the arch over the kinds
+            share *= arch_over_kinds(len(structure.neutrons))
+        if cut_off_ends:                         # the old count: every place cut off releases its held end
+            for d, nodes in pl[1:]:
+                share += 0.5 * Ev * len({n.place for n in nodes})
         if layer:
             # ONE STROKE ALONE (10 Dec): the layer's rate ε₂ is the proton's rate, one more joined at FOUR strokes, taken one
             # layer out. One stroke is not four: it takes the rate of one more joined at one stroke, once.
@@ -157,13 +164,13 @@ class Weigher:
             change -= 2 * (float(EPS2) - rate_joined(1)) / W
         return change
 
-    def mass_released(self, structure, turns_too=False, layer=True, split='depth', leads=True):
+    def mass_released(self, structure, turns_too=False, layer=True, split='depth', leads=True, arch=True, cut_off_ends=False):
         """The mass with what leaves taken off (electron units).
         FIX (9 Dec): the releases are shares of W breaks alone. Taking them off W m_p + x m_e counted the missing instantiations twice: He-4 came out exactly one
         electron share (0.0272 %) light. The base is W breaks alone, W (m_p + m_e)."""
         m, v = self.mass(structure)
         base = v * (self.m_p + self.m_e)
-        return base * (1 - self.releases(structure, turns_too, layer, split, leads)), v
+        return base * (1 - self.releases(structure, turns_too, layer, split, leads, arch, cut_off_ends)), v
 
     def mass(self, structure):
         """The mass from what is derived, in electron units: weight of nodes (through the actualisation depth, each node

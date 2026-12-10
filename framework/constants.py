@@ -98,6 +98,18 @@ def rate_joined(n):
 LADDER_END = Blueprint(1 / float(K) - 1)          # 9.899 depths (step 13a)
 TURN = Blueprint(2 * (1 / float(K) - 1))          # 19.798 places, two per depth in 720 deg (16:30)
 LAST_KIND = Blueprint((1 / float(K)) ** 2)        # 118.788 (step 37g, k of k); with c: 1/c^2 = 118.92 (C7)
+ARCH_MIDDLE = Blueprint((1 / (2 * float(K))) ** 2)  # 29.697: the middle place, half the last place, squared
+
+def arch(kind):
+    """THE ARCH OVER THE KINDS (record, 8 Dec; in the mass since 10 Dec).
+    Kinds are places squared: kind x sits at place sqrt(x) of a ladder whose last place is 1/k, so the last kind is
+    (1/k)^2 = 118.79. Light follows a true sine over that ladder, sin(pi sqrt(x) k): full at the middle place 1/(2k)
+    (kind 29.7), nothing at the last. Nothing but k goes in.
+    The rising side is not read from the sine: up to the middle the joins are counted as they hold, and the count is
+    what rises. Past the middle the same joins let go sin(pi sqrt(x) k) of what they hold. So this returns 1 up to the
+    middle and the sine past it; it has no step anywhere."""
+    use('K_OF_K'); use('KIND_WEIGHT')
+    return 1.0 if kind <= float(ARCH_MIDDLE) else sin(pi * sqrt(kind) * float(K))
 STACK_PER_TURN = 2 * pi / acos(-2 / 3)            # 2.7312 nodes per full turn (step 37 stack; S)
 NEIGHBOURS_STACK = 12                              # step 268, forced by touching (S, exact)
 NEIGHBOURS_SHEET = 6                               # step 253 (S)

@@ -119,6 +119,7 @@ ul.plain{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:c
 <script>
 /* The framework's rules, ported line for line from framework/*.py of the repo. */
 const K = (1 - Math.sqrt(2 / 3)) / 2;
+const ARCH_MIDDLE = Math.pow(1 / (2 * K), 2);   // 29.697: the middle of the arch over the kinds (constants.arch)
 const sOpen = n => (1 - Math.sqrt(n / (n + 2))) / 2;
 const S_CHANCE = 0.2411481;            // computed in constants.py (not_cohering_by_chance); its value
 const TWIST = (() => { const a = theAct(), g = a.E * a.pull; return 2 / 9 - (1 / 2 - (4 / 9) * K) * g / ((1 + g) * (1 + g)); })();   // computed as movement.twist: half of g off, twist back to the configuration through the two ends, (2/3)(2/3) k; the amount through its own level twice
@@ -260,8 +261,9 @@ function weigh(a, env) {
   const leaving = rel.reduce((t, r) => t + (r[3] + 1) / (r[3] + 2), 0);   // the twist of each relation splits by depth: d / (d + 1) leaves
   const cutShare = sides * 1.5 * env.E;
   const relShare = (rel.length + leaving) * env.E;
-  const joinShare = cutShare + relShare;
-  const orphShare = orph * 0.5 * env.E;
+  const arch = a.x <= ARCH_MIDDLE ? 1 : Math.sin(Math.PI * Math.sqrt(a.x) * K);   // the joins' release, read on the arch past its middle
+  const joinShare = (cutShare + relShare) * arch;
+  const orphShare = 0;                                                            // a place cut off releases nothing of its own (10 Dec)
   const oneStroke = s.neutrons.length === 1;                               // one stroke alone takes the rate at one stroke, not the layer
   const layer = oneStroke ? env.rate1 : env.eps2;
   const share0 = joinShare + orphShare + layer;                            // before the two readings of 10 Dec
@@ -280,7 +282,7 @@ function weigh(a, env) {
   const lv = {};
   for (const n of s.neutrons) if (n.depth >= top) (lv[n.depth] = lv[n.depth] || new Set()).add(n.pid + '/' + n.side);
   let depth = 0; for (const d in lv) depth += lv[d].size >= 2 ? 1 : 0.5;
-  return { s, parts, places, frontPlaces, sides, rel, leaving, orph, terms, v, base, cutShare, relShare, joinShare, orphShare, layer, oneStroke, share,
+  return { s, parts, places, frontPlaces, sides, rel, leaving, orph, terms, v, base, cutShare, relShare, joinShare, orphShare, arch, layer, oneStroke, share,
            pred, predU: pred * ME_U, meas, off: pred / meas - 1, closes, lone1, leadChange, share0, predL, predLU: predL * ME_U, offL: predL / meas - 1, depth };
 }
 
@@ -533,9 +535,9 @@ function physRule() {
   const fw = rmsOf(mid.map(i => 100 * RES[i].off)), ld = rmsOf(mid.map(i => 100 * (semf(ATOMS[i].x, ATOMS[i].W) / ATOMS[i].m - 1)));
   const mev = rmsOf(mid.map(i => (RES[i].predU - ATOMS[i].m) * U2MEV));
   return phys('The mass formula in the usual notation',
-    eq(`M(Z, A) = A·M(H)·[1 ${MINUS} ε₂ ${MINUS} E·(1.5 n + Σ(1 + d/(d+1))) ${MINUS} 0.5 E·m]`) +
-    `<ul class="plain"><li>n: whole cuts in the front part, at most 10.</li><li>The sum runs over the relations that hold: pairs of places 1 to 3 steps apart whose earlier place is at depth d = 1 to 4 from the top; at most 12.</li><li>m: places more than 9.899 steps behind the front.</li><li>For one stroke alone, ε₂ is replaced by the one-stroke rate.</li><li>Two readings since 10 Dec, each resting on two nuclides: three or four whole cuts and nothing else (C-12, O-16) release ε/A more; one whole cut with a single stroke on it (Li-6, Li-7) releases 2(ε₂ − one-stroke rate)/A less.</li></ul>` +
-    say(`Against the semi-empirical mass formula: ε₂ plays the volume term and the saturating count of joins the surface term. There is no Coulomb, asymmetry or pairing term and no shell structure. From C-12 to Zn-70 the typical error is ${fx(fw, 4)} % of the mass, about ${fx(mev, 1)} MeV; the textbook five-parameter formula gives ${fx(ld, 4)} % on the same nuclides.`));
+    eq(`M(Z, A) = A·M(H)·[1 ${MINUS} ε₂ ${MINUS} a·E·(1.5 n + Σ(1 + d/(d+1)))]`) +
+    `<ul class="plain"><li>n: whole cuts in the front part, at most 10.</li><li>The sum runs over the relations that hold: pairs of places 1 to 3 steps apart whose earlier place is at depth d = 1 to 4 from the top; at most 12.</li><li>a, the arch over the kinds: 1 up to Z = 29.7, then sin(π√Z·k), reaching zero at Z = 118.79. Places more than 9.899 steps behind the front add nothing of their own.</li><li>For one stroke alone, ε₂ is replaced by the one-stroke rate.</li><li>Two readings since 10 Dec, each resting on two nuclides: three or four whole cuts and nothing else (C-12, O-16) release ε/A more; one whole cut with a single stroke on it (Li-6, Li-7) releases 2(ε₂ − one-stroke rate)/A less.</li></ul>` +
+    say(`Against the semi-empirical mass formula: ε₂ plays the volume term, the saturating count of joins the surface term, and the arch stands where the Coulomb term stands. There is no asymmetry or pairing term and no shell structure. From C-12 to Zn-70 the typical error is ${fx(fw, 4)} % of the mass, about ${fx(mev, 1)} MeV; the textbook five-parameter formula gives ${fx(ld, 4)} % on the same nuclides.`));
 }
 
 /* ---------- one atom ---------- */
@@ -551,7 +553,8 @@ function stepAtom(i) {
   const rel = [];
   rel.push(`<tr><td>Cut sides joined, front part</td><td>${r.sides}</td><td>1.5 E</td><td>${pct(r.cutShare, 5)}</td></tr>`);
   for (const d of Object.keys(byD).sort()) rel.push(`<tr><td>Relations resting at depth ${d}</td><td>${byD[d]}</td><td>${fx(1 + d / (+d + 1), 3)} E</td><td>${pct(byD[d] * (1 + d / (+d + 1)) * ENV.E, 5)}</td></tr>`);
-  if (r.orph) rel.push(`<tr><td>Cut-off places</td><td>${r.orph}</td><td>0.5 E</td><td>${pct(r.orphShare, 5)}</td></tr>`);
+  if (r.orph) rel.push(`<tr><td>Cut-off places</td><td>${r.orph}</td><td>nothing</td><td>${pct(0, 5)}</td></tr>`);
+  if (r.arch < 1) rel.push(`<tr><td>Read on the arch: the joins let go sin(π√x·k)</td><td></td><td>× ${fx(r.arch, 5)}</td><td>${MINUS}${pct((r.cutShare + r.relShare) * (1 - r.arch), 5)}</td></tr>`);
   rel.push(r.oneStroke ? `<tr><td>One stroke: one more joined at one stroke</td><td>1</td><td>rate at 1</td><td>${pct(r.layer, 5)}</td></tr>` : `<tr><td>The layer, once</td><td>1</td><td>ε₂</td><td>${pct(r.layer, 5)}</td></tr>`);
   if (r.closes) rel.push(`<tr><td>The run closes: one more joined, once</td><td>1</td><td>ε / W</td><td>${pct(ENV.eps / a.W, 5)}</td></tr>`);
   if (r.lone1) rel.push(`<tr><td>Lone stroke: its two units at the one-stroke rate, not the layer</td><td>1</td><td>2 / W</td><td>${MINUS}${pct(2 * (ENV.eps2 - ENV.rate1) / a.W, 5)}</td></tr>`);
@@ -648,7 +651,7 @@ function stepAll() {
       `<label class="ctl" for="leadsw"><input type="checkbox" id="leadsw"${BARE ? ' checked' : ''}> Show the result without the two readings of 10 Dec (closing, lone stroke)</label>`) +
     phys('How this compares', say('The points are (M calculated ' + MINUS + ' M measured)/M. Nothing is fitted to these masses numerically, though several rules were settled with them in view; the README lists which. The scatter that remains follows pairing and shell effects, which the count does not have.')) +
     card('', 'Open any atom', `<div class="legend"><span><span class="mark b0"></span>${BAND[0]}</span><span><span class="mark b1"></span>${BAND[1]}</span><span><span class="mark b2"></span>${BAND[2]}</span></div><div class="chips">${chips}</div>`) +
-    `<p class="foot">Measured masses are the isotope masses shipped in the Python package periodictable, which the repository reads. No number is taken from a measurement; the twist’s small departure from 2/9 has a form that is a reading (README). Past zinc the same rule fails: run unchanged on gallium to lead it puts every atom too light, by up to 0.17 % at Pb-208 (README).</p>`;
+    `<p class="foot">Measured masses are the isotope masses shipped in the Python package periodictable, which the repository reads. No number is taken from a measurement; the twist’s small departure from 2/9 has a form that is a reading (README). Run on to lead, the same rule puts 258 of all 263 lasting atoms within 0.02 % (README).</p>`;
 }
 
 /* ---------- the stepper ---------- */
