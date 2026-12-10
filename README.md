@@ -14,7 +14,8 @@ The same pages are in `docs/`, with a plain-language start page (`docs/index.htm
 | What | Result | Status |
 |---|---|---|
 | Fine-structure constant | 1/α = 4π/c = 137.035999198 | exact |
-| Proton ÷ electron | 1836.152671 | the guard's target is 1836.152674. The twist is 2/9 − 0.459 × E × pull and lean² is ½ − 0.2411481 × E × pull. The 0.2411481 is computed; the 0.459 is the one recorded number, taken from the measured muon-to-electron ratio |
+| Proton ÷ electron | 1836.152670 | nothing measured goes in (since 10 Dec). Measured: 1836.152673426(32), so 2.0 parts per billion low. lean² is ½ − 0.2411481 × g and the twist is 2/9 − g/2 + (2/9)(k + c) × g, with g = E × pull. The lean's number is computed; the twist's form is a reading, see below |
+| Muon ÷ electron, tau | 206.7682822, 1776.985 MeV | from the same two angles. Measured: 206.7682827(46), 0.12 uncertainties apart; 1776.93 ± 0.09 MeV, 0.6 apart |
 | Lasting forms, x = 1 to 20, W ≥ 2x | 44 of 44 | one extra form (Ca-45); H-1 (the unit) and He-3 have W < 2x and are not covered |
 | Weight numbers, x up to 30 | 73 of 73 | a check, not a prediction: a form with W = 2x + e is built with e joins. One configuration (parts and turns) each |
 | He-4 mass | 0.0000 % off | exact |
@@ -32,7 +33,10 @@ The same pages are in `docs/`, with a plain-language start page (`docs/index.htm
 
 ## What is recorded or chosen, not derived
 
-- **The twist's departure: the one recorded number.** `movement.TWIST` is 2/9 less 0.459 × E × pull. The departure is what the measured muon-to-electron ratio asks for: 0.45922 ± 0.00014 of E × pull. Two candidates in the record were tested on 10 Dec. Half of h(1/3), 0.459148, fits the muon (0.5 uncertainties) and leaves the proton 10 parts per billion high, where the proton is measured far more finely; it stays a candidate. 5 k, 0.458759, misses the muon by 3.2 uncertainties. With the twist exactly 2/9 and lean² exactly ½ the ratio is 1836.153802; with the twist exactly 2/9 and the code's lean² it is 1836.273314.
+- **The twist is computed; its form is a reading (10 Dec).** `movement.twist`: 2/9 − g/2 + (2/9)(k + c) × g, with g = E × pull. No measured number goes in any more. What it says happens: the act twists by 2/9; what has not settled is the remaining tension, which wants to resolve (energy and gravity are that one thing); resolving is un-twisting. The direction, read at one end of a tension that has two, gives up half of g. The configuration's share of the twist comes back through the cut's two ends, taken as a product with one end read at k and one at c, the way the double was derived for ε₂ = ε(1 + c/k). The two ends live with the tension, so this is on the twist and not on the lean.
+  - **Standing.** The expression was found by trying simple ones against what the muon and the proton ask of the twist (0.459216 ± 0.000143 and 0.4592189 ± 0.0000001 of g; the two measurements agree). In a family of 533 simple expressions it stands alone; a made-up target gets a hit that close 0.4 % of the time, and the family was drawn up afterwards. The reading in the author's statements was put together after the number was seen. It is not a derivation.
+  - **It is not exact.** The proton is 2.0 parts per billion low, 60 of its own uncertainties. With the ends added in place of the product (2k for k + c) it is 0.37 low; that form is closer but adds the ends, which the record rules out. `python -m framework.last_amounts` prints both, and the twist the measured muon asks for (`movement.TWIST_RECORDED`, the one recorded number until 10 Dec: proton 1836.152671).
+  - **Tried and set aside.** Half of h(1/3), 0.459148 of g: proton 10 parts per billion high. 5 k: misses the muon by 3.2 uncertainties. The spiral with volume on the lean with the twist whole (lean² = ½ + g/26): fits the muon, leaves the proton 9.8 parts per million low. The return applied to the lean as well: the muon misses by hundreds of uncertainties.
 - **0.2411481 is computed, not recorded (10 Dec).** `constants.not_cohering_by_chance` builds it from its definition: the share not cohering, (1 − along ÷ √all) ÷ 2, averaged over many strokes joined by chance. Nothing is put in; the same definition gives 0.211325 for one stroke and k for four that agree. One reading in it is still open in the record: the calculation gives each joined stroke a direction of its own.
 - **Rules settled with the measured masses in view.** No measured atom is a numeric input, but these choices were made by comparing readings with the measurements; the comments where they live say so:
   - the foundation half of `relations_held`, which stops the relations at 12 per part (the span-only count drifted to −0.24 % at Zn);
@@ -87,6 +91,7 @@ python -m framework.settled          # every settled rule, as a guard
 python -m framework.check_model      # the lasting forms against the pairing rule
 python -m framework.derived_weight   # the mass of every lasting atom to x = 30
 python -m framework.beyond_zinc      # the same rule, unchanged, from Ga to Pb
+python -m framework.last_amounts     # the lean and the twist against the muon, the proton and the tau
 ```
 
 `derived_weight` stops if any guard fails. Measured masses come from `periodictable` (AME); the lasting forms come from `data/stability_order.csv`. No measured atom is used as an input.
@@ -105,6 +110,7 @@ python -m framework.beyond_zinc      # the same rule, unchanged, from Ga to Pb
 | `framework/settled.py` | the guards |
 | `framework/check_model.py` | the lasting forms of the table; the pairing rule checked against them |
 | `framework/beyond_zinc.py` | the mass rule run unchanged on Ga to Pb |
+| `framework/last_amounts.py` | the last small amounts on the lean and the twist, set beside the measured ratios |
 | `PHYSICS.md` | the framework's terms in standard physics terms |
 | `docs/` | start page, animation and step-by-step page (open `docs/index.html` in a browser) |
 | `framework/derived_weight.py` | the full table |

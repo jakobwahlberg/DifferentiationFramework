@@ -24,7 +24,7 @@ RULES = {
     'EXACT_SHARES':     ('R0985', 'at depth d one share of d + 1 coheres; no chance'),
     'FRONT_ONLY':       ('R0864', 'Only the deepest node actualises (2 Dec 18:21)'),
     # the act
-    'P17_ACT':          ('R2661', 'P17: twist; energy in the instance, gravity in the structure, rest light'),
+    'P17_ACT':          ('R2661', 'P17: twist; energy in the instance, gravity in the structure, rest light'),   # 6 Dec wording; see GRAVITY_INSTANCE (7 Dec) and ENERGY_IS_GRAVITY (10 Dec)
     'P19_ONE_DEPTH':    ('R0043', 'P19: a constellation actualises whole at one depth'),
     'P21_LIMIT':        ('R3076', 'P21: must be able to actualise; cost per actualisation depth'),
     'TENSION':          ('R1541', 'step 22: tension (c/4pi)^2, two ends multiply'),
@@ -82,6 +82,9 @@ RULES = {
     'MOVEMENT':         ('KIM7', 'the movement: three parts 120 deg apart, twist, lean; shares = squares of amplitudes (exact)'),
     'VOLUME_FOUR':      ('R0612', 'step 37: four make a pyramid, the least volume; volume begins at four (R0315)'),
     'LONE_TURN':        ('KIM7', 'odd x: one turn alone, 0.211325 (LOG 303) under reach 1/(d + 1) (LOG 400): x < 7.46'),
+    # 10 Dec
+    'ENERGY_IS_GRAVITY':('10DEC', 'author, 10 Dec 17:09: energy = gravity, the remaining tension wanting to resolve'),
+    'TWO_ENDS_PRODUCT': ('10DEC', 'record, 8 Dec: the double is the cut\'s two ends and a product, one end at k, one at c; never add ends'),
 }
 
 _used = []
@@ -129,6 +132,8 @@ PLACEMENT = {
     'EXACT_SHARES':       ('class', 'configurations.configurations (every case, no chance)'),
     'P21_LIMIT':          ('class', 'pylons.parts (the 9.899 window, per node)'),
     'GRAVITY_INSTANCE':   ('class', 'movement.lean_squared (the gravity part E x pull on the lean)'),
+    'ENERGY_IS_GRAVITY':  ('class', 'movement.twist and movement.lean_squared (one amount, E x pull, on both angles)'),
+    'TWO_ENDS_PRODUCT':   ('class', 'movement.twist (the return through the two ends, k + c)'),
     'JOINT':              ('class', 'pylons.Structure.relations_held (holds while the load is under the strength)'),
     'CONSTANT_STRENGTH':  ('class', 'pylons.Structure.relations_held'),
     'STEP400':            ('class', 'pylons.Structure.relations_held'),

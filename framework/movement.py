@@ -4,8 +4,8 @@ The vortex spiral's movement is the relational movement itself. It is present in
 discrete behaviours (relations + turns + joins + glow added up): in a relational framework that loses what holds it
 together.
 
-What the exact results (1/alpha = 137.035999198; proton/electron = 1836.152674, which this code gives as
-1836.152671) say the movement is:
+What the exact results (1/alpha = 137.035999198; proton/electron = 1836.152670 with nothing measured put in,
+1836.152671 with the twist taken from the measured muon) say the movement is:
   1. It turns in three parts, 120 degrees apart, turned together by the twist t (2/9, less its small departure).
   2. It leans at the edge of coherence: lean^2 = 1/2 - 0.2411481 * E * pull, so r = sqrt(2 (1/lean^2 - 1)) ~ sqrt 2.
   3. THE EXACT CONVERSION: the movement gives amplitudes  a_i = 1 + r cos(t + phi_i),  phi = 0, -120, +120 degrees.
@@ -15,13 +15,43 @@ What the exact results (1/alpha = 137.035999198; proton/electron = 1836.152674, 
   4. It closes over a whole turn: 1/alpha = 4 pi / c; the tension (c / 4 pi)^2, two ends multiply.
 """
 from math import sqrt, cos, pi
-from .constants import E, PULL, S_CHANCE, EPS
+from .constants import K, C, E, PULL, S_CHANCE, EPS
 from .rules import use
 
-# step 39: 2/9 less 0.4592 * E * pull. THE ONE RECORDED NUMBER: the departure is what the measured muon-to-electron ratio
-# asks for (0.45922 +- 0.00014 of E * pull). Candidates in the record, tested 10 Dec (README): half of h(1/3) = 0.459148
-# fits the muon (0.5 uncertainties) and leaves the proton 10 parts per billion high; 5 k = 0.458759 misses the muon by 3.2.
-TWIST = 0.2222209462
+# The twist the measured muon-to-electron ratio asks for, with the lean below (step 39): 2/9 less 0.45922 +- 0.00014 of
+# E * pull. Until 10 Dec this was the one recorded number. Kept for comparison only.
+TWIST_RECORDED = 0.2222209462
+
+
+def twist(ends='product'):
+    """THE TWIST, COMPUTED (10 Dec): 2/9 - g/2 + (2/9) (k + c) g, with g = E x pull. Nothing measured goes in.
+
+    What it says happens (README). The act twists by 2/9, the break done to itself. The twist leaves a tension; what
+    has not settled is the remaining tension, which wants to resolve: energy and gravity are that one thing (author,
+    10 Dec). How strongly it is drawn is the pull, so the amount at work is g = E x pull. Resolving is relaxing, and
+    relaxing is un-twisting:
+      - the direction, read at one end of a tension that has two, gives up half: g / 2 ("locally always half");
+      - the configuration's share of the twist comes back through the cut's two ends. The double is a product, one end
+        read at k and one at c, never the ends added (record, 8 Dec: eps2 = eps (1 + c/k)): (2/9) (k + c) g;
+      - the two ends live with the tension, so this is on the twist and not on the lean (tried on the lean: the muon
+        misses by hundreds of uncertainties).
+    The same g takes the not-cohering share off the lean (`lean_squared`).
+
+    STANDING: A READING, NOT A DERIVATION. The expression was found on 10 Dec by trying simple ones against what the
+    muon and the proton ask (0.459216 +- 0.000143 and 0.4592189 +- 0.0000001 of g; the two agree). In a family of 533
+    simple expressions it stands alone; a made-up target gets a hit that close 0.4 % of the time, and the family was
+    drawn up afterwards. The reading in the author's statements was put together after the number was seen.
+    Result: muon/electron 0.12 uncertainties low, proton/electron 2.0 parts per billion low (1836.152670 against
+    1836.152673426(32)), which is 60 of the proton's own uncertainties: not exact.
+    ends='added' gives 2/9 - g/2 + 2 (2/9) k g: proton 0.37 parts per billion low. Closer, but it adds the ends, which
+    the record rules out; printed by `python -m framework.last_amounts`, not used."""
+    use('ENERGY_IS_GRAVITY'); use('TWO_ENDS_PRODUCT'); use('LOCAL_HALF'); use('GRAVITY_PART')
+    g = float(E) * PULL
+    both = float(K) + float(C) if ends == 'product' else 2 * float(K)
+    return 2 / 9 - g / 2 + (2 / 9) * both * g
+
+
+TWIST = twist()
 PHASES = (0.0, -2 * pi / 3, 2 * pi / 3)
 
 

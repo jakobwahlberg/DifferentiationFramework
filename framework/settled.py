@@ -169,6 +169,19 @@ def guards():
         return True
     g('not cohering by chance: computed from its definition', not_cohering_by_chance_is_computed)
 
+    # the twist is computed, with nothing measured put in (10 Dec): half of g off, the configuration's share back through
+    # the two ends as a product (k + c), never the ends added
+    def twist_is_computed():
+        from . import constants as K_
+        g_ = float(K_.E) * K_.PULL
+        want = 2 / 9 - g_ / 2 + (2 / 9) * (float(K_.K) + float(K_.C)) * g_
+        assert movement.TWIST == movement.twist() and abs(movement.TWIST - want) < 1e-18
+        assert abs(movement.TWIST - movement.TWIST_RECORDED) < 0.000143 * g_, 'inside what the measured muon allows'
+        src = _src(movement)
+        assert 'TWIST = twist()' in src and 'TWIST = 0.' not in src.replace('TWIST_RECORDED = 0.', ''), 'the twist is not written in'
+        return True
+    g('the twist: computed, nothing measured put in', twist_is_computed)
+
     # the closing and the lone stroke on one whole cut are in the reported reading (10 Dec); each rests on two atoms
     def closing_and_lone_stroke():
         from . import constants as K_
