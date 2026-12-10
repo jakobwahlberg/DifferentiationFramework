@@ -210,15 +210,15 @@ function weigh(a, env) {
   const orphShare = orph * 0.5 * env.E;
   const oneStroke = s.neutrons.length === 1;                               // one stroke alone takes the rate at one stroke, not the layer
   const layer = oneStroke ? env.rate1 : env.eps2;
-  const share = joinShare + orphShare + layer;
-  const pred = base * (1 - share);
+  const share0 = joinShare + orphShare + layer;                            // before the two readings of 10 Dec
   const meas = a.m / ME_U;
-  // the two leads, not in the reported result
+  // the two readings in the reported result since 10 Dec; each rests on two atoms
   const whole = places.filter(p => p.sides >= 2).length, half = places.length - whole;
   const closes = s.pylons.length === 1 && s.turns === 0 && half === 0 && whole >= 3 && 1 / whole > LONE;
   const lone1 = whole === 1 && half === 1;
   const leadChange = (closes ? env.eps / a.W : 0) - (lone1 ? 2 * (env.eps2 - env.rate1) / a.W : 0);
-  const predL = base * (1 - share - leadChange);
+  const share = share0 + leadChange;
+  const pred = base * (1 - share), predL = base * (1 - share0);            // predL, offL: without the two readings
   // depth of the act, from the top of the earliest pylon still active to the front
   const front = Math.max(...s.neutrons.map(n => n.depth));
   const active = new Set(s.neutrons.filter(n => front - n.depth <= END).map(n => n.pid));
@@ -227,7 +227,7 @@ function weigh(a, env) {
   for (const n of s.neutrons) if (n.depth >= top) (lv[n.depth] = lv[n.depth] || new Set()).add(n.pid + '/' + n.side);
   let depth = 0; for (const d in lv) depth += lv[d].size >= 2 ? 1 : 0.5;
   return { s, parts, places, frontPlaces, sides, rel, leaving, orph, terms, v, base, cutShare, relShare, joinShare, orphShare, layer, oneStroke, share,
-           pred, predU: pred * ME_U, meas, off: pred / meas - 1, closes, lone1, leadChange, predL, predLU: predL * ME_U, offL: predL / meas - 1, depth };
+           pred, predU: pred * ME_U, meas, off: pred / meas - 1, closes, lone1, leadChange, share0, predL, predLU: predL * ME_U, offL: predL / meas - 1, depth };
 }
 
 function environment() {

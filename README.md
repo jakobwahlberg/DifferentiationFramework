@@ -11,9 +11,10 @@ A framework that builds every lasting atom from a single kind of break, and comp
 | Lasting forms, x = 1 to 20, W ≥ 2x | 44 of 44 | one extra form (Ca-45); H-1 (the unit) and He-3 have W < 2x and are not covered |
 | Weight numbers, x up to 30 | 73 of 73 | a check, not a prediction: a form with W = 2x + e is built with e joins. One configuration (parts and turns) each |
 | He-4 mass | 0.0000 % off | exact |
-| He-4 and C-12 to Zn-70 masses | all within ±0.03 %; 64 of 73 atoms within 0.02 %, 58 within 0.01 % | no drift; C-12 (+0.026 %), O-16 (+0.025 %), N-14 (−0.021 %) and F-19 (−0.025 %) are the four past 0.02 % |
+| He-4 and C-12 to Zn-70 masses | all within ±0.03 %; 68 of 73 atoms within 0.02 %, 61 within 0.01 % | from C-12 on: typical 0.007 %, mean −0.003 %; N-14 (−0.021 %) and F-19 (−0.025 %) are the two past 0.02 %. C-12 (−0.004 %) and O-16 (+0.003 %) by the closing, a reading, see below |
 | H-2 | −0.001 % | one stroke takes the rate of one more joined at one stroke, E / (s(1) − s(2)) = 0.0778 %, in place of the layer; a reading, see below (with the layer in full: −0.63 %) |
-| Li, Be, B | −0.19 and −0.17 %, −0.05 to −0.10 % | open: the layer's share before a structure is a whole volume |
+| Li-6, Li-7 | +0.016 %, +0.009 % | by the lone stroke on one whole cut, a reading, see below (without it: −0.19 and −0.17 %) |
+| Be-9, B-10, B-11 | −0.085, −0.096, −0.051 % | open: the last piece on two to four whole cuts is only partly taken in |
 
 ![Every lasting atom](images/all-atoms-2026-12-09.png)
 
@@ -31,15 +32,18 @@ A framework that builds every lasting atom from a single kind of break, and comp
   - the base W (m_p + m_e) in `mass_released` (taken off W m_p + x m_e, He-4 came out one electron share light);
   - of the six readings `derived_weight` prints, the first ("split by depth, layer") is the one reported above.
 - **The twist split of a relation, by depth (10 Dec).** The join mechanics (`structure.Configuration.join`) split a join's twist by depth: d / (d + D) leaves. The mass used a flat half for every join. `pylons.Structure.relations_leaving` now applies the join's split to every relation that holds: d / (d + 1) at foundation depth d. The split is the join's own; reading a relation's joiner as one cut of own depth 1 is a reading, and it was adopted after seeing that the flat half left the atoms from C-12 on 0.007 % heavy on average. With the flat half (still printed, second column): 41 of 73 within 0.01 %, 65 within 0.02 %.
-- **The layer of one stroke (10 Dec).** The proton's rate ε = E / (k − s(5)) is the rate of one more joined at four strokes, and the layer ε₂ is that rate one layer out. For one stroke alone (H-2) `weigh.Weigher.releases` now takes the same rate at one stroke, E / (s(1) − s(2)), once (`constants.rate_joined`). No new number: s(1) is the lone turn, 0.211325. It is a reading, adopted after seeing that H-2 lacks 0.0768 % where this rate is 0.0778 %: one atom, close but not exact. What Li, Be and B take is not settled by it.
+- **The layer of one stroke (10 Dec).** The proton's rate ε = E / (k − s(5)) is the rate of one more joined at four strokes, and the layer ε₂ is that rate one layer out. For one stroke alone (H-2) `weigh.Weigher.releases` now takes the same rate at one stroke, E / (s(1) − s(2)), once (`constants.rate_joined`). No new number: s(1) is the lone turn, 0.211325. It is a reading, adopted after seeing that H-2 lacks 0.0768 % where this rate is 0.0778 %: one atom, close but not exact. What Be and B take is not settled by it.
 - **Coverage.** H-1 is the unit, not a prediction. He-3 (W < 2x) has no configuration.
 
-## Leads (not in the reported result)
+## Two readings in the reported result since 10 Dec
 
-Found on 10 Dec by grouping the atoms that were left over. Each is in the code but switched off in the reported reading; `derived_weight` prints them as its second column. With both: 61 of 73 within 0.01 %, 68 within 0.02 %, largest miss 0.096 % (B-10).
+Found on 10 Dec by grouping the atoms that were left over, so chosen with the measured masses in view. Each rests on two atoms. Both use rates already in the framework and add no number. `derived_weight` prints the result without them as its second column: 58 of 73 within 0.01 %, 64 within 0.02 %, largest miss 0.194 % (Li-6).
 
 - **The bubble closes.** One break's own run of three or four whole cuts, with nothing joined and no stroke left alone, closes on itself, first and last place connecting: one more joined, ε, once for the atom (`pylons.closes`). C-12 goes from +0.026 % to −0.004 %, O-16 from +0.025 % to +0.003 %. Five cuts do not close: first to last is four steps, strength 1/5, under the load of one turn (0.2113), the same edge as the 7.356° left round a pair. The same structures with a join or a lone stroke on them (C-13, N-14, N-15, O-17, O-18, F-19) show no closing. Rests on two atoms.
 - **A stroke left alone on one whole cut** takes the rate of one more joined at one stroke, as H-2 does (`pylons.lone_stroke_on_one_cut`). Li-6 goes from −0.194 % to +0.016 %, Li-7 from −0.171 % to +0.009 %. Rests on two atoms.
+
+## Leads (not in the reported result)
+
 - **Light by depth.** Counted from the top of the earliest pylon that is still active to the front (`pylons.depth_from_earliest_active_pylon`), the depth goes on past calcium (Fe 12, Ni 13, Zn 14) and the measured light per unit rises, peaks at depth 12 to 13 and comes down: an arch. `python -m framework.light_tests` prints it (T4). The guard `earliest_active` still asserts the other reading of that depth.
 - **Held turns pair.** Along one element, a held turn left alone brings less light than a unit of the bare structure, and the one that pairs it brings more (Ca-43: 167 E, Ca-44: 235 E, against 189 E). The mass gives every held turn the same.
 - **What is still open.** Be-9, B-10, B-11, N-14 and F-19: a last piece (a lone stroke or an extra break) resting on two to four whole cuts is only partly taken in, and nothing here says by how much.

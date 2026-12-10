@@ -62,9 +62,10 @@ that is, m_e + m_μ + m_τ = 2 m_p (1 + ε) in standard words, with ε = E / (k 
 - n_cuts: whole cuts (pairs of nodes) in the front part, at most 10;
 - the sum runs over the relations that hold: pairs of places 1 to 3 steps apart whose earlier place is at depth d = 1 to 4 from the top of the front part, at most 12 of them;
 - n_cut-off: places more than 9.899 steps behind the front;
-- for one stroke alone (deuterium) ε₂ is replaced by E / (s(1) − s(2)).
+- for one stroke alone (deuterium) ε₂ is replaced by E / (s(1) − s(2));
+- two readings adopted on 10 Dec with the measured masses in view, each resting on two nuclides: a nuclide of three or four whole cuts and nothing else (C-12, O-16) releases ε / A more (it closes); one whole cut with a single stroke on it (Li-6, Li-7) releases 2 (ε₂ − E / (s(1) − s(2))) / A less.
 
-Compared with the semi-empirical mass formula: ε₂ plays the part of the volume term, the saturating count of joins that of the surface term. There is no Coulomb, asymmetry or pairing term, and no shell structure. From C-12 to Zn-70 the typical error is 0.008 % of the mass (about 2.5 MeV); the textbook five-parameter formula gives 0.012 % on the same nuclides.
+Compared with the semi-empirical mass formula: ε₂ plays the part of the volume term, the saturating count of joins that of the surface term. There is no Coulomb, asymmetry or pairing term, and no shell structure. From C-12 to Zn-70 the typical error is 0.007 % of the mass (about 2.4 MeV); the textbook five-parameter formula gives 0.012 % on the same nuclides.
 
 ## Geometry behind the counts
 
@@ -75,8 +76,8 @@ Compared with the semi-empirical mass formula: ε₂ plays the part of the volum
 ## Residuals, in standard words
 
 - The leftover scatter along an isotope chain is the odd–even staggering of the neutron separation energy (pairing). The framework has a pairing rule for which forms last, but not in the mass.
-- C-12 and O-16 are more bound than the count gives, by about ε each. They are the 3α and 4α nuclei. The lead `pylons.closes` reads this as the structure closing.
-- Li-6, Li-7, Be-9, B-10, B-11 are less bound than the count gives. In standard terms they are weakly bound cluster nuclei (α + d, α + t, 2α + n).
+- C-12 and O-16 are more bound than the bare count gives, by about ε each. They are the 3α and 4α nuclei. `pylons.closes` reads this as the structure closing; with it they come within 0.004 %.
+- Li-6, Li-7, Be-9, B-10, B-11 are less bound than the bare count gives. In standard terms they are weakly bound cluster nuclei (α + d, α + t, 2α + n). The lone-stroke reading brings Li-6 and Li-7 within 0.016 %; Be-9, B-10 and B-11 stay 0.05 to 0.10 % off and are open.
 - Past calcium every N = Z nuclide is unstable; in the framework a structure with a cut-off part needs at least two joins to last.
 - The measured light per unit against the depth of the act is the binding energy per nucleon curve, peaking at iron and nickel.
 

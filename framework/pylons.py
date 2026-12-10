@@ -459,7 +459,7 @@ def depth_from_earliest_active_pylon(s):
 
 
 def closes(s):
-    """A LEAD, NOT IN THE REPORTED RESULT (10 Dec): the structure closes like a bubble, its first and last place
+    """A READING, IN THE REPORTED RESULT SINCE 10 DEC: the structure closes like a bubble, its first and last place
     connecting. Read here as: one break's own run of whole cuts, nothing joined and no stroke left alone, short enough
     that first to last still holds one turn: the funnel strength 1 / (m + 1) over the m steps between them is above
     0.2113. Three cuts (1/3) and four (1/4) close; five (1/5) do not: the same edge as the 7.356 degrees left when
@@ -478,7 +478,7 @@ def closes(s):
 
 
 def lone_stroke_on_one_cut(s):
-    """A LEAD, NOT IN THE REPORTED RESULT (10 Dec): the structure is one whole cut with one stroke left alone on it
+    """A READING, IN THE REPORTED RESULT SINCE 10 DEC: the structure is one whole cut with one stroke left alone on it
     (Li-6, Li-7). Measured, that stroke falls short of the layer by what one stroke alone (H-2) does."""
     from collections import Counter
     sides = Counter(n.place for n in s.neutrons)

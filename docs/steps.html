@@ -264,15 +264,15 @@ function weigh(a, env) {
   const orphShare = orph * 0.5 * env.E;
   const oneStroke = s.neutrons.length === 1;                               // one stroke alone takes the rate at one stroke, not the layer
   const layer = oneStroke ? env.rate1 : env.eps2;
-  const share = joinShare + orphShare + layer;
-  const pred = base * (1 - share);
+  const share0 = joinShare + orphShare + layer;                            // before the two readings of 10 Dec
   const meas = a.m / ME_U;
-  // the two leads, not in the reported result
+  // the two readings in the reported result since 10 Dec; each rests on two atoms
   const whole = places.filter(p => p.sides >= 2).length, half = places.length - whole;
   const closes = s.pylons.length === 1 && s.turns === 0 && half === 0 && whole >= 3 && 1 / whole > LONE;
   const lone1 = whole === 1 && half === 1;
   const leadChange = (closes ? env.eps / a.W : 0) - (lone1 ? 2 * (env.eps2 - env.rate1) / a.W : 0);
-  const predL = base * (1 - share - leadChange);
+  const share = share0 + leadChange;
+  const pred = base * (1 - share), predL = base * (1 - share0);            // predL, offL: without the two readings
   // depth of the act, from the top of the earliest pylon still active to the front
   const front = Math.max(...s.neutrons.map(n => n.depth));
   const active = new Set(s.neutrons.filter(n => front - n.depth <= END).map(n => n.pid));
@@ -281,7 +281,7 @@ function weigh(a, env) {
   for (const n of s.neutrons) if (n.depth >= top) (lv[n.depth] = lv[n.depth] || new Set()).add(n.pid + '/' + n.side);
   let depth = 0; for (const d in lv) depth += lv[d].size >= 2 ? 1 : 0.5;
   return { s, parts, places, frontPlaces, sides, rel, leaving, orph, terms, v, base, cutShare, relShare, joinShare, orphShare, layer, oneStroke, share,
-           pred, predU: pred * ME_U, meas, off: pred / meas - 1, closes, lone1, leadChange, predL, predLU: predL * ME_U, offL: predL / meas - 1, depth };
+           pred, predU: pred * ME_U, meas, off: pred / meas - 1, closes, lone1, leadChange, share0, predL, predLU: predL * ME_U, offL: predL / meas - 1, depth };
 }
 
 function environment() {
@@ -454,8 +454,8 @@ const UNIT_MEV = (ENV.mp + 1) * ME_U * U2MEV;                 // the break alone
 const deg = x => x * 180 / Math.PI;
 const phys = (title, body) => `<section class="card phys"><h3><span class="tag">In standard terms</span>${title}</h3>${body}</section>`;
 const tbl = (head, rows) => `<div class="scroll"><table class="words"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-let LEADS = false;
-const offOf = r => LEADS ? r.offL : r.off;
+let BARE = false;                                    // show the result without the two readings of 10 Dec
+const offOf = r => BARE ? r.offL : r.off;
 const lightOf = i => (1 - ATOMS[i].m / (ATOMS[i].W * MN_U)) / ENV.E;       // light per unit against the act, in E
 function semf(Z, A) {                                          // the textbook liquid-drop formula (Rohlf's coefficients, MeV)
   const N = A - Z, d = 11.18 / Math.sqrt(A) * (Z % 2 === 0 && N % 2 === 0 ? 1 : Z % 2 === 1 && N % 2 === 1 ? -1 : 0);
@@ -534,12 +534,12 @@ function physRule() {
   const mev = rmsOf(mid.map(i => (RES[i].predU - ATOMS[i].m) * U2MEV));
   return phys('The mass formula in the usual notation',
     eq(`M(Z, A) = A·M(H)·[1 ${MINUS} ε₂ ${MINUS} E·(1.5 n + Σ(1 + d/(d+1))) ${MINUS} 0.5 E·m]`) +
-    `<ul class="plain"><li>n: whole cuts in the front part, at most 10.</li><li>The sum runs over the relations that hold: pairs of places 1 to 3 steps apart whose earlier place is at depth d = 1 to 4 from the top; at most 12.</li><li>m: places more than 9.899 steps behind the front.</li><li>For one stroke alone, ε₂ is replaced by the one-stroke rate.</li></ul>` +
+    `<ul class="plain"><li>n: whole cuts in the front part, at most 10.</li><li>The sum runs over the relations that hold: pairs of places 1 to 3 steps apart whose earlier place is at depth d = 1 to 4 from the top; at most 12.</li><li>m: places more than 9.899 steps behind the front.</li><li>For one stroke alone, ε₂ is replaced by the one-stroke rate.</li><li>Two readings since 10 Dec, each resting on two nuclides: three or four whole cuts and nothing else (C-12, O-16) release ε/A more; one whole cut with a single stroke on it (Li-6, Li-7) releases 2(ε₂ − one-stroke rate)/A less.</li></ul>` +
     say(`Against the semi-empirical mass formula: ε₂ plays the volume term and the saturating count of joins the surface term. There is no Coulomb, asymmetry or pairing term and no shell structure. From C-12 to Zn-70 the typical error is ${fx(fw, 4)} % of the mass, about ${fx(mev, 1)} MeV; the textbook five-parameter formula gives ${fx(ld, 4)} % on the same nuclides.`));
 }
 
 /* ---------- one atom ---------- */
-const OPEN = /^(Li|Be|B-)/;
+const OPEN = /^(Be|B-)/;
 function stepAtom(i) {
   const a = ATOMS[i], r = RES[i], unit = ENV.mp + 1, turns = r.s.turns, Z = a.x, N = a.W - a.x;
   const partsSay = r.parts.length === 1
@@ -553,13 +553,15 @@ function stepAtom(i) {
   for (const d of Object.keys(byD).sort()) rel.push(`<tr><td>Relations resting at depth ${d}</td><td>${byD[d]}</td><td>${fx(1 + d / (+d + 1), 3)} E</td><td>${pct(byD[d] * (1 + d / (+d + 1)) * ENV.E, 5)}</td></tr>`);
   if (r.orph) rel.push(`<tr><td>Cut-off places</td><td>${r.orph}</td><td>0.5 E</td><td>${pct(r.orphShare, 5)}</td></tr>`);
   rel.push(r.oneStroke ? `<tr><td>One stroke: one more joined at one stroke</td><td>1</td><td>rate at 1</td><td>${pct(r.layer, 5)}</td></tr>` : `<tr><td>The layer, once</td><td>1</td><td>ε₂</td><td>${pct(r.layer, 5)}</td></tr>`);
+  if (r.closes) rel.push(`<tr><td>The run closes: one more joined, once</td><td>1</td><td>ε / W</td><td>${pct(ENV.eps / a.W, 5)}</td></tr>`);
+  if (r.lone1) rel.push(`<tr><td>Lone stroke: its two units at the one-stroke rate, not the layer</td><td>1</td><td>2 / W</td><td>${MINUS}${pct(2 * (ENV.eps2 - ENV.rate1) / a.W, 5)}</td></tr>`);
   rel.push(`<tr class="total"><td>Leaves in all</td><td></td><td></td><td>${pct(r.share, 5)}</td></tr>`);
   const b = band(r.off), dMeV = (r.predU - a.m) * U2MEV;
   const Bm = (Z * MH_U + N * MN_U - a.m) * U2MEV, Bc = (Z * MH_U + N * MN_U - r.predU) * U2MEV;
   const tags = [`Z = ${Z}`, `N = ${N}`, `A = ${a.W}`]; if (N === Z) tags.push('N = Z'); if (Z % 2) tags.push('odd Z: a stroke left alone'); if ((N - Z) % 2) tags.push('N ' + MINUS + ' Z odd: a held turn left alone');
   let lead = '';
-  if (r.closes) lead = card('', 'A lead: the bubble closes', say(`One break’s run of ${r.places.length} whole cuts with nothing joined can close on itself, first and last place connecting: one more joined, ε, once. With it this atom is off by ${sgn(100 * r.offL, 4)} %. It is not in the reported result.`));
-  if (r.lone1) lead = card('', 'A lead: the lone stroke', say(`The stroke left alone on one whole cut falls short of the layer as one stroke alone (H-2) does. Given the one-stroke rate on its two units of weight, this atom is off by ${sgn(100 * r.offL, 4)} %. It is not in the reported result.`));
+  if (r.closes) lead = card('', 'A reading: the bubble closes', say(`One break’s run of ${r.places.length} whole cuts with nothing joined closes on itself, first and last place connecting: one more joined, ε, once. Without it this atom is off by ${sgn(100 * r.offL, 4)} %. Adopted on 10 Dec with the measured masses in view; it rests on two atoms, C-12 and O-16.`));
+  if (r.lone1) lead = card('', 'A reading: the lone stroke', say(`The stroke left alone on one whole cut falls short of the layer as one stroke alone (H-2) does, so it takes the one-stroke rate on its two units of weight. Without it this atom is off by ${sgn(100 * r.offL, 4)} %. Adopted on 10 Dec with the measured masses in view; it rests on two atoms, Li-6 and Li-7.`));
   return card('1', 'Build', diagram(r) + legend(r) + `<ol class="build">${buildLines(a, r).map(t => `<li>${t}</li>`).join('')}</ol>`) +
     card('2', 'Read at the act', say(partsSay)) +
     card('3', 'Weight number', say(`Nodes squared over depth${r.parts.length > 1 ? ' for each part' : ''}${turns ? ', plus one for each held turn' : ''}.`) +
@@ -571,7 +573,7 @@ function stepAtom(i) {
       `<table><tbody><tr><td>Calculated</td><td>${fx(r.predU, 6)} u</td></tr><tr><td>Measured</td><td>${fx(a.m, 6)} u</td></tr>
        <tr class="total"><td>Difference</td><td>${sgn(100 * r.off, 4)} %</td></tr></tbody></table>` +
       `<div><span class="pill"><span class="mark b${b}"></span>${BAND[b]}</span></div>` +
-      (OPEN.test(a.name) ? say('The README lists this atom as open: the layer’s share before a structure is a whole volume.') : '')) +
+      (OPEN.test(a.name) ? say('The README lists this atom as open: the last piece on two to four whole cuts is only partly taken in.') : '')) +
     lead +
     phys(`${a.name.split('-')[0]}-${a.W} as a nuclide`, `<div class="legend">${tags.map(t => `<span>${t}</span>`).join('')}</div>` +
       `<table><tbody><tr><td>Binding energy, measured</td><td>${fx(Bm, 2)} MeV</td></tr><tr><td>Binding energy, calculated</td><td>${fx(Bc, 2)} MeV</td></tr>
@@ -591,16 +593,16 @@ function archChart() {
   return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Measured light per unit against the depth of the act, one dot per atom" font-family="IBM Plex Mono, monospace">${g}</svg></div>`;
 }
 function stepLeads() {
-  const at = n => RES[ATOMS.findIndex(a => a.name === n)], row = n => [n, sgn(100 * at(n).off, 4) + ' %', sgn(100 * at(n).offL, 4) + ' %'];
+  const at = n => RES[ATOMS.findIndex(a => a.name === n)], row = n => [n, sgn(100 * at(n).offL, 4) + ' %', sgn(100 * at(n).off, 4) + ' %'];
   const tot = i => ATOMS[i].W * lightOf(i), ix = n => ATOMS.findIndex(a => a.name === n);
   const step = (p, q) => (tot(ix(q)) - tot(ix(p))) / (ATOMS[ix(q)].W - ATOMS[ix(p)].W);
   const pairs = [['O-16', 'O-17', 'O-18'], ['Mg-24', 'Mg-25', 'Mg-26'], ['Ca-42', 'Ca-43', 'Ca-44'], ['Fe-56', 'Fe-57', 'Fe-58']].map(([p, q, s]) => [`${p.split('-')[0]} (${fx(lightOf(ix(p)), 0)} E per unit)`, `${q}: ${fx(step(p, q), 0)} E`, `${s}: ${fx(step(q, s), 0)} E`]);
   const c1 = RES.filter(r => Math.abs(r.offL) <= 1e-4).length, c2 = RES.filter(r => Math.abs(r.offL) <= 2e-4).length;
-  return `<p class="intro">Four patterns found by grouping the atoms the count leaves over. The first two are in the code as an optional reading; none is in the reported result. With the first two, ${c1} of ${RES.length} atoms land within 0.01 % and ${c2} within 0.02 %.</p>` +
+  return `<p class="intro">Four patterns found by grouping the atoms the count leaves over. The first two are in the reported result since 10 Dec, as readings chosen with the measured masses in view, each resting on two atoms. The last two are not in the mass. Without the first two, ${c1} of ${RES.length} atoms land within 0.01 % and ${c2} within 0.02 %.</p>` +
     card('1', 'The bubble closes', say('One break’s own run of three or four whole cuts, with nothing joined and no stroke left alone, closes on itself: one more joined, ε, once. Five cuts cannot: first to last is four steps, strength 1/5, under the load of one turn, 0.2113.') +
-      tbl(['', 'reported', 'with the lead'], [row('C-12'), row('O-16')]) + say('The same structures with a join or a lone stroke on them show no closing.')) +
-    phys('The α-conjugate nuclei', say('C-12 and O-16 are the 3α and 4α nuclei, more bound than a smooth count gives. The lead adds ' + fx(ENV.eps * UNIT_MEV, 2) + ' MeV to each. The 7.356° gap is what is left when five regular tetrahedra share an edge.')) +
-    card('2', 'A stroke left alone on one whole cut', say('It takes the rate of one more joined at one stroke, as deuterium does, in place of the layer.') + tbl(['', 'reported', 'with the lead'], [row('Li-6'), row('Li-7')])) +
+      tbl(['', 'without', 'reported'], [row('C-12'), row('O-16')]) + say('The same structures with a join or a lone stroke on them show no closing.')) +
+    phys('The α-conjugate nuclei', say('C-12 and O-16 are the 3α and 4α nuclei, more bound than a smooth count gives. The closing adds ' + fx(ENV.eps * UNIT_MEV, 2) + ' MeV to each. The 7.356° gap is what is left when five regular tetrahedra share an edge.')) +
+    card('2', 'A stroke left alone on one whole cut', say('It takes the rate of one more joined at one stroke, as deuterium does, in place of the layer.') + tbl(['', 'without', 'reported'], [row('Li-6'), row('Li-7')])) +
     phys('Cluster nuclei', say('Li-6 and Li-7 are weakly bound α + d and α + t systems. Be-9, B-10 and B-11 are the same kind of case on two whole cuts and remain open.')) +
     card('3', 'Light follows the depth of the act', archChart() + say('Depth is counted from the top of the earliest pylon that is still active to the front. Past calcium it keeps growing (Fe 12, Ni 13, Zn 14). H-2 and the lithiums lie below the scale.')) +
     phys('The binding-energy curve', say(`This is the binding energy per nucleon against size, peaking at iron and nickel. One E here is ${fx(ENV.E * MN_U * U2MEV * 1000, 1)} keV per nucleon, measured against the neutron mass.`)) +
@@ -643,7 +645,7 @@ function stepAll() {
       say(`Atoms run left to right from H-2 to Zn-70.` + (off ? ` Triangles are below the scale: ${off} %.` : ''))) +
     card('', 'Count', `<table><tbody><tr><td>Within 0.01 %</td><td>${c0} of ${n}</td></tr><tr><td>Within 0.02 %</td><td>${c1} of ${n}</td></tr>
       <tr><td>Furthest off</td><td>${ATOMS[worst].name} ${sgn(100 * offOf(RES[worst]), 2)} %</td></tr></tbody></table>` +
-      `<label class="ctl" for="leadsw"><input type="checkbox" id="leadsw"${LEADS ? ' checked' : ''}> Show the result with the two leads (not the reported reading)</label>`) +
+      `<label class="ctl" for="leadsw"><input type="checkbox" id="leadsw"${BARE ? ' checked' : ''}> Show the result without the two readings of 10 Dec (closing, lone stroke)</label>`) +
     phys('How this compares', say('The points are (M calculated ' + MINUS + ' M measured)/M. Nothing is fitted to these masses numerically, though several rules were settled with them in view; the README lists which. The scatter that remains follows pairing and shell effects, which the count does not have.')) +
     card('', 'Open any atom', `<div class="legend"><span><span class="mark b0"></span>${BAND[0]}</span><span><span class="mark b1"></span>${BAND[1]}</span><span><span class="mark b2"></span>${BAND[2]}</span></div><div class="chips">${chips}</div>`) +
     `<p class="foot">Measured masses are the isotope masses shipped in the Python package periodictable, which the repository reads. Two numbers are taken as recorded in the source and not rebuilt here: 0.2411481 and the twist.</p>`;
@@ -660,7 +662,7 @@ const STEPS = [
   { id: 'six-lines', group: 'The first break', title: 'How an atom is built and weighed', sub: 'Six lines, the same for every atom', html: () => stepRule() + physRule() },
   ...ATOMS.map((a, i) => ({ id: a.name, group: 'Atoms', title: a.name, atom: i,
     sub: `${a.x} proton${a.x === 1 ? '' : 's'}, weight number ${a.W}` + (a.W > 2 * a.x ? `, ${a.W - 2 * a.x} held turn${a.W - 2 * a.x === 1 ? '' : 's'}` : ''), html: () => stepAtom(i) })),
-  { id: 'leads', group: 'All atoms', title: 'Leads and what is open', sub: 'Patterns in what the count leaves over', html: stepLeads },
+  { id: 'leads', group: 'All atoms', title: 'Readings, leads and what is open', sub: 'Patterns in what the count leaves over', html: stepLeads },
   { id: 'all-atoms', group: 'All atoms', title: 'All atoms', sub: 'Every result on one scale', html: stepAll },
 ];
 const stage = document.getElementById('stage'), pick = document.getElementById('pick'), scrub = document.getElementById('scrub');
@@ -687,7 +689,7 @@ function show(i, fromUser) {
 function go(id) { const i = STEPS.findIndex(s => s.id === id); if (i >= 0) show(i, true); }
 function wire() {
   const lw = document.getElementById('leadsw');
-  if (lw) lw.addEventListener('change', () => { LEADS = lw.checked; show(cur, false); });
+  if (lw) lw.addEventListener('change', () => { BARE = lw.checked; show(cur, false); });
   const sn = document.getElementById('sn');
   if (sn) sn.addEventListener('input', () => { const n = +sn.value; document.getElementById('snv').textContent = n; document.getElementById('sns').textContent = fx(sOpen(n), 9) + (n === 4 ? ' = k' : ''); });
   stage.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));

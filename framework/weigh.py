@@ -99,7 +99,7 @@ class Weigher:
         use('MOVEMENT')
         return radius(), TWIST, 0.0
 
-    def releases(self, structure, turns_too=False, layer=True, split='depth', leads=False):
+    def releases(self, structure, turns_too=False, layer=True, split='depth', leads=True):
         """What leaves when the structure acts, as a share of W breaks alone.
         Every join is an act and creates E, and one end of its twist, E/2, is released (R0308; the parent connects as well). The joins are taken from the classes, not counted here:
           - the two sides of every cut (a place with both sides), joiners not being special;
@@ -111,7 +111,8 @@ class Weigher:
         per atom (one layer out).
         split (10 Dec): how much of a relation's twist leaves. 'depth': by the join's own depth-weighted split
         (`structure.relations_leaving()`: d / (d + 1) at foundation depth d). 'flat': one half for every join, as before;
-        kept for comparison. A cut's two sides are of equal depth, so half leaves either way."""
+        kept for comparison. A cut's two sides are of equal depth, so half leaves either way.
+        leads (10 Dec): the closing and the lone stroke on one whole cut (`leads()` below); on in the reported reading."""
         from collections import Counter
         from .constants import E, EPS2, rate_joined
         from .pylons import parts
@@ -140,8 +141,9 @@ class Weigher:
         return share
 
     def leads(self, structure):
-        """LEADS, NOT IN THE REPORTED RESULT (10 Dec). Two readings found by grouping the atoms that were left over; each
-        rests on two atoms. Returned as a change to the share that leaves:
+        """TWO READINGS, IN THE REPORTED RESULT SINCE 10 DEC (`leads=False` leaves them out, for comparison). Found by
+        grouping the atoms that were left over, so chosen with the measured masses in view; each rests on two atoms.
+        Returned as a change to the share that leaves:
           - the bubble closes (`pylons.closes`): one more joined, ε, once for the atom (C-12, O-16);
           - a stroke left alone on a single whole cut (`pylons.lone_stroke_on_one_cut`) takes the rate of one more joined
             at one stroke on its two units of weight, as one stroke alone does, in place of the layer (Li-6, Li-7)."""
@@ -155,7 +157,7 @@ class Weigher:
             change -= 2 * (float(EPS2) - rate_joined(1)) / W
         return change
 
-    def mass_released(self, structure, turns_too=False, layer=True, split='depth', leads=False):
+    def mass_released(self, structure, turns_too=False, layer=True, split='depth', leads=True):
         """The mass with what leaves taken off (electron units).
         FIX (9 Dec): the releases are shares of W breaks alone. Taking them off W m_p + x m_e counted the missing instantiations twice: He-4 came out exactly one
         electron share (0.0272 %) light. The base is W breaks alone, W (m_p + m_e)."""

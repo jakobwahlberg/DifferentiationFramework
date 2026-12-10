@@ -15,7 +15,7 @@ The difference is what the derived pieces do not give. It is reported as it is: 
 """
 
 
-READINGS = [('split by depth, layer', False, True, 'depth', False), ('the same + the two leads', False, True, 'depth', True),
+READINGS = [('reported (10 Dec)', False, True, 'depth', True), ('without closing, lone stroke', False, True, 'depth', False),
             ('flat half, layer', False, True, 'flat', False), ('flat half + turns, layer', True, True, 'flat', False),
             ('flat half, no layer', False, False, 'flat', False), ('flat half + turns, no layer', True, False, 'flat', False)]
 
@@ -49,7 +49,7 @@ def main():
     for i, (label, _, _, _, _) in enumerate(READINGS):
         o = [abs(r[4][i]) for r in rows]
         print(f'{label:30} largest {100 * max(o):.3f} %   typical {100 * (sum(v * v for v in o) / len(o)) ** .5:.3f} %   within 0.01 %: {sum(v <= 1e-4 for v in o)}   within 0.02 %: {sum(v <= 2e-4 for v in o)} of {len(o)}')
-    print('reported reading (' + READINGS[0][0] + '), past 0.02 %: ' + ', '.join(f'{r[0]} {100 * r[4][0]:+.3f} %' for r in rows if abs(r[4][0]) > 2e-4))
+    print('reported reading (split by depth, layer, closing, lone stroke on one cut), past 0.02 %: ' + ', '.join(f'{r[0]} {100 * r[4][0]:+.3f} %' for r in rows if abs(r[4][0]) > 2e-4))
 
 
 if __name__ == '__main__':
