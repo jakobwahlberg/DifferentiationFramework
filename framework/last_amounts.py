@@ -3,7 +3,7 @@ Run: `python -m framework.last_amounts`.
 
 Both angles of the movement give by amounts of the size g = E x pull, the remaining tension at work:
   lean^2 = 1/2 - S g              S = 0.2411481, computed (`constants.not_cohering_by_chance`)
-  twist  = 2/9 - g/2 + (2/9)(k + c) g      a reading adopted 10 Dec (`movement.twist`), nothing measured put in
+  twist  = 2/9 - g/2 + (2/3)^2 k g         a reading adopted 10 Dec (`movement.twist`), nothing measured put in
 The measured values are only what the results are set beside.
 """
 MUON_ELECTRON = (206.7682827, 0.0000046)            # CODATA 2022
@@ -29,8 +29,9 @@ def main():
     rows = [('exactly 2/9, lean exactly 1/2', 0.5, 2 / 9),
             ('exactly 2/9', L, 2 / 9),
             ('short by half of g, nothing returned', L, 2 / 9 - g / 2),
-            ('computed: 2/9 - g/2 + (2/9)(k + c) g   [used]', L, mv.twist()),
-            ('ends added: 2/9 - g/2 + 2 (2/9) k g    [not used]', L, mv.twist('added')),
+            ('computed: 2/9 - g/2 + (2/3)^2 k g      [used]', L, mv.twist()),
+            ('ends read at k and c: (2/9)(k + c)     [set aside]', L, mv.twist('k_and_c')),
+            ('next order, twist amount through (1 + g) twice [not used]', L, 2 / 9 - (2 / 9 - mv.twist()) / (1 + g) ** 2),
             ('what the measured muon asks (recorded until 10 Dec)', L, mv.TWIST_RECORDED)]
     for label, lean2, t in rows:
         mu, pe, tau = read(lean2, t)

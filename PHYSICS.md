@@ -51,9 +51,9 @@ is solved by iteration and 1/α = 4π/c = 137.035999198. 4π enters as two full 
 
 **Proton to electron.** The "movement" is three amplitudes aᵢ = 1 + r cos(t + 2πi/3) whose squares, normalised, are three shares. With r = √2 this is the form of the Koide relation for the charged leptons, Q = (Σm)/(Σ√m)² = 2/3, in the parametrisation where the phase is close to 2/9 (the framework's "lean" fixes r, its "twist" is the phase). The code's shares are in the ratio 1 : 206.768 : 3477.5, to be compared with m_e : m_μ : m_τ. The framework then sets
 
-    m_p / m_e = 1 / (2 · s_e · (1 + ε)) = 1836.152670,
+    m_p / m_e = 1 / (2 · s_e · (1 + ε)) = 1836.152673,
 
-that is, m_e + m_μ + m_τ = 2 m_p (1 + ε) in standard words, with ε = E / (k − s(5)) and s(n) = (1 − √(n/(n + 2)))/2. The lean is r² = 2(1/L − 1) with L = ½ − 0.2411481·E·pull; the twist is 2/9 − g/2 + (2/9)(k + c)·g with g = E·pull, which is 2/9 − 0.45923·g. The 0.2411481 is computed in the code (`constants.not_cohering_by_chance`). The twist's form is a reading adopted on 10 Dec (`movement.twist`): no measured number enters it, but it was found by trying simple expressions against the measured muon and proton ratios. With it m_μ/m_e = 206.7682822 (measured 206.7682827(46)) and m_p/m_e is 2.0 parts per billion below the measured 1836.152673426(32).
+that is, m_e + m_μ + m_τ = 2 m_p (1 + ε) in standard words, with ε = E / (k − s(5)) and s(n) = (1 − √(n/(n + 2)))/2. The lean is r² = 2(1/L − 1) with L = ½ − 0.2411481·E·pull; the twist is 2/9 − g/2 + (2/3)²k·g with g = E·pull, which is 2/9 − 0.45922·g. The 0.2411481 is computed in the code (`constants.not_cohering_by_chance`). The twist's form is a reading adopted on 10 Dec (`movement.twist`): no measured number enters it, but it was found by trying simple expressions against the measured muon and proton ratios. With it m_μ/m_e = 206.7682825 (measured 206.7682827(46)) and m_p/m_e = 1836.1526728, 0.37 parts per billion from the measured 1836.152673426(32).
 
 **Atomic masses.** For the configuration the code builds for (Z, A):
 

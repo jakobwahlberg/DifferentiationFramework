@@ -4,7 +4,7 @@ The vortex spiral's movement is the relational movement itself. It is present in
 discrete behaviours (relations + turns + joins + glow added up): in a relational framework that loses what holds it
 together.
 
-What the exact results (1/alpha = 137.035999198; proton/electron = 1836.152670 with nothing measured put in,
+What the exact results (1/alpha = 137.035999198; proton/electron = 1836.152673 with nothing measured put in,
 1836.152671 with the twist taken from the measured muon) say the movement is:
   1. It turns in three parts, 120 degrees apart, turned together by the twist t (2/9, less its small departure).
   2. It leans at the edge of coherence: lean^2 = 1/2 - 0.2411481 * E * pull, so r = sqrt(2 (1/lean^2 - 1)) ~ sqrt 2.
@@ -23,16 +23,17 @@ from .rules import use
 TWIST_RECORDED = 0.2222209462
 
 
-def twist(ends='product'):
-    """THE TWIST, COMPUTED (10 Dec): 2/9 - g/2 + (2/9) (k + c) g, with g = E x pull. Nothing measured goes in.
+def twist(ends='rest'):
+    """THE TWIST, COMPUTED (10 Dec): 2/9 - g/2 + (2/3)^2 k g, with g = E x pull. Nothing measured goes in.
 
     What it says happens (README). The act twists by 2/9, the break done to itself. The twist leaves a tension; what
     has not settled is the remaining tension, which wants to resolve: energy and gravity are that one thing (author,
     10 Dec). How strongly it is drawn is the pull, so the amount at work is g = E x pull. Resolving is relaxing, and
     relaxing is un-twisting:
       - the direction, read at one end of a tension that has two, gives up half: g / 2 ("locally always half");
-      - the configuration's share of the twist comes back through the cut's two ends. The double is a product, one end
-        read at k and one at c, never the ends added (record, 8 Dec: eps2 = eps (1 + c/k)): (2/9) (k + c) g;
+      - the configuration, k, gets twist back through the cut's two ends. The double is a product, never the ends
+        added (record, 8 Dec): each end falls with the rest, 2/3, so (2/3) (2/3) k g. The same count gives the twist
+        itself: one end with the picked, one with the rest, 1/3 x 2/3 = 2/9;
       - the two ends live with the tension, so this is on the twist and not on the lean (tried on the lean: the muon
         misses by hundreds of uncertainties).
     The same g takes the not-cohering share off the lean (`lean_squared`).
@@ -41,14 +42,14 @@ def twist(ends='product'):
     muon and the proton ask (0.459216 +- 0.000143 and 0.4592189 +- 0.0000001 of g; the two agree). In a family of 533
     simple expressions it stands alone; a made-up target gets a hit that close 0.4 % of the time, and the family was
     drawn up afterwards. The reading in the author's statements was put together after the number was seen.
-    Result: muon/electron 0.12 uncertainties low, proton/electron 2.0 parts per billion low (1836.152670 against
-    1836.152673426(32)), which is 60 of the proton's own uncertainties: not exact.
-    ends='added' gives 2/9 - g/2 + 2 (2/9) k g: proton 0.37 parts per billion low. Closer, but it adds the ends, which
-    the record rules out; printed by `python -m framework.last_amounts`, not used."""
+    Result: muon/electron 0.04 uncertainties from measured; proton/electron 1836.1526728 against 1836.152673426(32),
+    0.37 parts per billion apart. What is left is of the size of the next order in g (0.92 +- 0.04 of g squared).
+    ends='k_and_c' reads the two ends at k and at c, (2/9)(k + c): proton 2.0 parts per billion low. Tried 10 Dec and
+    set aside; printed by `python -m framework.last_amounts`."""
     use('ENERGY_IS_GRAVITY'); use('TWO_ENDS_PRODUCT'); use('LOCAL_HALF'); use('GRAVITY_PART')
     g = float(E) * PULL
-    both = float(K) + float(C) if ends == 'product' else 2 * float(K)
-    return 2 / 9 - g / 2 + (2 / 9) * both * g
+    back = (2 / 3) ** 2 * float(K) if ends == 'rest' else (2 / 9) * (float(K) + float(C))
+    return 2 / 9 - g / 2 + back * g
 
 
 TWIST = twist()

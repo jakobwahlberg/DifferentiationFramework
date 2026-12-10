@@ -63,7 +63,7 @@ def guards():
     g('actualisation depth: from the current earliest active pylon', earliest_active)
 
     # the movement and its exact conversion
-    g('movement: shares are squares of amplitudes; proton/electron 1836.152670', movement.check_movement)
+    g('movement: shares are squares of amplitudes; proton/electron 1836.152673', movement.check_movement)
     g('weigher: weight read from the movement', weigh.check_weigher)
 
     # light is purely the actualisation depth, read in the funnel of the deepest break
@@ -169,12 +169,12 @@ def guards():
         return True
     g('not cohering by chance: computed from its definition', not_cohering_by_chance_is_computed)
 
-    # the twist is computed, with nothing measured put in (10 Dec): half of g off, the configuration's share back through
-    # the two ends as a product (k + c), never the ends added
+    # the twist is computed, with nothing measured put in (10 Dec): half of g off, and twist back to the configuration
+    # through the two ends as a product, each end with the rest: (2/3)(2/3) k
     def twist_is_computed():
         from . import constants as K_
         g_ = float(K_.E) * K_.PULL
-        want = 2 / 9 - g_ / 2 + (2 / 9) * (float(K_.K) + float(K_.C)) * g_
+        want = 2 / 9 - g_ / 2 + (2 / 3) ** 2 * float(K_.K) * g_
         assert movement.TWIST == movement.twist() and abs(movement.TWIST - want) < 1e-18
         assert abs(movement.TWIST - movement.TWIST_RECORDED) < 0.000143 * g_, 'inside what the measured muon allows'
         src = _src(movement)

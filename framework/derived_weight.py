@@ -7,7 +7,7 @@ What goes in:
      (`Weigher.weight_of_nodes`, 'per'), each node through the movement's exact conversion.
   3. Each node's lean and turn: the same as the break alone (derived 9 Dec: every node is a break, one rule for all,
      and the constant is the same at every depth). So each node's squared amplitude equals the break alone's.
-  4. Units: the proton from the movement (m_p / m_e = 1836.152670, `Weigher`); one instantiation per act, so x electron
+  4. Units: the proton from the movement (m_p / m_e = 1836.152673, `Weigher`); one instantiation per act, so x electron
      shares.
 Prediction: m_atom = (weight of nodes / break alone's squared amplitude) x m_p + x m_e, in electron units.
 Measured: `measure.mass`, converted with the electron's mass in u (CODATA). No measured atom is used as an input.
