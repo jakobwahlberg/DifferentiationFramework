@@ -25,9 +25,9 @@ The same pages are in `docs/`, with a plain-language start page (`docs/index.htm
 | Be-9, B-10, B-11 | −0.085, −0.096, −0.051 % | open: the last piece on two to four whole cuts is only partly taken in |
 | Ga to Pb, 190 lasting forms, rules unchanged | all too light: −0.02 % (Ga to Zr) growing to −0.17 % (Pb-208); 17 within 0.02 % | **fails past zinc**, see below |
 
-![Every lasting atom](images/all-atoms-2026-12-09.png)
+![Every lasting atom to x = 30](images/all-atoms.png)
 
-(The chart is the 9 Dec state, with the flat half for every join. The table above is the current reading.)
+(Drawn from the code as it stands by `python -m framework.chart`.)
 
 ![Map of the exact results](images/exact-mappings-2026-12-09.png)
 
@@ -67,6 +67,8 @@ The rules above were worked out on H-2 to Zn-70. `python -m framework.beyond_zin
 | 61 to 70 | 36 | 0.119 % | 0 | Yb-176 −0.137 % |
 | 71 to 82 | 40 | 0.156 % | 0 | Pb-208 −0.174 % |
 
+![The same rule on every lasting atom to x = 82](images/to-lead.png)
+
 - Every one of the 190 comes out too light, and the miss grows steadily, about 0.003 % for each kind. Round a straight line in the kind the scatter is 0.0045 %.
 - Measured, the light per unit peaks near Fe and Ni and comes down: 8.79 MeV at Fe-56, 7.87 MeV at Pb-208. Calculated, it keeps rising: 8.77 MeV at Fe-56, 9.49 MeV at Pb-208.
 - So the mass has nothing that lowers the light per unit past the peak. In standard terms that is the electric repulsion between protons, which the rule does not have (`PHYSICS.md`). The lead "Light by depth" below is the same arch seen from the framework's side; it is not in the mass.
@@ -92,6 +94,7 @@ python -m framework.check_model      # the lasting forms against the pairing rul
 python -m framework.derived_weight   # the mass of every lasting atom to x = 30
 python -m framework.beyond_zinc      # the same rule, unchanged, from Ga to Pb
 python -m framework.last_amounts     # the lean and the twist against the muon, the proton and the tau
+python -m framework.chart            # redraws the two charts in images/ (SVG)
 ```
 
 `derived_weight` stops if any guard fails. Measured masses come from `periodictable` (AME); the lasting forms come from `data/stability_order.csv`. No measured atom is used as an input.
@@ -111,6 +114,7 @@ python -m framework.last_amounts     # the lean and the twist against the muon, 
 | `framework/check_model.py` | the lasting forms of the table; the pairing rule checked against them |
 | `framework/beyond_zinc.py` | the mass rule run unchanged on Ga to Pb |
 | `framework/last_amounts.py` | the last small amounts on the lean and the twist, set beside the measured ratios |
+| `framework/chart.py` | draws `images/all-atoms.svg` and `images/to-lead.svg` from the code |
 | `PHYSICS.md` | the framework's terms in standard physics terms |
 | `docs/` | start page, animation and step-by-step page (open `docs/index.html` in a browser) |
 | `framework/derived_weight.py` | the full table |
