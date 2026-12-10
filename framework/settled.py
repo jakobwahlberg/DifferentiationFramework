@@ -157,6 +157,20 @@ def guards():
         return True
     g('layer: the rate of one more joined, by strokes', layer_by_strokes)
 
+    # the closing and the lone stroke on one whole cut are in the reported reading (10 Dec); each rests on two atoms
+    def closing_and_lone_stroke():
+        from . import constants as K_
+        from .configurations import configuration_of
+        w = weigh.Weigher()
+        for x, W, closes_, lone in ((6, 12, True, False), (8, 16, True, False), (3, 6, False, True), (3, 7, False, True),
+                                    (6, 13, False, False), (10, 20, False, False), (2, 4, False, False)):
+            s = configuration_of(x, W)
+            assert pylons.closes(s) == closes_ and pylons.lone_stroke_on_one_cut(s) == lone, (x, W)
+            change = (float(K_.EPS) / W if closes_ else 0.0) - (2 * (float(K_.EPS2) - K_.rate_joined(1)) / W if lone else 0.0)
+            assert abs(w.releases(s) - w.releases(s, leads=False) - change) < 1e-15, (x, W)
+        return True
+    g('closing and lone stroke: in the reported reading', closing_and_lone_stroke)
+
     # hydrogen: not an atom, a unit (the break described alone); the act yardstick has no hydrogen in it
     g('measure: act yardstick without hydrogen', measure.check_no_hydrogen)
     return out
