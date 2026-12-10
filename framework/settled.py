@@ -157,6 +157,18 @@ def guards():
         return True
     g('layer: the rate of one more joined, by strokes', layer_by_strokes)
 
+    # 0.2411481 is computed from its definition, not recorded (10 Dec); the same definition gives one stroke and k
+    def not_cohering_by_chance_is_computed():
+        from . import constants as K_
+        from math import sqrt as _sqrt
+        assert abs(float(K_.S_CHANCE) - 0.2411481) < 5e-9, float(K_.S_CHANCE)
+        assert abs(K_.not_cohering_by_chance(steps=8000) - K_.not_cohering_by_chance()) < 1e-12, 'the rule has converged'
+        share = lambda R, n: (1 - R / _sqrt(2 * n + R * R)) / 2          # the definition, for a sum of length R
+        assert abs(share(1, 1) - float(K_.s_open(1))) < 1e-15 and abs(share(4, 4) - float(K_.K)) < 1e-15
+        assert 'Blueprint(0.2411481)' not in _src(K_), 'the number is computed, not written in'
+        return True
+    g('not cohering by chance: computed from its definition', not_cohering_by_chance_is_computed)
+
     # the closing and the lone stroke on one whole cut are in the reported reading (10 Dec); each rests on two atoms
     def closing_and_lone_stroke():
         from . import constants as K_

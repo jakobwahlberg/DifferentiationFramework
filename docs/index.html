@@ -152,7 +152,7 @@ footer{padding-top:26px;padding-bottom:44px;font-size:13px;color:var(--muted)}
   <h2>How sure is any of this?</h2>
   <div class="sure">
     <div style="--c:var(--c1)"><b>Built without measured input</b><p>The constant, the proton ratio and the atomic masses use no measured mass as a number going in. Measured values are only what the results are compared with.</p></div>
-    <div style="--c:var(--turn)"><b>Two numbers are taken as recorded</b><p>0.2411481 and 0.459 enter the proton’s last digits and are not rebuilt in the code.</p></div>
+    <div style="--c:var(--turn)"><b>One number is taken as recorded</b><p>The twist’s small departure from 2/9 enters the proton’s last digits and comes from a measurement.</p></div>
     <div style="--c:var(--turn)"><b>Some rules were chosen with the answers in view</b><p>Several counting rules for atoms were settled by comparing versions with measured masses. The repository lists each one.</p></div>
     <div style="--c:var(--c2)"><b>Open</b><p id="s-open"></p></div>
   </div>
@@ -176,7 +176,7 @@ footer{padding-top:26px;padding-bottom:44px;font-size:13px;color:var(--muted)}
 /* The framework's rules, ported line for line from framework/*.py of the repo. */
 const K = (1 - Math.sqrt(2 / 3)) / 2;
 const sOpen = n => (1 - Math.sqrt(n / (n + 2))) / 2;
-const S_CHANCE = 0.2411481;            // taken as recorded in constants.py
+const S_CHANCE = 0.2411481;            // computed in constants.py (not_cohering_by_chance); its value
 const TWIST = 0.2222209462;            // taken as recorded in movement.py
 const END = 1 / K - 1;                 // 9.899 steps a node bears
 const LONE = (1 - 1 / Math.sqrt(3)) / 2; // 0.211325, the load of one turn
@@ -370,7 +370,7 @@ const fmt = (v, d) => v.toLocaleString('en-US', { minimumFractionDigits: d, maxi
   $('t-key').innerHTML = `<span><i style="background:var(--c3)"></i>${a} within 0.01 %</span><span><i style="background:var(--c1)"></i>${b} more within 0.02 %</span><span><i style="background:var(--turn)"></i>${c} further off</span>`;
   const worst = RES.reduce((m, r, i) => Math.abs(r.off) > Math.abs(RES[m].off) ? i : m, 0);
   $('t-open').textContent = `Further off: ${out.join(', ')}. The largest miss is ${ATOMS[worst].name}, ${Math.abs(100 * RES[worst].off).toFixed(2)} % too light.`;
-  $('s-open').textContent = `The smallest atoms (${out.filter(x => /^(Li|Be|B-)/.test(x)).join(', ')}) are off by up to ${Math.abs(100 * RES[worst].off).toFixed(2)} %. The framework has no account yet of why isotopes of one element differ in the way they do, and it says nothing about motion, charge, spin or decay.`;
+  $('s-open').textContent = `The smallest atoms (${out.filter(x => /^(Li|Be|B-)/.test(x)).join(', ')}) are off by up to ${Math.abs(100 * RES[worst].off).toFixed(2)} %. The framework has no account yet of why isotopes of one element differ in the way they do, and it says nothing about motion, charge, spin or decay. Past zinc the rule fails: run unchanged on gallium to lead, every atom comes out too light, by up to 0.17 % at lead.`;
 })();
 
 /* ---------- the comparison ---------- */

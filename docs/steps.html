@@ -120,7 +120,7 @@ ul.plain{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:c
 /* The framework's rules, ported line for line from framework/*.py of the repo. */
 const K = (1 - Math.sqrt(2 / 3)) / 2;
 const sOpen = n => (1 - Math.sqrt(n / (n + 2))) / 2;
-const S_CHANCE = 0.2411481;            // taken as recorded in constants.py
+const S_CHANCE = 0.2411481;            // computed in constants.py (not_cohering_by_chance); its value
 const TWIST = 0.2222209462;            // taken as recorded in movement.py
 const END = 1 / K - 1;                 // 9.899 steps a node bears
 const LONE = (1 - 1 / Math.sqrt(3)) / 2; // 0.211325, the load of one turn
@@ -405,8 +405,8 @@ function stepMovement() {
   const rows = m.amps.map((a, i) => `<tr><td>${ph[i]}</td><td>${fx(a, 5)}</td><td>${fx(m.sq[i], 5)}</td><td>${fx(m.shares[i], 8)}</td></tr>`).join('');
   return `<p class="intro">The movement turns in three parts, 120° apart, turned together by a twist and leaning at the edge of coherence. What is read from it is the square of each amplitude, as a share of the three.</p>` +
     card('1', 'The lean', eq(`lean² = 1/2 ${MINUS} 0.2411481 · E · pull`) + eq(`  = <b>${fx(m.lean2, 12)}</b>`) + eq(`r = √(2 (1/lean² ${MINUS} 1)) = <b>${fx(m.r, 10)}</b>`) +
-      say('0.2411481 is the share not cohering when strokes join by chance. The source takes it as recorded.')) +
-    card('2', 'The twist', eq(`t = <b>${TWIST}</b>`) + say(`2/9 less a small departure (2/9 = ${fx(2 / 9, 10)}). The source takes this value as recorded.`)) +
+      say('0.2411481 is the share not cohering when strokes join by chance. The repository computes it from that definition; this page uses its value.')) +
+    card('2', 'The twist', eq(`t = <b>${TWIST}</b>`) + say(`2/9 less a small departure (2/9 = ${fx(2 / 9, 10)}). This departure is the one recorded number: it is what the measured muon-to-electron ratio asks for.`)) +
     card('3', 'Amplitudes, squares, shares', eq(`a = 1 + r · cos(t + phase)`) + eq(`share = a² / (sum of the three a²)`) +
       `<div class="scroll"><table><thead><tr><th>phase</th><th>a</th><th>a²</th><th>share</th></tr></thead><tbody>${rows}<tr class="total"><td>sum</td><td></td><td>${fx(m.tot, 5)}</td><td>1</td></tr></tbody></table></div>`);
 }
@@ -648,7 +648,7 @@ function stepAll() {
       `<label class="ctl" for="leadsw"><input type="checkbox" id="leadsw"${BARE ? ' checked' : ''}> Show the result without the two readings of 10 Dec (closing, lone stroke)</label>`) +
     phys('How this compares', say('The points are (M calculated ' + MINUS + ' M measured)/M. Nothing is fitted to these masses numerically, though several rules were settled with them in view; the README lists which. The scatter that remains follows pairing and shell effects, which the count does not have.')) +
     card('', 'Open any atom', `<div class="legend"><span><span class="mark b0"></span>${BAND[0]}</span><span><span class="mark b1"></span>${BAND[1]}</span><span><span class="mark b2"></span>${BAND[2]}</span></div><div class="chips">${chips}</div>`) +
-    `<p class="foot">Measured masses are the isotope masses shipped in the Python package periodictable, which the repository reads. Two numbers are taken as recorded in the source and not rebuilt here: 0.2411481 and the twist.</p>`;
+    `<p class="foot">Measured masses are the isotope masses shipped in the Python package periodictable, which the repository reads. One number is taken as recorded: the twist’s small departure from 2/9. Past zinc the same rule fails: run unchanged on gallium to lead it puts every atom too light, by up to 0.17 % at Pb-208 (README).</p>`;
 }
 
 /* ---------- the stepper ---------- */

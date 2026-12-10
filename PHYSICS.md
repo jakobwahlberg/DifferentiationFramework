@@ -53,7 +53,7 @@ is solved by iteration and 1/α = 4π/c = 137.035999198. 4π enters as two full 
 
     m_p / m_e = 1 / (2 · s_e · (1 + ε)) = 1836.152671,
 
-that is, m_e + m_μ + m_τ = 2 m_p (1 + ε) in standard words, with ε = E / (k − s(5)) and s(n) = (1 − √(n/(n + 2)))/2. The lean is r² = 2(1/L − 1) with L = ½ − 0.2411481·E·pull; the twist is 2/9 − 0.459·E·pull. The 0.459 and the 0.2411481 are recorded numbers, not rebuilt in the code.
+that is, m_e + m_μ + m_τ = 2 m_p (1 + ε) in standard words, with ε = E / (k − s(5)) and s(n) = (1 − √(n/(n + 2)))/2. The lean is r² = 2(1/L − 1) with L = ½ − 0.2411481·E·pull; the twist is 2/9 − 0.459·E·pull. The 0.2411481 is computed in the code (`constants.not_cohering_by_chance`). The 0.459 is the one recorded number: it is what the measured muon-to-electron ratio asks for.
 
 **Atomic masses.** For the configuration the code builds for (Z, A):
 
@@ -84,5 +84,6 @@ Compared with the semi-empirical mass formula: ε₂ plays the part of the volum
 ## What is and is not claimed
 
 - No measured mass is a numeric input to the atoms. The electron mass in u converts units, and the comparisons use measured masses.
-- Two numbers are recorded rather than derived (0.2411481 and 0.459), and several rules were settled by comparing readings with measured masses. The README lists them.
+- One number is recorded rather than derived (the 0.459 in the phase, taken from the measured muon-to-electron ratio), and several rules were settled by comparing readings with measured masses. The README lists them.
+- Past zinc the mass formula fails: run unchanged on Ga to Pb it overbinds every nuclide, by 0.02 % of the mass near Ga rising to 0.17 % at Pb-208 (binding per nucleon 9.49 MeV calculated against 7.87 MeV measured). There is no Coulomb term, and nothing else in the formula lowers the binding per nucleon past iron.
 - The framework as coded has no dynamics: no forces, no time evolution, no cross sections, lifetimes, spins or charges. It gives three kinds of number: 1/α, m_p/m_e and atomic masses, plus a rule for which nuclides are stable.
