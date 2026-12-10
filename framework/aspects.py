@@ -195,8 +195,9 @@ class Energy(Aspect):
     value = K_.E
 
 class Gravity(Aspect):
-    """The same twist, left in the structure (P17) / belonging to the instance (7 Dec 22:30). Its part E x pull,
-    the energy wanting to connect. Not local."""
+    """Energy and gravity are one thing: the remaining tension wanting to resolve (author, 10 Dec). It belongs to the
+    instance (7 Dec 22:30); "left in the structure" is the 6 Dec wording (P17). Its part E x pull, the energy wanting to
+    connect, is the amount that draws the lean and the twist (`movement`). Not local."""
     rows = ('R1872', 'R0404'); whose = 'A/S'; standing = 'two ways'; pairs = ('C5',); domain = 'instance'
     value = K_.ACT['gravity_part']
 
