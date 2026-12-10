@@ -60,6 +60,20 @@ def t2():
     return out
 
 
+def t4(xmax=30):
+    """T4 (10 Dec): the measured light per node of every lasting form, by the depth from the top of the earliest
+    active pylon to the front (`pylons.depth_from_earliest_active_pylon`). Nothing predicted: it shows whether the
+    light follows that depth, and the shape it takes. Returns {depth: [(name, light in E)]}."""
+    from .pylons import depth_from_earliest_active_pylon
+    from .configurations import configuration_of
+    from .measure import lasting_forms
+    out = {}
+    for name, x, W in lasting_forms(xmax):
+        d = depth_from_earliest_active_pylon(configuration_of(x, W))
+        out.setdefault(d, []).append((name, light_E(name.split('-')[0], W)))
+    return out
+
+
 def main():
     from .settled import guards
     g = guards()
@@ -78,6 +92,10 @@ def main():
             print(f'   {name:6} ({where}) parts {p:22} depth(s) {missing} have no atom below calcium: not filled; measured {m:.2f}')
         else:
             print(f'   {name:6} ({where}) parts {p:22} predicted {pred:7.2f}  measured {m:7.2f}  off {100 * (pred / m - 1):+.2f} %')
+    print('T4 measured light per node by the depth from the earliest active pylon to the front:')
+    for d, forms in sorted(t4().items()):
+        v = [L for _, L in forms]
+        print(f'   depth {d:4.1f}  mean {sum(v) / len(v):7.2f} E  from {min(v):7.2f} to {max(v):7.2f}   {", ".join(n for n, _ in forms)}')
 
 
 if __name__ == '__main__':

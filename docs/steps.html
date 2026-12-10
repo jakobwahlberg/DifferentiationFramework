@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differentiation step by step</title>
+<meta name="claude:search" content="An interactive walk through the Differentiation framework repository, from the first break to every lasting atom up to zinc. Step with Previous and Next, a slider or a menu; each step shows the calculation with its numbers, a diagram of the structure, and the predicted mass beside the measured one, with a box translating it into standard physics terms such as Z, A and binding energy in MeV. A worked-calculation notebook with a dictionary for physicists and a final chart of all 73 atoms.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* layout idea: one notebook column; each step is a stack of calculation cards; the stepper stays at the thumb */
+:root{--bg:#f2f4f8;--surface:#fff;--ink:#141a27;--muted:#5a6477;--line:#d8dde7;--accent:#257de0;--turn:#c9540f;--wash:#e9eef7;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11141b;--surface:#1a1e29;--ink:#eceef4;--muted:#9ca5b8;--line:#2d3342;--accent:#4a9bf0;--turn:#f08a4b;--wash:#222838}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11141b;--surface:#1a1e29;--ink:#eceef4;--muted:#9ca5b8;--line:#2d3342;--accent:#4a9bf0;--turn:#f08a4b;--wash:#222838}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:22px;padding-bottom:14px}
+.top .kicker{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.top h1{font-size:24px;line-height:1.2;font-weight:600;margin-top:6px}
+.top .lede{color:var(--muted);font-size:15px;margin-top:8px;max-width:62ch}
+</style>
+<header class="top wrap">
+  <p class="kicker">Differentiation framework, worked through</p>
+  <h1>From the first break to every lasting atom</h1>
+  <p class="lede">Each step runs the current rules of the <a href="https://github.com/jakobwahlberg/DifferentiationFramework">DifferentiationFramework</a> repository in your browser and shows the calculation with its numbers. Blue boxes give the same thing in standard physics terms. Step forward with Next, or jump with the menu.</p>
+</header>
+
+<style>
+#stage{padding-bottom:28px;display:flex;flex-direction:column;gap:12px;min-height:60vh}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding-top:6px}
+.head .count{font:500 12px/1.3 var(--mono);color:var(--muted);width:100%}
+.head h2{font-size:22px;font-weight:600;line-height:1.2}
+.head .sub{color:var(--muted);font-size:14px;width:100%}
+.intro{font-size:15px;max-width:65ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card h3{font:600 13px/1.3 var(--sans);letter-spacing:.02em;display:flex;gap:8px;align-items:baseline}
+.card h3 .n{font:500 12px var(--mono);color:var(--accent)}
+.card .say{font-size:14px;color:var(--muted);max-width:65ch}
+.eq{font:14px/1.55 var(--mono);font-variant-numeric:tabular-nums;overflow-x:auto;white-space:nowrap;padding:2px 0}
+.eq .res{font-weight:500;color:var(--ink)}
+.eq .dim{color:var(--muted)}
+.eq b{font-weight:500;background:var(--wash);border-radius:4px;padding:1px 5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:5px 0 5px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal}
+th{font:500 12px/1.3 var(--sans);color:var(--muted)}
+td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--sans)}
+tr.total td{border-bottom:0;font-weight:500}
+tr:last-child td{border-bottom:0}
+.pill{font:500 12px/1 var(--sans);border:1px solid var(--line);border-radius:999px;padding:5px 9px 5px 7px;display:inline-flex;gap:6px;align-items:center;background:var(--surface);white-space:nowrap}
+.mark{width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);display:inline-block;flex:none}
+.mark.b0{background:var(--accent)}
+.mark.b1{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
+.mark.b2{border-color:var(--muted);border-style:dashed}
+ol.build{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dia{overflow-x:auto;padding:2px 0}
+.dia svg{display:block}
+.steps6{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.steps6 strong{font-weight:600}
+.ctl{display:flex;align-items:center;gap:10px;font-size:14px}
+.ctl input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 8px;font:500 13px/1 var(--mono);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.chips button:hover{border-color:var(--accent)}
+.readout{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;min-height:34px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-weight:500;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.foot{font-size:13px;color:var(--muted);max-width:65ch}
+.card.phys{border-left:4px solid var(--accent);background:var(--wash)}
+.card.phys h3{flex-direction:column;gap:3px;align-items:flex-start;font-size:14px}
+.card.phys .tag{font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.card.phys .say{color:var(--ink)}
+table.words td,table.words th{text-align:left;white-space:normal;font-family:var(--sans);padding:6px 10px 6px 0;vertical-align:top}
+ul.plain{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.ctl input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+</style>
+<main id="stage" class="wrap"></main>
+
+<style>
+.bar{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:8px 0 10px;z-index:5}
+.bar .row{display:flex;gap:8px;align-items:center}
+.bar button{flex:none;min-width:76px;min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-weight:500;cursor:pointer}
+.bar button.next{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar select{flex:1;min-width:0;min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--surface);padding:0 8px}
+.bar input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent)}
+</style>
+<nav class="bar" aria-label="Steps">
+  <div class="wrap">
+    <div class="row">
+      <button type="button" id="prev">Previous</button>
+      <select id="pick" aria-label="Jump to a step"></select>
+      <button type="button" id="next" class="next">Next</button>
+    </div>
+    <input type="range" id="scrub" min="0" max="1" step="1" value="0" aria-label="Step">
+  </div>
+</nav>
+
+<script>
+/* The framework's rules, ported line for line from framework/*.py of the repo. */
+const K = (1 - Math.sqrt(2 / 3)) / 2;
+const sOpen = n => (1 - Math.sqrt(n / (n + 2))) / 2;
+const S_CHANCE = 0.2411481;            // taken as recorded in constants.py
+const TWIST = 0.2222209462;            // taken as recorded in movement.py
+const END = 1 / K - 1;                 // 9.899 steps a node bears
+const LONE = (1 - 1 / Math.sqrt(3)) / 2; // 0.211325, the load of one turn
+const ME_U = 0.000548579909065;        // electron mass in u (measure.py)
+
+function theAct() {
+  let c = 0.0917, E = 0, pull = 0;
+  const passes = [];
+  for (let i = 0; i < 10000; i++) {
+    pull = K / (1 + (2 / 3) / (1 + E));
+    const En = Math.pow(c / (4 * Math.PI), 2) / (1 + pull);
+    const cn = K - En;
+    passes.push({ c: cn, E: En, pull });
+    const done = Math.abs(cn - c) < 1e-18 && Math.abs(En - E) < 1e-18;
+    c = cn; E = En;
+    if (done) break;
+  }
+  return { c, E, pull, passes, invAlpha: 4 * Math.PI / c };
+}
+
+function movement(act) {
+  const lean2 = 0.5 - S_CHANCE * act.E * act.pull;
+  const r = Math.sqrt(2 * (1 / lean2 - 1));
+  const phases = [0, -2 * Math.PI / 3, 2 * Math.PI / 3];
+  const amps = phases.map(ph => 1 + r * Math.cos(TWIST + ph));
+  const sq = amps.map(a => a * a);
+  const tot = sq[0] + sq[1] + sq[2];
+  return { lean2, r, amps, sq, tot, shares: sq.map(v => v / tot) };
+}
+
+class Structure {
+  constructor(firstStrokeOnly) {
+    this.pylons = []; this.neutrons = []; this.turns = 0; this.jointOf = {}; this.joinsAt = {};
+    const p = this.newPylon(0);
+    this.frontDepth = 1;
+    this.put(p, 1, 1, firstStrokeOnly ? [0] : [0, 1]);
+  }
+  newPylon(D) { const p = { id: this.pylons.length + 1, D }; this.pylons.push(p); return p; }
+  put(p, step, depth, sides) {
+    for (const side of sides) this.neutrons.push({ place: p.id + ':' + step, pid: p.id, step, side, depth });
+  }
+  step(sides) {
+    let front = this.neutrons[0];
+    for (const n of this.neutrons) if (n.depth > front.depth) front = n;
+    this.frontDepth += 1;
+    this.put(this.pylons[front.pid - 1], front.step + 1, this.frontDepth, sides || [0, 1]);
+  }
+  halfStep() { this.step([0]); }
+  join(depth, D) {
+    const anchor = this.neutrons.find(n => n.depth === depth);
+    if (!anchor) throw new Error('no live neutron at that depth');
+    const p = this.newPylon(D);
+    this.jointOf[p.id] = anchor.place;
+    this.joinsAt[anchor.place] = (this.joinsAt[anchor.place] || 0) + 1;
+    for (let i = 1; i <= D; i++) this.put(p, i, depth + i, [0, 1]);
+    this.frontDepth = Math.max(this.frontDepth, depth + D);
+    this.turns += 1;
+  }
+  places() {
+    const out = new Map();
+    for (const n of this.neutrons) {
+      if (!out.has(n.place)) out.set(n.place, { place: n.place, pid: n.pid, step: n.step, depth: n.depth, sides: 0 });
+      out.get(n.place).sides += 1;
+    }
+    return out;
+  }
+  parent() {
+    const par = {};
+    for (const p of this.places().values()) {
+      par[p.place] = p.step > 1 ? p.pid + ':' + (p.step - 1) : (this.jointOf[p.pid] || null);
+    }
+    return par;
+  }
+  span(a, b, par) {
+    const up = p => { const o = {}; let d = 0; while (p) { o[p] = d; p = par[p]; d++; } return o; };
+    const ua = up(a), ub = up(b);
+    let best = null;
+    for (const c in ua) if (c in ub) { const v = ua[c] + ub[c]; if (best === null || v < best) best = v; }
+    return best;
+  }
+  /* parts: the configuration read at the act. A part more than 9.899 behind the front is cut off. */
+  parts() {
+    let nodes = this.neutrons.slice();
+    const out = [];
+    while (nodes.length) {
+      const front = Math.max(...nodes.map(n => n.depth));
+      const here = nodes.filter(n => front - n.depth <= END);
+      const rest = nodes.filter(n => front - n.depth > END);
+      const levels = {};
+      for (const n of here) (levels[n.depth] = levels[n.depth] || new Set()).add(n.pid + '/' + n.side);
+      let depth = 0;
+      for (const d in levels) depth += levels[d].size >= 2 ? 1 : 0.5;
+      out.push({ depth, nodes: here });
+      nodes = rest;
+    }
+    return out;
+  }
+  /* relations that hold: span 1 to 3 AND foundation at steps 0 to 3 from the front part's top */
+  relations() {
+    const pl = this.parts();
+    const frontTop = Math.min(...pl[0].nodes.map(n => n.depth));
+    const topStep = {};
+    for (const part of pl) for (const n of part.nodes) topStep[n.place] = n.depth - frontTop;
+    const ps = [...this.places().keys()], par = this.parent(), held = [];
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      const m = this.span(ps[i], ps[j], par);
+      if (m === null || !(1 / (m + 1) > LONE)) continue;
+      const s = Math.min(topStep[ps[i]], topStep[ps[j]]);
+      if (s < 0 || !(1 / (s + 1) > LONE)) continue;
+      held.push([ps[i], ps[j], m, s]);            // s: the foundation's step from the top; its depth is s + 1
+    }
+    return held;
+  }
+}
+
+function buildAtom(a) {
+  const s = new Structure(a.x === 1);
+  for (let i = 0; i < a.h - 1; i++) s.step();
+  for (const [j, D] of a.joins) s.join(j, D);
+  if (a.half && a.x > 1) s.halfStep();
+  return s;
+}
+
+function weigh(a, env) {
+  const s = buildAtom(a);
+  const parts = s.parts();
+  const frontPlaces = new Set(parts[0].nodes.map(n => n.place));
+  const places = [...s.places().values()];
+  const sides = places.filter(p => p.sides >= 2 && frontPlaces.has(p.place)).length;
+  const rel = s.relations();
+  let orph = 0;
+  for (const part of parts.slice(1)) orph += new Set(part.nodes.map(n => n.place)).size;
+  const terms = parts.map(p => ({ n: p.nodes.length, d: p.depth, v: p.nodes.length * p.nodes.length / p.depth }));
+  const v = terms.reduce((t, p) => t + p.v, 0) + s.turns;
+  const unit = env.mp + 1;
+  const base = v * unit;
+  const leaving = rel.reduce((t, r) => t + (r[3] + 1) / (r[3] + 2), 0);   // the twist of each relation splits by depth: d / (d + 1) leaves
+  const cutShare = sides * 1.5 * env.E;
+  const relShare = (rel.length + leaving) * env.E;
+  const joinShare = cutShare + relShare;
+  const orphShare = orph * 0.5 * env.E;
+  const oneStroke = s.neutrons.length === 1;                               // one stroke alone takes the rate at one stroke, not the layer
+  const layer = oneStroke ? env.rate1 : env.eps2;
+  const share = joinShare + orphShare + layer;
+  const pred = base * (1 - share);
+  const meas = a.m / ME_U;
+  // the two leads, not in the reported result
+  const whole = places.filter(p => p.sides >= 2).length, half = places.length - whole;
+  const closes = s.pylons.length === 1 && s.turns === 0 && half === 0 && whole >= 3 && 1 / whole > LONE;
+  const lone1 = whole === 1 && half === 1;
+  const leadChange = (closes ? env.eps / a.W : 0) - (lone1 ? 2 * (env.eps2 - env.rate1) / a.W : 0);
+  const predL = base * (1 - share - leadChange);
+  // depth of the act, from the top of the earliest pylon still active to the front
+  const front = Math.max(...s.neutrons.map(n => n.depth));
+  const active = new Set(s.neutrons.filter(n => front - n.depth <= END).map(n => n.pid));
+  const top = Math.min(...s.neutrons.filter(n => active.has(n.pid)).map(n => n.depth));
+  const lv = {};
+  for (const n of s.neutrons) if (n.depth >= top) (lv[n.depth] = lv[n.depth] || new Set()).add(n.pid + '/' + n.side);
+  let depth = 0; for (const d in lv) depth += lv[d].size >= 2 ? 1 : 0.5;
+  return { s, parts, places, frontPlaces, sides, rel, leaving, orph, terms, v, base, cutShare, relShare, joinShare, orphShare, layer, oneStroke, share,
+           pred, predU: pred * ME_U, meas, off: pred / meas - 1, closes, lone1, leadChange, predL, predLU: predL * ME_U, offL: predL / meas - 1, depth };
+}
+
+function environment() {
+  const act = theAct();
+  const s5 = sOpen(5);
+  const eps = act.E / (K - s5);
+  const eps2 = (K * K - act.c * act.c) / (K * K - K * s5);
+  const mov = movement(act);
+  const mp = 1 / (2 * mov.shares[2] * (1 + eps));
+  const rateJoined = n => act.E / (sOpen(n) - sOpen(n + 1));     // one more joined at n strokes; eps is this at four
+  return { act, s5, eps, eps2, mov, mp, E: act.E, c: act.c, pull: act.pull, rateJoined, rate1: rateJoined(1) };
+}
+
+</script>
+<script>
+const ATOMS = [["H-2",1,2,0,[],1,2.01410177784],["He-4",2,4,1,[],0,4.00260325413],["Li-6",3,6,1,[],1,6.0151228874],["Li-7",3,7,1,[[1,0]],1,7.016003434],["Be-9",4,9,1,[[1,1]],0,9.01218306],["B-10",5,10,2,[],1,10.012936862],["B-11",5,11,1,[[1,1]],1,11.009305167],["C-12",6,12,3,[],0,12],["C-13",6,13,1,[[1,2]],0,13.00335483534],["N-14",7,14,3,[],1,14.00307400425],["N-15",7,15,1,[[1,2]],1,15.0001088983],["O-16",8,16,4,[],0,15.9949146193],["O-17",8,17,1,[[1,3]],0,16.999131756],["O-18",8,18,1,[[1,0],[1,3]],0,17.9991596121],["F-19",9,19,1,[[1,3]],1,18.9984031621],["Ne-20",10,20,5,[],0,19.9924401753],["Ne-21",10,21,1,[[1,4]],0,20.99384669],["Ne-22",10,22,1,[[1,0],[1,4]],0,21.991385114],["Na-23",11,23,1,[[1,4]],1,22.989769282],["Mg-24",12,24,6,[],0,23.985041689],["Mg-25",12,25,1,[[1,5]],0,24.98583697],["Mg-26",12,26,1,[[1,0],[1,5]],0,25.98259297],["Al-27",13,27,1,[[1,5]],1,26.98153841],["Si-28",14,28,7,[],0,27.9769265344],["Si-29",14,29,1,[[1,6]],0,28.9764946643],["Si-30",14,30,1,[[1,0],[1,6]],0,29.973770137],["P-31",15,31,1,[[1,6]],1,30.9737619977],["S-32",16,32,8,[],0,31.9720711735],["S-33",16,33,1,[[1,7]],0,32.9714589086],["S-34",16,34,1,[[1,0],[1,7]],0,33.96786701],["S-36",16,36,1,[[1,0],[1,0],[1,0],[1,7]],0,35.96708069],["Cl-35",17,35,1,[[1,7]],1,34.96885269],["Cl-37",17,37,1,[[1,0],[1,0],[1,7]],1,36.96590257],["Ar-36",18,36,9,[],0,35.967545106],["Ar-38",18,38,1,[[1,0],[1,8]],0,37.9627321],["Ar-40",18,40,1,[[1,0],[1,0],[1,0],[1,8]],0,39.962383122],["K-39",19,39,1,[[1,8]],1,38.963706485],["K-41",19,41,1,[[1,0],[1,0],[1,8]],1,40.961825256],["Ca-40",20,40,10,[],0,39.962590851],["Ca-42",20,42,1,[[1,0],[1,9]],0,41.95861778],["Ca-43",20,43,1,[[1,0],[1,0],[1,9]],0,42.95876638],["Ca-44",20,44,1,[[1,0],[1,0],[1,0],[1,9]],0,43.9554815],["Ca-46",20,46,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,9]],0,45.9536877],["Ca-48",20,48,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,9]],0,47.952522654],["Sc-45",21,45,1,[[1,0],[1,0],[1,9]],1,44.9559071],["Ti-46",22,46,1,[[1,0],[1,10]],0,45.95262636],["Ti-47",22,47,1,[[1,0],[1,0],[1,10]],0,46.95175749],["Ti-48",22,48,1,[[1,0],[1,0],[1,0],[1,10]],0,47.94794068],["Ti-49",22,49,1,[[1,0],[1,0],[1,0],[1,0],[1,10]],0,48.94786439],["Ti-50",22,50,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,10]],0,49.94478562],["V-51",23,51,1,[[1,0],[1,0],[1,0],[1,0],[1,10]],1,50.94395766],["Cr-50",24,50,1,[[1,0],[1,11]],0,49.94604221],["Cr-52",24,52,1,[[1,0],[1,0],[1,0],[1,11]],0,51.94050471],["Cr-53",24,53,1,[[1,0],[1,0],[1,0],[1,0],[1,11]],0,52.9406463],["Cr-54",24,54,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,11]],0,53.93887736],["Mn-55",25,55,1,[[1,0],[1,0],[1,0],[1,0],[1,11]],1,54.93804304],["Fe-54",26,54,1,[[1,0],[1,12]],0,53.9396082],["Fe-56",26,56,1,[[1,0],[1,0],[1,0],[1,12]],0,55.93493554],["Fe-57",26,57,1,[[1,0],[1,0],[1,0],[1,0],[1,12]],0,56.93539195],["Fe-58",26,58,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,12]],0,57.9332736],["Co-59",27,59,1,[[1,0],[1,0],[1,0],[1,0],[1,12]],1,58.9331935],["Ni-58",28,58,1,[[1,0],[1,13]],0,57.9353417],["Ni-60",28,60,1,[[1,0],[1,0],[1,0],[1,13]],0,59.9307851],["Ni-61",28,61,1,[[1,0],[1,0],[1,0],[1,0],[1,13]],0,60.9310548],["Ni-62",28,62,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,13]],0,61.9283448],["Ni-64",28,64,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,13]],0,63.9279662],["Cu-63",29,63,1,[[1,0],[1,0],[1,0],[1,0],[1,13]],1,62.9295971],["Cu-65",29,65,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,13]],1,64.9277895],["Zn-64",30,64,1,[[1,0],[1,0],[1,0],[1,14]],0,63.9291418],["Zn-66",30,66,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,65.9260336],["Zn-67",30,67,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,66.9271274],["Zn-68",30,68,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,67.9248442],["Zn-70",30,70,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,69.9253192]].map(a => ({ name: a[0], x: a[1], W: a[2], h: a[3], joins: a[4], half: !!a[5], m: a[6] }));
+const ENV = environment();
+const RES = ATOMS.map(a => weigh(a, ENV));
+
+/* ---------- formatting ---------- */
+const MINUS = '−';
+const fx = (v, d) => { const s = Math.abs(v).toFixed(d); return (v < 0 && Number(s) !== 0 ? MINUS : '') + s; };
+const sgn = (v, d) => (v >= 0 || Number(Math.abs(v).toFixed(d)) === 0 ? '+' : MINUS) + Math.abs(v).toFixed(d);
+const pct = (v, d) => fx(100 * v, d) + ' %';
+const big = (v, d) => { const [i, f] = v.toFixed(d).split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (f ? '.' + f : ''); };
+const sci = (v, d) => { const e = Math.floor(Math.log10(Math.abs(v))); return fx(v / Math.pow(10, e), d) + ' × 10<sup>' + (e < 0 ? MINUS : '') + Math.abs(e) + '</sup>'; };
+const band = off => Math.abs(off) <= 1e-4 ? 0 : Math.abs(off) <= 2e-4 ? 1 : 2;
+const BAND = ['within 0.01 %', 'within 0.02 %', 'outside 0.02 %'];
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+const card = (n, title, body) => `<section class="card"><h3>${n ? `<span class="n">${n}</span>` : ''}${title}</h3>${body}</section>`;
+const eq = html => `<div class="eq">${html}</div>`;
+const say = html => `<p class="say">${html}</p>`;
+
+/* ---------- the structure diagram ---------- */
+function diagram(r) {
+  const cell = 28, pad = 22, places = r.places, s = r.s;
+  const maxD = Math.max(...places.map(p => p.depth));
+  const anchors = Object.entries(s.joinsAt);
+  const maxRings = anchors.reduce((m, [, n]) => Math.max(m, n), 0);
+  const X = d => pad + (d - 0.5) * cell;
+  const pos = {}; places.forEach(p => pos[p.place] = p);
+  const arcsH = r.rel.length ? 36 : 16;
+  const top = arcsH + 2, yC = arcsH + 20, bottom = arcsH + 38;
+  const W = Math.max(pad * 2 + maxD * cell, pad * 2 + 20 + maxRings * 11, 64);
+  const H = bottom + 18 + (anchors.length ? 16 : 0);
+  const par = s.parent();
+  let g = '';
+  for (const p of places) if (par[p.place]) {
+    const q = pos[par[p.place]];
+    g += `<line x1="${X(q.depth) + 9}" y1="${yC}" x2="${X(p.depth) - 9}" y2="${yC}" stroke="var(--line)" stroke-width="2"/>`;
+  }
+  for (const [a, b, m] of r.rel) {
+    const x1 = X(pos[a].depth), x2 = X(pos[b].depth), h = 6 + m * 8;
+    g += `<path d="M${x1} ${top} Q${(x1 + x2) / 2} ${top - 2 * h} ${x2} ${top}" fill="none" stroke="var(--muted)" stroke-width="1.2" opacity=".75"/>`;
+  }
+  const orphans = places.filter(p => !r.frontPlaces.has(p.place));
+  if (orphans.length) {
+    const lo = Math.min(...orphans.map(p => p.depth)), hi = Math.max(...orphans.map(p => p.depth));
+    const xc = pad + hi * cell;
+    g += `<line x1="${xc}" y1="2" x2="${xc}" y2="${bottom + 4}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+    g += `<text x="${xc - 4}" y="${top - 5}" text-anchor="end" font-size="10" fill="var(--muted)">cut off</text>`;
+  }
+  for (const p of places) {
+    const x = X(p.depth), col = p.pid === 1 ? 'var(--ink)' : 'var(--accent)', front = r.frontPlaces.has(p.place);
+    g += `<rect x="${x - 9}" y="${top}" width="18" height="36" rx="9" fill="${col}" fill-opacity="${front ? .12 : 0}" stroke="${front ? col : 'var(--muted)'}" stroke-width="1.4"${front ? '' : ' stroke-dasharray="3 2.5"'}/>`;
+    g += `<circle cx="${x}" cy="${yC - 8}" r="4.5" fill="${col}" opacity="${front ? 1 : .5}"/>`;
+    g += p.sides >= 2 ? `<circle cx="${x}" cy="${yC + 8}" r="4.5" fill="${col}" opacity="${front ? 1 : .5}"/>`
+                      : `<circle cx="${x}" cy="${yC + 8}" r="4" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>`;
+    g += `<text x="${x}" y="${bottom + 13}" text-anchor="middle" font-size="10" fill="var(--muted)">${p.depth}</text>`;
+  }
+  for (const [place, n] of anchors) {
+    const x0 = X(pos[place].depth);
+    for (let i = 0; i < n; i++) g += `<circle cx="${x0 + i * 11}" cy="${bottom + 26}" r="4" fill="none" stroke="var(--turn)" stroke-width="2"/>`;
+  }
+  const label = `${places.length} place${places.length === 1 ? '' : 's'} from depth 1 to ${maxD}, ${s.turns} held turn${s.turns === 1 ? '' : 's'}, ${r.rel.length} relations that hold`;
+  return `<div class="dia"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}" font-family="IBM Plex Mono, monospace">${g}</svg></div>`;
+}
+function legend(r) {
+  const it = ['<span><i style="background:var(--ink)"></i>first break’s places</span>'];
+  if (r.places.some(p => p.pid !== 1)) it.push('<span><i style="background:var(--accent)"></i>joined pylon’s places</span>');
+  if (r.s.turns) it.push('<span><i style="border:2px solid var(--turn)"></i>held turn</span>');
+  if (r.rel.length) it.push('<span>arc: a relation that holds</span>');
+  it.push('<span>numbers: depth</span>');
+  return `<div class="legend">${it.join('')}</div>`;
+}
+
+/* ---------- the opening steps ---------- */
+function stepFirstBreak() {
+  const rows = [3, 4, 5].map(n => `<tr><td>s(${n})${n === 4 ? ' = k' : ''}</td><td>${fx(sOpen(n), 9)}</td></tr>`).join('');
+  return `<p class="intro">Everything in the repository starts from one number, k. Its source builds it as a break that was equal among three becoming equal among two.</p>` +
+    card('1', 'The constant k', eq(`k = (1 ${MINUS} √(2/3)) / 2`) + eq(`<span class="res">k = <b>${fx(K, 10)}</b></span>`)) +
+    card('2', 'Two limits read from k', say('How many steps a node bears below it, and the load of one turn alone. Both come back when atoms are read.') +
+      eq(`1/k ${MINUS} 1 = <b>${fx(END, 4)}</b> <span class="dim">steps per node</span>`) +
+      eq(`(1 ${MINUS} 1/√3) / 2 = <b>${fx(LONE, 6)}</b> <span class="dim">one turn</span>`)) +
+    card('3', 'What does not cohere among n strokes', say('The same form for any number of strokes that agree. Four strokes give k again; five are used two steps on.') +
+      eq(`s(n) = (1 ${MINUS} √(n / (n + 2))) / 2`) +
+      `<div class="ctl"><label for="sn">n = <span class="num" id="snv">4</span></label><input type="range" id="sn" min="1" max="12" step="1" value="4"><span class="num" id="sns">${fx(sOpen(4), 9)}</span></div>` +
+      `<table><tbody>${rows}</tbody></table>`);
+}
+function stepAct() {
+  const a = ENV.act;
+  const rows = a.passes.map((p, i) => `<tr><td>pass ${i + 1}</td><td>${fx(p.c, 12)}</td><td>${sci(p.E, 9)}</td></tr>`).join('');
+  return `<p class="intro">In the act, k divides into c and E. The repository finds both with a short loop: each pass computes the pull from E, then E from c, then c as what is left of k.</p>` +
+    card('1', 'The loop', eq(`pull = k / (1 + (2/3) / (1 + E))`) + eq(`E = (c / 4π)² / (1 + pull)`) + eq(`c = k ${MINUS} E`) +
+      say(`It starts from c = 0.0917 and E = 0 and stops when neither moves. Here that takes ${a.passes.length} passes.`) +
+      `<div class="scroll"><table><thead><tr><th></th><th>c</th><th>E</th></tr></thead><tbody>${rows}</tbody></table></div>`) +
+    card('2', 'What the act makes', eq(`c = <b>${fx(a.c, 12)}</b>`) + eq(`E = <b>${sci(a.E, 9)}</b>`) + eq(`pull = <b>${fx(a.pull, 12)}</b>`) +
+      eq(`tension (c / 4π)² = ${sci(Math.pow(a.c / (4 * Math.PI), 2), 6)}`) + eq(`gravity’s part E × pull = ${sci(a.E * a.pull, 6)}`)) +
+    card('3', 'The fine-structure constant', say('The movement closes over a whole turn.') + eq(`1/α = 4π / c`) + eq(`<span class="res">1/α = <b>${fx(a.invAlpha, 9)}</b></span>`));
+}
+function stepRates() {
+  return `<p class="intro">Two rates follow from k, c and E. The first goes into the proton. The second is taken off every atom once.</p>` +
+    card('1', 'Five strokes', eq(`s(5) = (1 ${MINUS} √(5/7)) / 2 = <b>${fx(ENV.s5, 10)}</b>`)) +
+    card('2', 'The rate of one more joined, ε', eq(`ε = E / (k ${MINUS} s(5))`) +
+      eq(`  = ${sci(ENV.E, 6)} / (${fx(K, 8)} ${MINUS} ${fx(ENV.s5, 8)})`) + eq(`<span class="res">ε = <b>${fx(ENV.eps, 10)}</b></span> <span class="dim">= ${pct(ENV.eps, 5)}</span>`)) +
+    card('3', 'The atom layer’s rate, ε₂', say('Taken off every atom once. One stroke alone (H-2) takes the rate of one more joined at one stroke instead.') + eq(`ε₂ = (k² ${MINUS} c²) / (k² ${MINUS} k · s(5))`) +
+      eq(`<span class="res">ε₂ = <b>${fx(ENV.eps2, 10)}</b></span> <span class="dim">= ${pct(ENV.eps2, 5)}</span>`));
+}
+function stepMovement() {
+  const m = ENV.mov, ph = ['0°', MINUS + '120°', '+120°'];
+  const rows = m.amps.map((a, i) => `<tr><td>${ph[i]}</td><td>${fx(a, 5)}</td><td>${fx(m.sq[i], 5)}</td><td>${fx(m.shares[i], 8)}</td></tr>`).join('');
+  return `<p class="intro">The movement turns in three parts, 120° apart, turned together by a twist and leaning at the edge of coherence. What is read from it is the square of each amplitude, as a share of the three.</p>` +
+    card('1', 'The lean', eq(`lean² = 1/2 ${MINUS} 0.2411481 · E · pull`) + eq(`  = <b>${fx(m.lean2, 12)}</b>`) + eq(`r = √(2 (1/lean² ${MINUS} 1)) = <b>${fx(m.r, 10)}</b>`) +
+      say('0.2411481 is the share not cohering when strokes join by chance. The source takes it as recorded.')) +
+    card('2', 'The twist', eq(`t = <b>${TWIST}</b>`) + say(`2/9 less a small departure (2/9 = ${fx(2 / 9, 10)}). The source takes this value as recorded.`)) +
+    card('3', 'Amplitudes, squares, shares', eq(`a = 1 + r · cos(t + phase)`) + eq(`share = a² / (sum of the three a²)`) +
+      `<div class="scroll"><table><thead><tr><th>phase</th><th>a</th><th>a²</th><th>share</th></tr></thead><tbody>${rows}<tr class="total"><td>sum</td><td></td><td>${fx(m.tot, 5)}</td><td>1</td></tr></tbody></table></div>`);
+}
+function stepBreakAlone() {
+  const s = ENV.mov.shares, unit = ENV.mp + 1;
+  return `<p class="intro">The smallest share is the electron’s. Mass is counted in that unit from here on. The first break, described alone, is one proton and one instantiation.</p>` +
+    card('1', 'Muon to electron', eq(`share₂ / share₃ = ${fx(s[1], 10)} / ${fx(s[2], 10)}`) + eq(`<span class="res">= <b>${fx(s[1] / s[2], 6)}</b></span>`) +
+      say('The repository’s guard checks this against 206.7682827.')) +
+    card('2', 'Proton to electron', eq(`mₚ / mₑ = 1 / (2 · share₃ · (1 + ε))`) + eq(`  = 1 / (2 · ${fx(s[2], 10)} · ${fx(1 + ENV.eps, 8)})`) +
+      eq(`<span class="res">= <b>${fx(ENV.mp, 6)}</b></span>`) + say('The guard checks this against 1836.152674, to within 0.00005.')) +
+    card('3', 'The break alone', eq(`mₚ + mₑ = ${fx(ENV.mp, 6)} + 1 = <b>${fx(unit, 6)}</b> mₑ`) + eq(`  = ${fx(unit, 6)} × ${ME_U} u = <b>${fx(unit * ME_U, 8)}</b> u`) +
+      say('This is the unit every atom is counted in. The repository treats hydrogen as this unit, not as an atom to predict.'));
+}
+function stepRule() {
+  const i = ATOMS.findIndex(a => a.name === 'Ti-48'), r = RES[i];
+  return `<p class="intro">Every atom from here on is built and weighed by the same six lines. Titanium-48 below shows every piece of the picture.</p>` +
+    card('', 'Reading the picture', diagram(r) + legend(r) +
+      say('Each capsule is a place: a cut with two sides, so two nodes. Dashed capsules are cut off from the front part. When the whole acts, every node is read as a proton.')) +
+    card('', 'The six lines', `<ol class="steps6">
+      <li><strong>Build.</strong> The first break makes the first place. The front coheres one place further, or a pylon joins at a place and its own places hang below the joint. Each join is one held turn. An odd count ends on a cut half made.</li>
+      <li><strong>Read at the act.</strong> A node bears ${fx(END, 3)} steps below it. Places further than that behind the front are cut off and read as a part of their own, at their own depth.</li>
+      <li><strong>Weight number.</strong> For each part, nodes squared over depth. Add one for each held turn.</li>
+      <li><strong>Breaks alone.</strong> The weight number times the break alone, ${fx(ENV.mp + 1, 6)} mₑ.</li>
+      <li><strong>What leaves.</strong> The two sides of each cut in the front part join and release E + E/2. A relation holds across 1 to 3 steps, with its earlier place within steps 0 to 3 of the top; it releases E and, of its twist, d/(d + 1) where d is the depth it rests at. Each cut-off place releases E/2. The layer’s rate ε₂ leaves once; one stroke alone takes the rate at one stroke instead.</li>
+      <li><strong>Mass.</strong> Breaks alone times one minus what leaves, set beside the measured mass.</li></ol>`);
+}
+
+function buildLines(a, r) {
+  const L = [];
+  if (a.x === 1) L.push('The first break makes one stroke: one side of the first cut, counted as depth ½.');
+  else L.push('The first break makes the first place: a cut with two sides, two nodes at depth 1.');
+  if (a.h > 1) L.push(`The front coheres ${a.h - 1} place${a.h === 2 ? '' : 's'} further, two nodes each, down to depth ${a.h}.`);
+  const zero = a.joins.filter(j => j[1] === 0).length;
+  if (zero) L.push(`${zero === 1 ? 'A pylon' : zero + ' pylons'} of own depth 0 join${zero === 1 ? 's' : ''} at depth 1: no places of ${zero === 1 ? 'its' : 'their'} own, ${zero === 1 ? 'one held turn' : zero + ' held turns'}.`);
+  for (const [j, D] of a.joins) if (D > 0)
+    L.push(`A pylon of own depth ${D} joins at depth ${j}. Its ${D} place${D === 1 ? '' : 's'} hang${D === 1 ? 's' : ''} below the joint, ${D === 1 ? 'at depth ' + (j + 1) : 'at depths ' + (j + 1) + ' to ' + (j + D)}. The join is one held turn.`);
+  if (a.half && a.x > 1) L.push(`The last cut is half made: one stroke further, one node at depth ${r.s.frontDepth}, counted as half a depth.`);
+  L.push(`The front stops cohering and the whole acts at once: ${a.x} node${a.x === 1 ? '' : 's'} read as ${a.x} proton${a.x === 1 ? '' : 's'}.`);
+  return L;
+}
+
+/* ---------- in standard terms ---------- */
+const U2MEV = 931.49410242, MN_U = 1.00866491606, MH_U = 1.0078250319;
+const UNIT_MEV = (ENV.mp + 1) * ME_U * U2MEV;                 // the break alone, in MeV
+const deg = x => x * 180 / Math.PI;
+const phys = (title, body) => `<section class="card phys"><h3><span class="tag">In standard terms</span>${title}</h3>${body}</section>`;
+const tbl = (head, rows) => `<div class="scroll"><table class="words"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+let LEADS = false;
+const offOf = r => LEADS ? r.offL : r.off;
+const lightOf = i => (1 - ATOMS[i].m / (ATOMS[i].W * MN_U)) / ENV.E;       // light per unit against the act, in E
+function semf(Z, A) {                                          // the textbook liquid-drop formula (Rohlf's coefficients, MeV)
+  const N = A - Z, d = 11.18 / Math.sqrt(A) * (Z % 2 === 0 && N % 2 === 0 ? 1 : Z % 2 === 1 && N % 2 === 1 ? -1 : 0);
+  const B = 15.75 * A - 17.8 * Math.pow(A, 2 / 3) - 0.711 * Z * (Z - 1) / Math.pow(A, 1 / 3) - 23.7 * (A - 2 * Z) * (A - 2 * Z) / A + d;
+  return Z * MH_U + N * MN_U - B / U2MEV;
+}
+const rmsOf = v => Math.sqrt(v.reduce((t, x) => t + x * x, 0) / v.length);
+
+function stepDict() {
+  return `<p class="intro">Read this first if you come from physics. The framework reuses familiar words for other things, and its quantities are shares, not energies. Every later step has a box like these.</p>` +
+    phys('Names that will mislead you', tbl(['In the framework', 'It is', 'It is not'], [
+      ['c = ' + fx(ENV.c, 7), 'a pure number, k less E', 'the speed of light'],
+      ['k = ' + fx(K, 7), 'a pure number, (1 ' + MINUS + ' √(2/3))/2', 'Boltzmann’s constant or a wavenumber'],
+      ['E = ' + sci(ENV.E, 4), 'a pure number, a share of one unit of mass', 'an energy'],
+      ['light', 'the mass an atom lacks against its parts: the mass defect', 'photons'],
+      ['neutron', 'a node of the structure before it acts', 'the neutron as a particle with its own mass'],
+      ['proton', 'a node read when the structure acts; x counts them', 'a separate constituent beside neutrons'],
+      ['gravity’s part', 'the product E × pull, a small correction', 'a gravitational prediction']])) +
+    phys('Dictionary', tbl(['Framework', 'Standard counterpart'], [
+      ['x, the nodes read as protons', 'atomic number Z'],
+      ['weight number W', 'mass number A'],
+      ['held turns, W ' + MINUS + ' 2x', 'neutron excess N ' + MINUS + ' Z'],
+      ['a stroke left alone (a half-made cut)', 'odd Z'],
+      ['an odd number of held turns', 'N ' + MINUS + ' Z odd'],
+      ['the break alone, mₚ + mₑ', `the hydrogen-1 atom, ${fx(UNIT_MEV, 3)} MeV`],
+      ['what leaves, as a share of W breaks alone', 'mass defect against A hydrogen atoms, over A·M(H)'],
+      ['light per unit against the act', 'mass defect against A neutron masses, per nucleon'],
+      ['a place: a cut with two sides', 'two nodes; one place alone is He-4'],
+      ['relations that hold', 'pair bonds between places, as in a cluster count'],
+      ['the 9.899 steps a node bears', 'no counterpart; it cuts a chain at calcium'],
+      ['the pairing rule', 'which nuclides are stable']])) +
+    phys('Units', say('Shares become energies by multiplying with the break alone.') + tbl(['Share', 'Value', 'In energy'], [
+      ['E', sci(ENV.E, 4), `${fx(ENV.E * UNIT_MEV * 1000, 2)} keV per nucleon`],
+      ['one join, E + E/2', sci(1.5 * ENV.E, 4), `${fx(1.5 * ENV.E * UNIT_MEV * 1000, 2)} keV per nucleon`],
+      ['one more joined, ε', pct(ENV.eps, 5), `${fx(ENV.eps * UNIT_MEV, 3)} MeV`],
+      ['the layer, ε₂', pct(ENV.eps2, 5), `${fx(ENV.eps2 * UNIT_MEV, 3)} MeV per nucleon`],
+      ['one stroke’s rate', pct(ENV.rate1, 5), `${fx(ENV.rate1 * UNIT_MEV, 3)} MeV per nucleon`]])) +
+    phys('Binding energy', say('With d the share that leaves, the atomic mass is M = A·M(H)·(1 ' + MINUS + ' d). The usual binding energy follows as') +
+      eq(`B = A·M(H)·d + N·(mₙ ${MINUS} M(H))`) + eq(`mₙ ${MINUS} M(H) = ${fx((MN_U - MH_U) * U2MEV, 3)} MeV`) +
+      say('The framework has no neutron mass. That 0.782 MeV per neutron is absorbed in d.'));
+}
+function physFirstBreak() {
+  const tk = Math.acos(1 - 2 * K), tl = Math.acos(1 - 2 * LONE);
+  return phys('k is a solid-angle fraction', say(`k is the fraction of the sphere inside a cone of half-angle arccos √(2/3) = ${fx(deg(tk), 2)}°, the angle between a cube’s body diagonal and a face diagonal. The framework’s “half rule” is the cap fraction sin²(θ/2).`) +
+    eq(`k = sin²(θ/2) = (1 ${MINUS} cos θ)/2,  cos θ = √(2/3)`) +
+    say(`The lone-turn number 0.2113 is the same fraction for ${fx(deg(tl), 2)}°, body diagonal to edge. s(n) is the cap for cos θ = √(n/(n + 2)). The 9.899 is just 1/k ${MINUS} 1.`));
+}
+function physAct() {
+  return phys('A fixed point, and two full turns', say('c and E are pure numbers. c is not the speed of light and E is not an energy. The loop is a fixed-point iteration for') +
+    eq(`E = ((k ${MINUS} E)/4π)² / (1 + pull(E))`) +
+    say(`It settles at once because E is ${fx(ENV.E / K * 100, 3)} % of k. The 4π enters as two full turns, 720°. The result is to be compared with the measured 1/α ≈ 137.036.`));
+}
+function physRates() {
+  const rows = [1, 2, 3, 4, 5, 6].map(n => [`${n} → ${n + 1}`, pct(ENV.rateJoined(n), 5), `${fx(ENV.rateJoined(n) * UNIT_MEV, 3)} MeV`]);
+  return phys('The same rate at other stroke counts', say('ε is E/(s(n) ' + MINUS + ' s(n + 1)) at n = 4. The framework uses n = 4 everywhere except for one stroke alone (deuterium), which takes n = 1.') +
+    tbl(['strokes', 'rate of one more joined', 'per nucleon'], rows) +
+    say(`ε₂ is ε·(k + c)/k, almost exactly 2ε: ${fx(ENV.eps2 * UNIT_MEV, 2)} MeV per nucleon, the same for every atom. It carries most of the roughly 8 MeV per nucleon of nuclear binding, like the volume term of the liquid-drop formula.`));
+}
+function physMovement() {
+  const m = ENV.mov, Q = m.tot / 9, lean = Math.acos(Math.sqrt(m.lean2));
+  return phys('This is the Koide form', say('With r = √2 the three amplitudes are the Koide relation for the charged leptons, written as') +
+    eq(`√mᵢ ∝ 1 + √2 cos(δ + 2πi/3),   Q = Σm / (Σ√m)² = 2/3`) +
+    say(`Here Q = ${fx(Q, 7)}. The “lean” fixes r: lean² is cos² of the angle to the (1,1,1) axis, ${fx(deg(lean), 4)}°. The “twist” is the phase δ, close to 2/9.`) +
+    say(`The shares stand in the ratio 1 : ${fx(m.shares[1] / m.shares[2], 3)} : ${fx(m.shares[0] / m.shares[2], 1)}, to be compared with mₑ : mμ : mτ. Geometrically they are the squared components of a unit vector along three orthogonal axes.`));
+}
+function physBreakAlone() {
+  const s = ENV.mov.shares, me = ME_U * U2MEV, whole = me / s[2];
+  return phys('A relation between the proton and the leptons', say('Read with the three shares as the charged leptons, the proton formula says') +
+    eq(`mₑ + mμ + mτ = 2 mₚ (1 + ε)`) +
+    tbl(['share', 'in MeV', 'compare'], [['smallest', fx(me, 4), 'electron, 0.5110'], ['middle', fx(whole * s[1], 3), 'muon, 105.66'], ['largest', fx(whole * s[0], 2), 'tau, about 1776.9'], ['the whole', fx(whole, 2), `2 mₚ (1 + ε) = ${fx(2 * ENV.mp * me * (1 + ENV.eps), 2)}`]]) +
+    say(`The Standard Model has no such relation: the proton’s mass comes from the strong interaction and the lepton masses are separate inputs. The break alone, ${fx(UNIT_MEV, 3)} MeV, is the hydrogen-1 atom.`));
+}
+function physRule() {
+  const mid = ATOMS.map((a, i) => i).filter(i => ATOMS[i].W >= 12);
+  const fw = rmsOf(mid.map(i => 100 * RES[i].off)), ld = rmsOf(mid.map(i => 100 * (semf(ATOMS[i].x, ATOMS[i].W) / ATOMS[i].m - 1)));
+  const mev = rmsOf(mid.map(i => (RES[i].predU - ATOMS[i].m) * U2MEV));
+  return phys('The mass formula in the usual notation',
+    eq(`M(Z, A) = A·M(H)·[1 ${MINUS} ε₂ ${MINUS} E·(1.5 n + Σ(1 + d/(d+1))) ${MINUS} 0.5 E·m]`) +
+    `<ul class="plain"><li>n: whole cuts in the front part, at most 10.</li><li>The sum runs over the relations that hold: pairs of places 1 to 3 steps apart whose earlier place is at depth d = 1 to 4 from the top; at most 12.</li><li>m: places more than 9.899 steps behind the front.</li><li>For one stroke alone, ε₂ is replaced by the one-stroke rate.</li></ul>` +
+    say(`Against the semi-empirical mass formula: ε₂ plays the volume term and the saturating count of joins the surface term. There is no Coulomb, asymmetry or pairing term and no shell structure. From C-12 to Zn-70 the typical error is ${fx(fw, 4)} % of the mass, about ${fx(mev, 1)} MeV; the textbook five-parameter formula gives ${fx(ld, 4)} % on the same nuclides.`));
+}
+
+/* ---------- one atom ---------- */
+const OPEN = /^(Li|Be|B-)/;
+function stepAtom(i) {
+  const a = ATOMS[i], r = RES[i], unit = ENV.mp + 1, turns = r.s.turns, Z = a.x, N = a.W - a.x;
+  const partsSay = r.parts.length === 1
+    ? `Every node is within ${fx(END, 3)} steps of the front, so the structure is one part: ${r.terms[0].n} node${r.terms[0].n === 1 ? '' : 's'} over a depth of ${r.terms[0].d}.`
+    : `The front part is ${r.terms[0].n} nodes over a depth of ${r.terms[0].d}. The top ${r.orph} place${r.orph === 1 ? ' is' : 's are'} more than ${fx(END, 3)} steps behind the front and cut off: ${r.terms[1].n} nodes over a depth of ${r.terms[1].d}, read from ${r.orph === 1 ? 'its' : 'their'} own top.`;
+  const wEq = r.terms.map(t => `${t.n}²/${t.d}`).join(' + ') + (turns ? ` + ${turns}` : '');
+  const wVals = r.terms.map(t => fx(t.v, 0)).join(' + ') + (turns ? ` + ${turns}` : '');
+  const byD = {}; r.rel.forEach(x => byD[x[3] + 1] = (byD[x[3] + 1] || 0) + 1);
+  const rel = [];
+  rel.push(`<tr><td>Cut sides joined, front part</td><td>${r.sides}</td><td>1.5 E</td><td>${pct(r.cutShare, 5)}</td></tr>`);
+  for (const d of Object.keys(byD).sort()) rel.push(`<tr><td>Relations resting at depth ${d}</td><td>${byD[d]}</td><td>${fx(1 + d / (+d + 1), 3)} E</td><td>${pct(byD[d] * (1 + d / (+d + 1)) * ENV.E, 5)}</td></tr>`);
+  if (r.orph) rel.push(`<tr><td>Cut-off places</td><td>${r.orph}</td><td>0.5 E</td><td>${pct(r.orphShare, 5)}</td></tr>`);
+  rel.push(r.oneStroke ? `<tr><td>One stroke: one more joined at one stroke</td><td>1</td><td>rate at 1</td><td>${pct(r.layer, 5)}</td></tr>` : `<tr><td>The layer, once</td><td>1</td><td>ε₂</td><td>${pct(r.layer, 5)}</td></tr>`);
+  rel.push(`<tr class="total"><td>Leaves in all</td><td></td><td></td><td>${pct(r.share, 5)}</td></tr>`);
+  const b = band(r.off), dMeV = (r.predU - a.m) * U2MEV;
+  const Bm = (Z * MH_U + N * MN_U - a.m) * U2MEV, Bc = (Z * MH_U + N * MN_U - r.predU) * U2MEV;
+  const tags = [`Z = ${Z}`, `N = ${N}`, `A = ${a.W}`]; if (N === Z) tags.push('N = Z'); if (Z % 2) tags.push('odd Z: a stroke left alone'); if ((N - Z) % 2) tags.push('N ' + MINUS + ' Z odd: a held turn left alone');
+  let lead = '';
+  if (r.closes) lead = card('', 'A lead: the bubble closes', say(`One break’s run of ${r.places.length} whole cuts with nothing joined can close on itself, first and last place connecting: one more joined, ε, once. With it this atom is off by ${sgn(100 * r.offL, 4)} %. It is not in the reported result.`));
+  if (r.lone1) lead = card('', 'A lead: the lone stroke', say(`The stroke left alone on one whole cut falls short of the layer as one stroke alone (H-2) does. Given the one-stroke rate on its two units of weight, this atom is off by ${sgn(100 * r.offL, 4)} %. It is not in the reported result.`));
+  return card('1', 'Build', diagram(r) + legend(r) + `<ol class="build">${buildLines(a, r).map(t => `<li>${t}</li>`).join('')}</ol>`) +
+    card('2', 'Read at the act', say(partsSay)) +
+    card('3', 'Weight number', say(`Nodes squared over depth${r.parts.length > 1 ? ' for each part' : ''}${turns ? ', plus one for each held turn' : ''}.`) +
+      eq(`W = ${wEq}`) + (r.terms.length > 1 || turns ? eq(`  = ${wVals}`) : '') + eq(`<span class="res">W = <b>${fx(r.v, 0)}</b></span>`)) +
+    card('4', 'Breaks alone', eq(`${a.W} × ${fx(unit, 6)} = <b>${big(r.base, 3)}</b> mₑ`)) +
+    card('5', 'What leaves', `<div class="scroll"><table><thead><tr><th></th><th>count</th><th>each</th><th>share</th></tr></thead><tbody>${rel.join('')}</tbody></table></div>` +
+      say(`E = ${sci(ENV.E, 5)} of a break alone. A relation resting at depth d lets go E for its act and d/(d + 1) of its twist.`)) +
+    card('6', 'Mass', eq(`${big(r.base, 3)} × (1 ${MINUS} ${fx(r.share, 9)})`) + eq(`  = ${big(r.pred, 3)} mₑ`) + eq(`  = ${big(r.pred, 3)} × ${ME_U} u`) +
+      `<table><tbody><tr><td>Calculated</td><td>${fx(r.predU, 6)} u</td></tr><tr><td>Measured</td><td>${fx(a.m, 6)} u</td></tr>
+       <tr class="total"><td>Difference</td><td>${sgn(100 * r.off, 4)} %</td></tr></tbody></table>` +
+      `<div><span class="pill"><span class="mark b${b}"></span>${BAND[b]}</span></div>` +
+      (OPEN.test(a.name) ? say('The README lists this atom as open: the layer’s share before a structure is a whole volume.') : '')) +
+    lead +
+    phys(`${a.name.split('-')[0]}-${a.W} as a nuclide`, `<div class="legend">${tags.map(t => `<span>${t}</span>`).join('')}</div>` +
+      `<table><tbody><tr><td>Binding energy, measured</td><td>${fx(Bm, 2)} MeV</td></tr><tr><td>Binding energy, calculated</td><td>${fx(Bc, 2)} MeV</td></tr>
+       <tr><td>Per nucleon, measured / calculated</td><td>${fx(Bm / a.W, 3)} / ${fx(Bc / a.W, 3)} MeV</td></tr><tr class="total"><td>Mass difference</td><td>${sgn(dMeV, 2)} MeV</td></tr></tbody></table>` +
+      say('B = Z·M(H) + N·mₙ ' + MINUS + ' M, with atomic masses.'));
+}
+
+/* ---------- leads and what is open ---------- */
+function archChart() {
+  const W = 340, H = 220, L = 38, R = 8, T = 10, B = 30, y0 = 115, y1 = 196, x1 = 14.5;
+  const X = d => L + (W - L - R) * d / x1, Y = v => T + (H - T - B) * (y1 - v) / (y1 - y0);
+  let g = '';
+  for (const t of [120, 140, 160, 180]) g += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end" font-size="10" fill="var(--muted)">${t}</text>`;
+  for (const d of [1, 4, 7, 10, 12, 14]) g += `<line x1="${X(d)}" x2="${X(d)}" y1="${H - B}" y2="${H - B + 4}" stroke="var(--muted)"/><text x="${X(d)}" y="${H - B + 16}" text-anchor="middle" font-size="10" fill="var(--muted)">${d}</text>`;
+  g += `<text x="${(L + W - R) / 2}" y="${H - 2}" text-anchor="middle" font-size="10" fill="var(--muted)">depth of the act (places)</text><text x="${L - 6}" y="${T + 2}" text-anchor="end" font-size="9" fill="var(--muted)">E</text>`;
+  RES.forEach((r, i) => { const v = lightOf(i); if (v < y0) return; g += `<circle cx="${X(r.depth)}" cy="${Y(v)}" r="3" fill="var(--accent)" stroke="var(--surface)" stroke-width="1"><title>${ATOMS[i].name}: ${fx(v, 1)} E at depth ${r.depth}</title></circle>`; });
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Measured light per unit against the depth of the act, one dot per atom" font-family="IBM Plex Mono, monospace">${g}</svg></div>`;
+}
+function stepLeads() {
+  const at = n => RES[ATOMS.findIndex(a => a.name === n)], row = n => [n, sgn(100 * at(n).off, 4) + ' %', sgn(100 * at(n).offL, 4) + ' %'];
+  const tot = i => ATOMS[i].W * lightOf(i), ix = n => ATOMS.findIndex(a => a.name === n);
+  const step = (p, q) => (tot(ix(q)) - tot(ix(p))) / (ATOMS[ix(q)].W - ATOMS[ix(p)].W);
+  const pairs = [['O-16', 'O-17', 'O-18'], ['Mg-24', 'Mg-25', 'Mg-26'], ['Ca-42', 'Ca-43', 'Ca-44'], ['Fe-56', 'Fe-57', 'Fe-58']].map(([p, q, s]) => [`${p.split('-')[0]} (${fx(lightOf(ix(p)), 0)} E per unit)`, `${q}: ${fx(step(p, q), 0)} E`, `${s}: ${fx(step(q, s), 0)} E`]);
+  const c1 = RES.filter(r => Math.abs(r.offL) <= 1e-4).length, c2 = RES.filter(r => Math.abs(r.offL) <= 2e-4).length;
+  return `<p class="intro">Four patterns found by grouping the atoms the count leaves over. The first two are in the code as an optional reading; none is in the reported result. With the first two, ${c1} of ${RES.length} atoms land within 0.01 % and ${c2} within 0.02 %.</p>` +
+    card('1', 'The bubble closes', say('One break’s own run of three or four whole cuts, with nothing joined and no stroke left alone, closes on itself: one more joined, ε, once. Five cuts cannot: first to last is four steps, strength 1/5, under the load of one turn, 0.2113.') +
+      tbl(['', 'reported', 'with the lead'], [row('C-12'), row('O-16')]) + say('The same structures with a join or a lone stroke on them show no closing.')) +
+    phys('The α-conjugate nuclei', say('C-12 and O-16 are the 3α and 4α nuclei, more bound than a smooth count gives. The lead adds ' + fx(ENV.eps * UNIT_MEV, 2) + ' MeV to each. The 7.356° gap is what is left when five regular tetrahedra share an edge.')) +
+    card('2', 'A stroke left alone on one whole cut', say('It takes the rate of one more joined at one stroke, as deuterium does, in place of the layer.') + tbl(['', 'reported', 'with the lead'], [row('Li-6'), row('Li-7')])) +
+    phys('Cluster nuclei', say('Li-6 and Li-7 are weakly bound α + d and α + t systems. Be-9, B-10 and B-11 are the same kind of case on two whole cuts and remain open.')) +
+    card('3', 'Light follows the depth of the act', archChart() + say('Depth is counted from the top of the earliest pylon that is still active to the front. Past calcium it keeps growing (Fe 12, Ni 13, Zn 14). H-2 and the lithiums lie below the scale.')) +
+    phys('The binding-energy curve', say(`This is the binding energy per nucleon against size, peaking at iron and nickel. One E here is ${fx(ENV.E * MN_U * U2MEV * 1000, 1)} keV per nucleon, measured against the neutron mass.`)) +
+    card('4', 'Held turns come in pairs', say('The light each added held turn brings, along one element. A turn left alone brings less than a unit of the atom before it; the one that pairs it brings more. The mass gives every held turn the same.') +
+      tbl(['from', 'a turn alone', 'the pairing turn'], pairs)) +
+    phys('Pairing', say('This is the odd–even staggering of the neutron separation energy. The framework has a pairing rule for which forms last, but not yet in the mass.')) +
+    card('5', 'Still open', say('Be-9, B-10, B-11, N-14 and F-19: a last piece resting on two to four whole cuts is only partly taken in, and nothing yet says by how much.'));
+}
+
+/* ---------- all atoms ---------- */
+function chart(sel) {
+  const W = 340, H = 232, L = 44, R = 8, T = 12, B = 30, lim = 0.03;
+  const n = ATOMS.length, X = i => L + (W - L - R) * i / (n - 1), Y = v => T + (H - T - B) * (lim - v) / (2 * lim);
+  let g = '';
+  for (const t of [-0.02, -0.01, 0, 0.01, 0.02]) {
+    g += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-width="${t === 0 ? 1.4 : 1}"${t === 0 ? '' : ' stroke-dasharray="2 3"'}/>`;
+    g += `<text x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end" font-size="10" fill="var(--muted)">${t === 0 ? '0' : sgn(t, 2)}</text>`;
+  }
+  g += `<text x="${L - 6}" y="${T + 2}" text-anchor="end" font-size="9" fill="var(--muted)">%</text>`;
+  for (const sym of ['He', 'C', 'Ne', 'Si', 'Ca', 'Fe', 'Zn']) {
+    const i = ATOMS.findIndex(a => a.name.split('-')[0] === sym);
+    g += `<line x1="${X(i)}" x2="${X(i)}" y1="${H - B}" y2="${H - B + 4}" stroke="var(--muted)"/><text x="${X(i)}" y="${H - B + 16}" text-anchor="middle" font-size="10" fill="var(--muted)">${sym}</text>`;
+  }
+  if (sel != null) g += `<line x1="${X(sel)}" x2="${X(sel)}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1"/>`;
+  RES.forEach((r, i) => {
+    const v = 100 * offOf(r), x = X(i), on = i === sel;
+    if (v < -lim) { const y = H - B - 5; g += `<path d="M${x - 3.6} ${y - 5}h7.2l-3.6 6z" fill="${on ? 'var(--ink)' : 'var(--surface)'}" stroke="${on ? 'var(--ink)' : 'var(--accent)'}" stroke-width="1.4"/>`; }
+    else g += `<circle cx="${x}" cy="${Y(v)}" r="${on ? 4.5 : 3.2}" fill="${on ? 'var(--ink)' : 'var(--accent)'}" stroke="var(--surface)" stroke-width="1"/>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Calculated minus measured mass for ${n} atoms, in percent" font-family="IBM Plex Mono, monospace">${g}<rect id="hit" x="${L - 6}" y="0" width="${W - L - R + 12}" height="${H}" fill="transparent"/></svg>`;
+}
+function stepAll() {
+  const n = RES.length, c0 = RES.filter(r => band(offOf(r)) === 0).length, c1 = RES.filter(r => band(offOf(r)) <= 1).length;
+  const off = RES.map((r, i) => [ATOMS[i].name, 100 * offOf(r)]).filter(v => v[1] < -0.03).map(v => `${v[0]} ${fx(v[1], 2)}`).join(', ');
+  const worst = RES.reduce((m, r, i) => Math.abs(offOf(r)) > Math.abs(offOf(RES[m])) ? i : m, 0);
+  const chips = ATOMS.map((a, i) => `<button type="button" data-go="${a.name}" title="${sgn(100 * offOf(RES[i]), 4)} %"><span class="mark b${band(offOf(RES[i]))}"></span>${a.name}</button>`).join('');
+  return `<p class="intro">All ${n} lasting atoms up to zinc, each built and weighed by the same six lines. No measured atom goes in; the measured masses are only what the results are set beside.</p>` +
+    card('', 'Calculated minus measured mass, by atom', `<div class="chart" id="chart">${chart(null)}</div>` +
+      `<div class="readout" id="readout"><span class="say">Touch the chart to read an atom.</span></div>` +
+      say(`Atoms run left to right from H-2 to Zn-70.` + (off ? ` Triangles are below the scale: ${off} %.` : ''))) +
+    card('', 'Count', `<table><tbody><tr><td>Within 0.01 %</td><td>${c0} of ${n}</td></tr><tr><td>Within 0.02 %</td><td>${c1} of ${n}</td></tr>
+      <tr><td>Furthest off</td><td>${ATOMS[worst].name} ${sgn(100 * offOf(RES[worst]), 2)} %</td></tr></tbody></table>` +
+      `<label class="ctl" for="leadsw"><input type="checkbox" id="leadsw"${LEADS ? ' checked' : ''}> Show the result with the two leads (not the reported reading)</label>`) +
+    phys('How this compares', say('The points are (M calculated ' + MINUS + ' M measured)/M. Nothing is fitted to these masses numerically, though several rules were settled with them in view; the README lists which. The scatter that remains follows pairing and shell effects, which the count does not have.')) +
+    card('', 'Open any atom', `<div class="legend"><span><span class="mark b0"></span>${BAND[0]}</span><span><span class="mark b1"></span>${BAND[1]}</span><span><span class="mark b2"></span>${BAND[2]}</span></div><div class="chips">${chips}</div>`) +
+    `<p class="foot">Measured masses are the isotope masses shipped in the Python package periodictable, which the repository reads. Two numbers are taken as recorded in the source and not rebuilt here: 0.2411481 and the twist.</p>`;
+}
+
+/* ---------- the stepper ---------- */
+const STEPS = [
+  { id: 'dictionary', group: 'Start', title: 'Dictionary for physicists', sub: 'The framework’s words in standard terms', html: stepDict },
+  { id: 'first-break', group: 'The first break', title: 'The first break', sub: 'One number, and two limits read from it', html: () => stepFirstBreak() + physFirstBreak() },
+  { id: 'the-act', group: 'The first break', title: 'The act', sub: 'k divides into c and E', html: () => stepAct() + physAct() },
+  { id: 'rates', group: 'The first break', title: 'Two rates', sub: 'One more joined, and the atom layer', html: () => stepRates() + physRates() },
+  { id: 'movement', group: 'The first break', title: 'The movement', sub: 'Three amplitudes, squared', html: () => stepMovement() + physMovement() },
+  { id: 'break-alone', group: 'The first break', title: 'The break alone', sub: 'The proton, and the unit of every atom', html: () => stepBreakAlone() + physBreakAlone() },
+  { id: 'six-lines', group: 'The first break', title: 'How an atom is built and weighed', sub: 'Six lines, the same for every atom', html: () => stepRule() + physRule() },
+  ...ATOMS.map((a, i) => ({ id: a.name, group: 'Atoms', title: a.name, atom: i,
+    sub: `${a.x} proton${a.x === 1 ? '' : 's'}, weight number ${a.W}` + (a.W > 2 * a.x ? `, ${a.W - 2 * a.x} held turn${a.W - 2 * a.x === 1 ? '' : 's'}` : ''), html: () => stepAtom(i) })),
+  { id: 'leads', group: 'All atoms', title: 'Leads and what is open', sub: 'Patterns in what the count leaves over', html: stepLeads },
+  { id: 'all-atoms', group: 'All atoms', title: 'All atoms', sub: 'Every result on one scale', html: stepAll },
+];
+const stage = document.getElementById('stage'), pick = document.getElementById('pick'), scrub = document.getElementById('scrub');
+const prev = document.getElementById('prev'), next = document.getElementById('next');
+let cur = 0;
+(function fill() {
+  let grp = null, og = null;
+  STEPS.forEach((s, i) => {
+    if (s.group !== grp) { grp = s.group; og = document.createElement('optgroup'); og.label = grp; pick.appendChild(og); }
+    const o = document.createElement('option'); o.value = i; o.textContent = `${i + 1}. ${s.title}`; og.appendChild(o);
+  });
+  scrub.max = STEPS.length - 1;
+})();
+function show(i, fromUser) {
+  cur = Math.max(0, Math.min(STEPS.length - 1, i));
+  const s = STEPS[cur];
+  const pill = s.atom != null ? `<span class="pill"><span class="mark b${band(RES[s.atom].off)}"></span>${sgn(100 * RES[s.atom].off, 4)} %</span>` : '';
+  stage.innerHTML = `<div class="head"><span class="count">Step ${cur + 1} of ${STEPS.length} · ${s.group}</span><h2>${s.title}</h2>${pill}<p class="sub">${s.sub}</p></div>` + s.html();
+  pick.value = cur; scrub.value = cur; prev.disabled = cur === 0; next.disabled = cur === STEPS.length - 1;
+  try { history.replaceState(null, '', '#' + s.id); } catch (e) {}
+  wire();
+  if (fromUser && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
+}
+function go(id) { const i = STEPS.findIndex(s => s.id === id); if (i >= 0) show(i, true); }
+function wire() {
+  const lw = document.getElementById('leadsw');
+  if (lw) lw.addEventListener('change', () => { LEADS = lw.checked; show(cur, false); });
+  const sn = document.getElementById('sn');
+  if (sn) sn.addEventListener('input', () => { const n = +sn.value; document.getElementById('snv').textContent = n; document.getElementById('sns').textContent = fx(sOpen(n), 9) + (n === 4 ? ' = k' : ''); });
+  stage.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+  const ch = document.getElementById('chart');
+  if (ch) {
+    const read = ev => {
+      const svg = ch.querySelector('svg'), box = svg.getBoundingClientRect();
+      const x = (ev.clientX - box.left) / box.width * 340, n = ATOMS.length;
+      const i = Math.max(0, Math.min(n - 1, Math.round((x - 44) / (340 - 44 - 8) * (n - 1))));
+      ch.innerHTML = chart(i);
+      const ro = document.getElementById('readout');
+      ro.innerHTML = `<span class="pill"><span class="mark b${band(offOf(RES[i]))}"></span>${ATOMS[i].name}</span><span class="num">${sgn(100 * offOf(RES[i]), 4)} %</span><button type="button" class="btn" data-go="${ATOMS[i].name}">Open ${ATOMS[i].name}</button>`;
+      ro.querySelector('button').addEventListener('click', () => go(ATOMS[i].name));
+    };
+    ch.addEventListener('pointerdown', read);
+    ch.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' || ev.buttons) read(ev); });
+  }
+}
+prev.addEventListener('click', () => show(cur - 1, true));
+next.addEventListener('click', () => show(cur + 1, true));
+pick.addEventListener('change', () => show(+pick.value, true));
+scrub.addEventListener('input', () => show(+scrub.value, false));
+document.addEventListener('keydown', ev => {
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName)) return;
+  if (ev.key === 'ArrowRight') show(cur + 1, true); else if (ev.key === 'ArrowLeft') show(cur - 1, true);
+});
+function fromHash() { const id = decodeURIComponent(location.hash.slice(1)); const i = STEPS.findIndex(s => s.id === id); return i >= 0 ? i : 0; }
+window.addEventListener('hashchange', () => { const i = fromHash(); if (i !== cur) show(i, false); });
+show(fromHash(), false);
+</script>
+</body>
+</html>

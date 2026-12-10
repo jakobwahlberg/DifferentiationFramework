@@ -151,6 +151,11 @@ class Structure:
         Zn; the default (no foundation) leaves no drift. Its weight is still read at its own depth (`parts`).
         foundation=False is the old span-only count (kept for comparison and for check_relations)."""
         use('PYLON_STRENGTH'); use('LONE_TURN'); use('PER_NODE_WINDOW')
+        return sum(1 for _ in self._held(foundation, orphans_own_top))
+
+    def _held(self, foundation=True, orphans_own_top=False):
+        """Every relation that holds, as (span m, foundation step s); s is None when the foundation half is off.
+        The rule is `relations_held`'s; this only walks it, so the count and the twist split read the same relations."""
         from .model import LONE
         ps = list(self.places())
         top_step = {}
@@ -161,18 +166,32 @@ class Structure:
                 top = min(n.depth for n in nodes) if (orphans_own_top or k == 0) else front_top
                 for n in nodes:
                     top_step[n.place] = n.depth - top
-        held = 0
         for i in range(len(ps)):
             for j in range(i + 1, len(ps)):
                 m = self.span(ps[i], ps[j])
                 if m is None or not 1 / (m + 1) > LONE:
                     continue
+                s = None
                 if foundation:
                     s = min(top_step[ps[i]], top_step[ps[j]])
                     if s < 0 or not 1 / (s + 1) > LONE:     # above the front part's top: cut off, no foundation there
                         continue
-                held += 1
-        return held
+                yield m, s
+
+    def relations_leaving(self):
+        """THE TWIST SPLIT OF EVERY RELATION THAT HOLDS, BY DEPTH (10 Dec).
+        The join mechanics (`structure.Configuration.join`) split a join's twist by depth: of the whole twist, d / (d + D)
+        leaves and D / (d + D) is held, d the depth of the node joined onto and D the joiner's own depth (the deeper
+        counts for more). `weigh.Weigher.releases` took a flat half for every join. That is the split only when the two
+        depths are equal: the two sides of a cut, two strokes of the same depth. He-4 has nothing else, so it stays.
+        A relation is a new cut (own depth 1) resting on an earlier place, its foundation, at depth d = s + 1 from the
+        top of the current earliest active pylon: the same step its foundation strength 1 / (s + 1) is read at. So
+        d / (d + 1) of its twist leaves: 1/2, 2/3, 3/4, 4/5 at foundation steps 0 to 3.
+        Returns the leaving shares summed over the relations that hold, in twists (one twist is E).
+        READING, NOT IN THE RECORD AS A LINE: that a relation's joiner is one cut of own depth 1. The split itself is
+        the join's."""
+        use('TWIST_SPLIT'); use('JOIN_RULE'); use('OWN_DEPTH')
+        return sum((s + 1) / (s + 2) for _, s in self._held())
 
     def actualise(self):
         """The whole acts at once. One rule for every proton: it weighs its act's depth, 2. Turns held are extras."""
@@ -416,6 +435,54 @@ def actualisation_depth(s):
         if n.depth >= earliest_top:
             levels.setdefault(n.depth, set()).add((n.brk.id, n.side))
     return sum(1.0 if len(v) >= 2 else 0.5 for v in levels.values())
+
+
+def depth_from_earliest_active_pylon(s):
+    """THE DEPTH OF THE ACT, FROM THE TOP OF THE EARLIEST ACTIVE PYLON TO THE FRONT (10 Dec).
+    Light is the earliest active pylon to the front depth. `actualisation_depth` says so in words, but counts from the
+    earliest NODE still within 9.899 of the front, so past calcium it stays at 10. Here a pylon is active while any of
+    its nodes is within 9.899 of the front, and the depth is counted from that pylon's own top, the whole pylon, to
+    the front (a place with one side counting 1/2). Up to titanium the two agree; past it this one goes on:
+    V 10.5, Cr 11, Fe 12, Ni 13, Zn 14.
+    The guard `earliest_active` in settled.py asserts the other reading (one pylon of 14 places read at 10). It is
+    left as it is until the line is settled; nothing that gives a mass uses this function yet."""
+    from .model import END
+    use('WHOLE_ACTUALISES'); use('PER_NODE_WINDOW')
+    front = max(n.depth for n in s.neutrons)
+    active = {n.brk.id for n in s.neutrons if front - n.depth <= END}
+    top = min(min(n.depth for n in s.neutrons if n.brk.id == pid) for pid in active)
+    levels = {}
+    for n in s.neutrons:
+        if n.depth >= top:
+            levels.setdefault(n.depth, set()).add((n.brk.id, n.side))
+    return sum(1.0 if len(v) >= 2 else 0.5 for v in levels.values())
+
+
+def closes(s):
+    """A LEAD, NOT IN THE REPORTED RESULT (10 Dec): the structure closes like a bubble, its first and last place
+    connecting. Read here as: one break's own run of whole cuts, nothing joined and no stroke left alone, short enough
+    that first to last still holds one turn: the funnel strength 1 / (m + 1) over the m steps between them is above
+    0.2113. Three cuts (1/3) and four (1/4) close; five (1/5) do not: the same edge as the 7.356 degrees left when
+    five fit round a pair. Rests on two atoms, C-12 and O-16; the same structures with a join or a lone stroke on
+    them show no closing."""
+    from collections import Counter
+    from .model import LONE
+    use('PYLON_STRENGTH'); use('LONE_TURN'); use('BUBBLES_TOUCH')
+    if len(s.pylons) != 1 or s.turns:
+        return False
+    sides = Counter(n.place for n in s.neutrons)
+    if any(v < 2 for v in sides.values()):
+        return False
+    n = len(sides)
+    return n >= 3 and 1 / n > LONE
+
+
+def lone_stroke_on_one_cut(s):
+    """A LEAD, NOT IN THE REPORTED RESULT (10 Dec): the structure is one whole cut with one stroke left alone on it
+    (Li-6, Li-7). Measured, that stroke falls short of the layer by what one stroke alone (H-2) does."""
+    from collections import Counter
+    sides = Counter(n.place for n in s.neutrons)
+    return sum(1 for v in sides.values() if v >= 2) == 1 and sum(1 for v in sides.values() if v == 1) == 1
 
 
 def check_no_history():
