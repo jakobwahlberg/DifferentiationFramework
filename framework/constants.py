@@ -44,9 +44,22 @@ def s_open(n):
     use('NOT_COHERING')
     return Blueprint((1 - sqrt(n / (n + 2))) / 2)
 
-# 0.2411481: strokes joined with nothing deciding how each sits (step 29). The record gives the number
-# (rebuilt exactly on 6 Dec, H6 3.10). Taken as recorded here, not recomputed.
-S_CHANCE = Blueprint(0.2411481)
+def not_cohering_by_chance(steps=4000, top=14.0):
+    """Not cohering of many strokes joined with nothing deciding how each sits (step 29): 0.2411481. COMPUTED (10 Dec).
+    For n strokes whose directions sum to a length R, the share that does not cohere is (1 - R/sqrt(2n + R^2))/2.
+    All agreeing, R = n: that is s_open(n). Joined by chance and many, the three parts of the sum are independent and
+    alike, so R^2 = (n/3) x^2 with x the length of three unit-spread parts, and R/sqrt(2n + R^2) = x/sqrt(6 + x^2)
+    whatever n is. Averaged over x (density sqrt(2/pi) x^2 exp(-x^2/2)): along 0.5177038, not cohering 0.2411481.
+    Simpson's rule; nothing is put in. The record rebuilt the number this way on 6 Dec (H6 3.10).
+    STILL OPEN IN THE RECORD (log step 327): this calculation gives each joined stroke a direction of its own."""
+    from math import exp
+    use('NOT_COHERING')
+    f = lambda x: x / sqrt(6 + x * x) * sqrt(2 / pi) * x * x * exp(-x * x / 2)
+    h = top / steps
+    along = (f(0.0) + f(top) + sum((4 if i % 2 else 2) * f(i * h) for i in range(1, steps))) * h / 3
+    return (1 - along) / 2
+
+S_CHANCE = Blueprint(not_cohering_by_chance())
 
 
 def the_act(tol=1e-18, max_iter=10000):

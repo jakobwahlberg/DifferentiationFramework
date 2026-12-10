@@ -201,12 +201,13 @@ class Structure:
         combine: 'shares' (summed) or 'angles' (half rule, angles summed)."""
         use('COHERENCE_RANGE'); use('P14_JOINING'); use('NOT_COHERING'); use('HALF_RULE')
         from math import acos, asin, cos
+        from .constants import S_CHANCE
         x = len(self.live())
         base = x / (x + 2)
         us = []
         for D, j, fd, size in self.turns:
             d = {'joint': j, 'front': fd, 'size': size}[d_is]
-            us.append(0.2411481 * D / (D + d) if D + d > 0 else 0.0)
+            us.append(float(S_CHANCE) * D / (D + d) if D + d > 0 else 0.0)
         if combine == 'shares':
             return base - sum(us)
         th = acos(sqrt(base)) + sum(2 * asin(sqrt(u)) for u in us)

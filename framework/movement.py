@@ -18,7 +18,10 @@ from math import sqrt, cos, pi
 from .constants import E, PULL, S_CHANCE, EPS
 from .rules import use
 
-TWIST = 0.2222209462          # step 39 (2/9 less 0.459 * E * pull). The 0.459 is recorded, not derived (README)
+# step 39: 2/9 less 0.4592 * E * pull. THE ONE RECORDED NUMBER: the departure is what the measured muon-to-electron ratio
+# asks for (0.45922 +- 0.00014 of E * pull). Candidates in the record, tested 10 Dec (README): half of h(1/3) = 0.459148
+# fits the muon (0.5 uncertainties) and leaves the proton 10 parts per billion high; 5 k = 0.458759 misses the muon by 3.2.
+TWIST = 0.2222209462
 PHASES = (0.0, -2 * pi / 3, 2 * pi / 3)
 
 

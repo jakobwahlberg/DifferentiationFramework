@@ -14,7 +14,7 @@ The same pages are in `docs/`, with a plain-language start page (`docs/index.htm
 | What | Result | Status |
 |---|---|---|
 | Fine-structure constant | 1/α = 4π/c = 137.035999198 | exact |
-| Proton ÷ electron | 1836.152671 | the guard's target is 1836.152674. The twist is 2/9 − 0.459 × E × pull and lean² is ½ − 0.2411481 × E × pull; the 0.459 is recorded, not derived |
+| Proton ÷ electron | 1836.152671 | the guard's target is 1836.152674. The twist is 2/9 − 0.459 × E × pull and lean² is ½ − 0.2411481 × E × pull. The 0.2411481 is computed; the 0.459 is the one recorded number, taken from the measured muon-to-electron ratio |
 | Lasting forms, x = 1 to 20, W ≥ 2x | 44 of 44 | one extra form (Ca-45); H-1 (the unit) and He-3 have W < 2x and are not covered |
 | Weight numbers, x up to 30 | 73 of 73 | a check, not a prediction: a form with W = 2x + e is built with e joins. One configuration (parts and turns) each |
 | He-4 mass | 0.0000 % off | exact |
@@ -22,6 +22,7 @@ The same pages are in `docs/`, with a plain-language start page (`docs/index.htm
 | H-2 | −0.001 % | one stroke takes the rate of one more joined at one stroke, E / (s(1) − s(2)) = 0.0778 %, in place of the layer; a reading, see below (with the layer in full: −0.63 %) |
 | Li-6, Li-7 | +0.016 %, +0.009 % | by the lone stroke on one whole cut, a reading, see below (without it: −0.19 and −0.17 %) |
 | Be-9, B-10, B-11 | −0.085, −0.096, −0.051 % | open: the last piece on two to four whole cuts is only partly taken in |
+| Ga to Pb, 190 lasting forms, rules unchanged | all too light: −0.02 % (Ga to Zr) growing to −0.17 % (Pb-208); 17 within 0.02 % | **fails past zinc**, see below |
 
 ![Every lasting atom](images/all-atoms-2026-12-09.png)
 
@@ -31,8 +32,8 @@ The same pages are in `docs/`, with a plain-language start page (`docs/index.htm
 
 ## What is recorded or chosen, not derived
 
-- **The twist's departure.** `movement.TWIST` is 2/9 less 0.459 × E × pull. The 0.459 is a recorded number. With the twist exactly 2/9 and lean² exactly ½ the ratio is 1836.153802; with the twist exactly 2/9 and the code's lean² it is 1836.273314.
-- **0.2411481** (`constants.S_CHANCE`) is taken as recorded, not recomputed.
+- **The twist's departure: the one recorded number.** `movement.TWIST` is 2/9 less 0.459 × E × pull. The departure is what the measured muon-to-electron ratio asks for: 0.45922 ± 0.00014 of E × pull. Two candidates in the record were tested on 10 Dec. Half of h(1/3), 0.459148, fits the muon (0.5 uncertainties) and leaves the proton 10 parts per billion high, where the proton is measured far more finely; it stays a candidate. 5 k, 0.458759, misses the muon by 3.2 uncertainties. With the twist exactly 2/9 and lean² exactly ½ the ratio is 1836.153802; with the twist exactly 2/9 and the code's lean² it is 1836.273314.
+- **0.2411481 is computed, not recorded (10 Dec).** `constants.not_cohering_by_chance` builds it from its definition: the share not cohering, (1 − along ÷ √all) ÷ 2, averaged over many strokes joined by chance. Nothing is put in; the same definition gives 0.211325 for one stroke and k for four that agree. One reading in it is still open in the record: the calculation gives each joined stroke a direction of its own.
 - **Rules settled with the measured masses in view.** No measured atom is a numeric input, but these choices were made by comparing readings with the measurements; the comments where they live say so:
   - the foundation half of `relations_held`, which stops the relations at 12 per part (the span-only count drifted to −0.24 % at Zn);
   - orphan parts read with no foundation (read from their own top they drift to −0.15 % at Zn);
@@ -48,6 +49,25 @@ Found on 10 Dec by grouping the atoms that were left over, so chosen with the me
 
 - **The bubble closes.** One break's own run of three or four whole cuts, with nothing joined and no stroke left alone, closes on itself, first and last place connecting: one more joined, ε, once for the atom (`pylons.closes`). C-12 goes from +0.026 % to −0.004 %, O-16 from +0.025 % to +0.003 %. Five cuts do not close: first to last is four steps, strength 1/5, under the load of one turn (0.2113), the same edge as the 7.356° left round a pair. The same structures with a join or a lone stroke on them (C-13, N-14, N-15, O-17, O-18, F-19) show no closing. Rests on two atoms.
 - **A stroke left alone on one whole cut** takes the rate of one more joined at one stroke, as H-2 does (`pylons.lone_stroke_on_one_cut`). Li-6 goes from −0.194 % to +0.016 %, Li-7 from −0.171 % to +0.009 %. Rests on two atoms.
+
+## Past zinc: the mass rule fails (10 Dec)
+
+The rules above were worked out on H-2 to Zn-70. `python -m framework.beyond_zinc` runs the same code, unchanged, on the 190 lasting forms from Ga to Pb, which shaped no rule.
+
+| Kinds | Forms | Typical miss | Within 0.02 % | Furthest |
+|---|---|---|---|---|
+| 1 to 30 (rules made here) | 73 | 0.018 % | 68 | B-10 −0.096 % |
+| 31 to 40 | 33 | 0.021 % | 17 | Zr-96 −0.036 % |
+| 41 to 50 | 42 | 0.050 % | 0 | Sn-124 −0.068 % |
+| 51 to 60 | 39 | 0.080 % | 0 | Nd-150 −0.104 % |
+| 61 to 70 | 36 | 0.119 % | 0 | Yb-176 −0.137 % |
+| 71 to 82 | 40 | 0.156 % | 0 | Pb-208 −0.174 % |
+
+- Every one of the 190 comes out too light, and the miss grows steadily, about 0.003 % for each kind. Round a straight line in the kind the scatter is 0.0045 %.
+- Measured, the light per unit peaks near Fe and Ni and comes down: 8.79 MeV at Fe-56, 7.87 MeV at Pb-208. Calculated, it keeps rising: 8.77 MeV at Fe-56, 9.49 MeV at Pb-208.
+- So the mass has nothing that lowers the light per unit past the peak. In standard terms that is the electric repulsion between protons, which the rule does not have (`PHYSICS.md`). The lead "Light by depth" below is the same arch seen from the framework's side; it is not in the mass.
+- Two of the choices listed above (the relations stopping at 12 per part, orphan parts read with no foundation) were made to stop a drift at Zn. A drift starting again just past Zn suggests they answered a symptom inside the range they were tried on.
+- Nothing has been changed in answer to this run.
 
 ## Leads (not in the reported result)
 
@@ -66,6 +86,7 @@ pip install -r requirements.txt
 python -m framework.settled          # every settled rule, as a guard
 python -m framework.check_model      # the lasting forms against the pairing rule
 python -m framework.derived_weight   # the mass of every lasting atom to x = 30
+python -m framework.beyond_zinc      # the same rule, unchanged, from Ga to Pb
 ```
 
 `derived_weight` stops if any guard fails. Measured masses come from `periodictable` (AME); the lasting forms come from `data/stability_order.csv`. No measured atom is used as an input.
@@ -83,6 +104,7 @@ python -m framework.derived_weight   # the mass of every lasting atom to x = 30
 | `framework/rules.py` | the registry of rules, and where each one lives (class, superseded or missing) |
 | `framework/settled.py` | the guards |
 | `framework/check_model.py` | the lasting forms of the table; the pairing rule checked against them |
+| `framework/beyond_zinc.py` | the mass rule run unchanged on Ga to Pb |
 | `PHYSICS.md` | the framework's terms in standard physics terms |
 | `docs/` | start page, animation and step-by-step page (open `docs/index.html` in a browser) |
 | `framework/derived_weight.py` | the full table |
