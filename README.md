@@ -2,6 +2,13 @@
 
 A framework that builds every lasting atom from a single kind of break, and computes its mass from the same movement that gives the proton-to-electron mass ratio. All the rules are written once, in the classes under `framework/`, and guards check them before any computation runs.
 
+## See it
+
+- [The film](https://claude.ai/artifact/WY7nSnMp9fRTMKLiVC3bEA): the whole idea as one animated story, from the first break to the atoms.
+- [Step by step](https://claude.ai/artifact/8GGJ8hX5QdcFDLgRtJM3JA): every calculation from the first break to each lasting atom, run live, with the standard-physics reading beside each step.
+
+The same pages are in `docs/`, with a plain-language start page (`docs/index.html`).
+
 ## Results
 
 | What | Result | Status |
