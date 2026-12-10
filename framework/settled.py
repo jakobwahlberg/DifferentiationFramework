@@ -130,6 +130,33 @@ def guards():
         return True
     g('the releases use every relation that holds', releases_use_relations)
 
+    # the twist of a relation splits by depth, as a join's does (structure.Configuration.join)
+    def split_by_depth():
+        one = pylons.build(2)                          # He-4: two nodes, one cut, no relation
+        assert one.relations_leaving() == 0
+        s = pylons.Structure()
+        for _ in range(9):
+            s.step()                                  # ten places: three relations on each of the foundation steps 0 to 3
+        assert abs(s.relations_leaving() - 3 * (1 / 2 + 2 / 3 + 3 / 4 + 4 / 5)) < 1e-12
+        src = _src(weigh.Weigher.releases)
+        assert 'relations_leaving()' in src, 'the releases must split a relation\'s twist by depth'
+        w = weigh.Weigher()
+        assert w.releases(one) == w.releases(one, split='flat'), 'equal depths: half leaves either way'
+        return True
+    g('relations: the twist splits by depth', split_by_depth)
+
+    # the layer is the rate of one more joined: at four strokes for a structure, at one stroke for one stroke alone
+    def layer_by_strokes():
+        from . import constants as K_
+        assert abs(K_.rate_joined(4) - float(K_.EPS)) < 1e-18, 'the proton\'s rate is one more joined at four strokes'
+        w = weigh.Weigher()
+        one = pylons.Structure(first_stroke_only=True)
+        assert abs(w.releases(one) - K_.rate_joined(1)) < 1e-18, 'one stroke alone takes the rate at one stroke'
+        pair = pylons.build(2)                         # He-4: the layer in full, and its one join
+        assert abs(w.releases(pair) - (float(K_.EPS2) + 1.5 * float(K_.E))) < 1e-15
+        return True
+    g('layer: the rate of one more joined, by strokes', layer_by_strokes)
+
     # hydrogen: not an atom, a unit (the break described alone); the act yardstick has no hydrogen in it
     g('measure: act yardstick without hydrogen', measure.check_no_hydrogen)
     return out

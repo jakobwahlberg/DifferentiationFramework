@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differentiation: start here</title>
+<meta name="claude:search" content="A plain-language start page for the Differentiation framework: the idea in five moves, what it computes, and a side-by-side comparison with standard physics topic by topic. Tap topics and words to read them, and open the animated film or the step-by-step calculation from here. A friendly explainer with coloured cards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* layout idea: one friendly column; two doors at the top (film, steps), then idea, results, comparison, words, honesty */
+:root{--bg:#edf2fa;--card:#fff;--ink:#1b2340;--muted:#5d6785;--line:#d5dcea;--soft:#e3eaf6;--c1:#0b9a8a;--c2:#e2503a;--c3:#4a5bd4;--turn:#b86e00;
+--display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12162a;--card:#1b2140;--ink:#eef0fa;--muted:#a3acc8;--line:#2f3760;--soft:#262d54;--c1:#2cc4b2;--c2:#ff7a63;--c3:#8795ff;--turn:#ffb53d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12162a;--card:#1b2140;--ink:#eef0fa;--muted:#a3acc8;--line:#2f3760;--soft:#262d54;--c1:#2cc4b2;--c2:#ff7a63;--c3:#8795ff;--turn:#ffb53d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+.wrap{max-width:600px;margin:0 auto;padding-left:16px;padding-right:16px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+section{padding-top:30px;display:flex;flex-direction:column;gap:12px}
+section>h2{font-size:23px;font-weight:600}
+section>.sub{color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding-top:26px}
+.hero .kicker{font:600 12px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--c3)}
+.hero h1{font-size:32px;font-weight:600;margin-top:8px}
+.hero p{margin-top:10px}
+.hero .status{font-size:14px;color:var(--muted);border-left:4px solid var(--turn);padding-left:10px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.door{border:0;border-radius:18px;padding:14px;text-align:left;cursor:pointer;color:#fff;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.door b{font:600 18px/1.15 var(--display)}
+.door span{font-size:13px;opacity:.92}
+.door.film{background:#1b2146}
+.door.steps{background:#3d4ec4}
+@media (max-width:380px){.doors{grid-template-columns:1fr}}
+</style>
+<header class="hero wrap">
+  <p class="kicker">Start here</p>
+  <h1>Atoms from one kind of break</h1>
+  <p>The Differentiation framework tries to get three things from a single idea: the number 137.036 that sets the strength of electricity, the weight of the proton, and the weight of every stable atom up to zinc.</p>
+  <p class="status">It is one person’s research framework, not established physics. This page says what it does, how well, and where it parts ways with the standard picture.</p>
+  <div class="doors">
+    <button type="button" class="door film" data-open="film.html" data-title="The film"><b>Watch the film</b><span>Two and a half minutes, with captions. The picture first.</span></button>
+    <button type="button" class="door steps" data-open="steps.html" data-title="Step by step"><b>Go step by step</b><span>Every calculation, with a translation for physicists.</span></button>
+  </div>
+</header>
+
+<style>
+.moves{display:flex;flex-direction:column;gap:10px}
+.move{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.move .no{width:44px;height:44px;border-radius:14px;color:var(--card);font:600 24px/44px var(--display);text-align:center}
+.move h3{font-size:18px;font-weight:600}
+.move p{font-size:15px;margin-top:3px}
+</style>
+<section class="wrap">
+  <h2>The idea in five moves</h2>
+  <div class="moves">
+    <div class="move"><div class="no" style="background:var(--c1)">1</div><div><h3>Start with every direction</h3><p>Picture a sphere of all the directions there are. A break picks three of them. The patch of the sphere between “equal among three” and “equal among two” is a number called k, about 9 % of the whole.</p></div></div>
+    <div class="move"><div class="no" style="background:var(--c1)">2</div><div><h3>Let it act</h3><p>When a break acts, k splits into a big piece, c, and a sliver, E. Walk round two full turns in steps of c and you count 137 steps and a bit. That count is the constant.</p></div></div>
+    <div class="move"><div class="no" style="background:var(--c2)">3</div><div><h3>Read the movement</h3><p>The movement has three parts, a third of a turn apart, leaning and slightly twisted. Square the three and you get three shares. The smallest is the electron. Half of the whole, less a small rate, is the proton.</p></div></div>
+    <div class="move"><div class="no" style="background:var(--c3)">4</div><div><h3>Stack breaks into an atom</h3><p>A break opens a cut with two sides, which are two nodes. More cuts stack up, each resting on the last three, so the stack winds like a spiral. Other breaks can join. When it stops growing, every node counts as a proton.</p></div></div>
+    <div class="move"><div class="no" style="background:var(--c3)">5</div><div><h3>Weigh it</h3><p>Count the nodes and joins to get the atom’s weight number. Multiply by one proton and one electron. Then take off the little that leaves when it acts: one fixed share for every atom, and a small amount for each place where things join.</p></div></div>
+  </div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.tile.wide{grid-column:1 / -1}
+.tile small{font-size:13px;color:var(--muted)}
+.tile b{font:600 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.tile p{font-size:14px}
+.meter{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;margin-top:4px}
+.meter i{display:block}
+.keyrow{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
+.keyrow span{display:inline-flex;align-items:center;gap:6px}
+.keyrow i{width:11px;height:11px;border-radius:4px;display:inline-block}
+</style>
+<section class="wrap">
+  <h2>What comes out</h2>
+  <p class="sub">Worked out on this page, by the framework’s own rules.</p>
+  <div class="tiles">
+    <div class="tile"><small>The constant, 1/α</small><b id="t-alpha" style="color:var(--c1)"></b><p>Measured: about 137.036.</p></div>
+    <div class="tile"><small>Proton ÷ electron</small><b id="t-proton" style="color:var(--c2)"></b><p>Measured: about 1836.153.</p></div>
+    <div class="tile wide"><small>Atomic masses, hydrogen-2 to zinc-70</small><b id="t-atoms" style="color:var(--c3)"></b>
+      <div class="meter" id="t-meter" role="img" aria-label="How many atoms land within 0.01 %, within 0.02 %, and outside"></div>
+      <div class="keyrow" id="t-key"></div>
+      <p id="t-open"></p></div>
+  </div>
+</section>
+
+<style>
+.topics{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.topics button{flex:none;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:7px 12px;font:600 14px var(--display);cursor:pointer}
+.topics button.on{border-color:var(--c3);color:var(--c3)}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.versus{grid-template-columns:1fr}}
+.side{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.side h3{font:600 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.side p{font-size:15px}
+.side.std h3{color:var(--muted)}
+.side.fw{border-color:var(--c3)}
+.side.fw h3{color:var(--c3)}
+.gap{background:var(--soft);border-radius:18px;padding:14px}
+.gap h3{font:600 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--turn)}
+.gap p{font-size:15px;margin-top:6px;font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:10px}
+.pager button{min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:600 14px var(--display);cursor:pointer}
+</style>
+<section class="wrap" id="differs">
+  <h2>How it differs from standard physics</h2>
+  <p class="sub">Pick a topic. Left is the current picture, right is the framework, and below is the difference that matters most.</p>
+  <div class="topics" id="topics" role="tablist"></div>
+  <div class="versus"><div class="side std"><h3>Standard physics</h3><p id="v-std"></p></div><div class="side fw"><h3>This framework</h3><p id="v-fw"></p></div></div>
+  <div class="gap"><h3>The biggest difference</h3><p id="v-gap"></p></div>
+  <div class="pager"><button type="button" id="v-prev">Previous topic</button><button type="button" id="v-next">Next topic</button></div>
+</section>
+
+<style>
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.words button{border-radius:10px;border:2px solid var(--line);background:var(--card);padding:6px 10px;font:600 14px var(--display);cursor:pointer}
+.words button.on{border-color:var(--c1);color:var(--c1)}
+.meaning{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:118px}
+.meaning h3{font-size:19px;font-weight:600}
+.meaning p{font-size:15px}
+.meaning .std{font-size:14px;color:var(--muted)}
+</style>
+<section class="wrap">
+  <h2>The words</h2>
+  <p class="sub">The framework has its own vocabulary, and a few familiar words mean something else here. Tap one.</p>
+  <div class="words" id="words"></div>
+  <div class="meaning"><h3 id="w-term"></h3><p id="w-plain"></p><p class="std" id="w-std"></p></div>
+</section>
+
+<style>
+.sure{display:flex;flex-direction:column;gap:8px}
+.sure div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px 14px}
+.sure b{font:600 15px var(--display);display:block}
+.sure p{font-size:14px;margin-top:2px}
+footer{padding-top:26px;padding-bottom:44px;font-size:13px;color:var(--muted)}
+</style>
+<section class="wrap">
+  <h2>How sure is any of this?</h2>
+  <div class="sure">
+    <div style="--c:var(--c1)"><b>Built without measured input</b><p>The constant, the proton ratio and the atomic masses use no measured mass as a number going in. Measured values are only what the results are compared with.</p></div>
+    <div style="--c:var(--turn)"><b>Two numbers are taken as recorded</b><p>0.2411481 and 0.459 enter the proton’s last digits and are not rebuilt in the code.</p></div>
+    <div style="--c:var(--turn)"><b>Some rules were chosen with the answers in view</b><p>Several counting rules for atoms were settled by comparing versions with measured masses. The repository lists each one.</p></div>
+    <div style="--c:var(--c2)"><b>Open</b><p id="s-open"></p></div>
+  </div>
+</section>
+<footer class="wrap">From the <a href="https://github.com/jakobwahlberg/DifferentiationFramework">DifferentiationFramework</a> repository. The film and the step-by-step page run the same calculation as the Python code; <code>PHYSICS.md</code> in the repository has the full translation into standard terms.</footer>
+
+<style>
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
+.overlay.on{display:flex}
+.overlay .obar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.overlay .obar b{font:600 15px var(--display)}
+.overlay .obar button{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:600 14px var(--display);cursor:pointer}
+.overlay iframe{flex:1;border:0;width:100%;min-height:0;background:var(--bg)}
+</style>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="otitle">
+  <div class="obar"><b id="otitle"></b><button type="button" id="oclose">Back to start</button></div>
+  <iframe id="oframe" title="Opened page"></iframe>
+</div>
+
+<script>
+/* The framework's rules, ported line for line from framework/*.py of the repo. */
+const K = (1 - Math.sqrt(2 / 3)) / 2;
+const sOpen = n => (1 - Math.sqrt(n / (n + 2))) / 2;
+const S_CHANCE = 0.2411481;            // taken as recorded in constants.py
+const TWIST = 0.2222209462;            // taken as recorded in movement.py
+const END = 1 / K - 1;                 // 9.899 steps a node bears
+const LONE = (1 - 1 / Math.sqrt(3)) / 2; // 0.211325, the load of one turn
+const ME_U = 0.000548579909065;        // electron mass in u (measure.py)
+
+function theAct() {
+  let c = 0.0917, E = 0, pull = 0;
+  const passes = [];
+  for (let i = 0; i < 10000; i++) {
+    pull = K / (1 + (2 / 3) / (1 + E));
+    const En = Math.pow(c / (4 * Math.PI), 2) / (1 + pull);
+    const cn = K - En;
+    passes.push({ c: cn, E: En, pull });
+    const done = Math.abs(cn - c) < 1e-18 && Math.abs(En - E) < 1e-18;
+    c = cn; E = En;
+    if (done) break;
+  }
+  return { c, E, pull, passes, invAlpha: 4 * Math.PI / c };
+}
+
+function movement(act) {
+  const lean2 = 0.5 - S_CHANCE * act.E * act.pull;
+  const r = Math.sqrt(2 * (1 / lean2 - 1));
+  const phases = [0, -2 * Math.PI / 3, 2 * Math.PI / 3];
+  const amps = phases.map(ph => 1 + r * Math.cos(TWIST + ph));
+  const sq = amps.map(a => a * a);
+  const tot = sq[0] + sq[1] + sq[2];
+  return { lean2, r, amps, sq, tot, shares: sq.map(v => v / tot) };
+}
+
+class Structure {
+  constructor(firstStrokeOnly) {
+    this.pylons = []; this.neutrons = []; this.turns = 0; this.jointOf = {}; this.joinsAt = {};
+    const p = this.newPylon(0);
+    this.frontDepth = 1;
+    this.put(p, 1, 1, firstStrokeOnly ? [0] : [0, 1]);
+  }
+  newPylon(D) { const p = { id: this.pylons.length + 1, D }; this.pylons.push(p); return p; }
+  put(p, step, depth, sides) {
+    for (const side of sides) this.neutrons.push({ place: p.id + ':' + step, pid: p.id, step, side, depth });
+  }
+  step(sides) {
+    let front = this.neutrons[0];
+    for (const n of this.neutrons) if (n.depth > front.depth) front = n;
+    this.frontDepth += 1;
+    this.put(this.pylons[front.pid - 1], front.step + 1, this.frontDepth, sides || [0, 1]);
+  }
+  halfStep() { this.step([0]); }
+  join(depth, D) {
+    const anchor = this.neutrons.find(n => n.depth === depth);
+    if (!anchor) throw new Error('no live neutron at that depth');
+    const p = this.newPylon(D);
+    this.jointOf[p.id] = anchor.place;
+    this.joinsAt[anchor.place] = (this.joinsAt[anchor.place] || 0) + 1;
+    for (let i = 1; i <= D; i++) this.put(p, i, depth + i, [0, 1]);
+    this.frontDepth = Math.max(this.frontDepth, depth + D);
+    this.turns += 1;
+  }
+  places() {
+    const out = new Map();
+    for (const n of this.neutrons) {
+      if (!out.has(n.place)) out.set(n.place, { place: n.place, pid: n.pid, step: n.step, depth: n.depth, sides: 0 });
+      out.get(n.place).sides += 1;
+    }
+    return out;
+  }
+  parent() {
+    const par = {};
+    for (const p of this.places().values()) {
+      par[p.place] = p.step > 1 ? p.pid + ':' + (p.step - 1) : (this.jointOf[p.pid] || null);
+    }
+    return par;
+  }
+  span(a, b, par) {
+    const up = p => { const o = {}; let d = 0; while (p) { o[p] = d; p = par[p]; d++; } return o; };
+    const ua = up(a), ub = up(b);
+    let best = null;
+    for (const c in ua) if (c in ub) { const v = ua[c] + ub[c]; if (best === null || v < best) best = v; }
+    return best;
+  }
+  /* parts: the configuration read at the act. A part more than 9.899 behind the front is cut off. */
+  parts() {
+    let nodes = this.neutrons.slice();
+    const out = [];
+    while (nodes.length) {
+      const front = Math.max(...nodes.map(n => n.depth));
+      const here = nodes.filter(n => front - n.depth <= END);
+      const rest = nodes.filter(n => front - n.depth > END);
+      const levels = {};
+      for (const n of here) (levels[n.depth] = levels[n.depth] || new Set()).add(n.pid + '/' + n.side);
+      let depth = 0;
+      for (const d in levels) depth += levels[d].size >= 2 ? 1 : 0.5;
+      out.push({ depth, nodes: here });
+      nodes = rest;
+    }
+    return out;
+  }
+  /* relations that hold: span 1 to 3 AND foundation at steps 0 to 3 from the front part's top */
+  relations() {
+    const pl = this.parts();
+    const frontTop = Math.min(...pl[0].nodes.map(n => n.depth));
+    const topStep = {};
+    for (const part of pl) for (const n of part.nodes) topStep[n.place] = n.depth - frontTop;
+    const ps = [...this.places().keys()], par = this.parent(), held = [];
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      const m = this.span(ps[i], ps[j], par);
+      if (m === null || !(1 / (m + 1) > LONE)) continue;
+      const s = Math.min(topStep[ps[i]], topStep[ps[j]]);
+      if (s < 0 || !(1 / (s + 1) > LONE)) continue;
+      held.push([ps[i], ps[j], m, s]);            // s: the foundation's step from the top; its depth is s + 1
+    }
+    return held;
+  }
+}
+
+function buildAtom(a) {
+  const s = new Structure(a.x === 1);
+  for (let i = 0; i < a.h - 1; i++) s.step();
+  for (const [j, D] of a.joins) s.join(j, D);
+  if (a.half && a.x > 1) s.halfStep();
+  return s;
+}
+
+function weigh(a, env) {
+  const s = buildAtom(a);
+  const parts = s.parts();
+  const frontPlaces = new Set(parts[0].nodes.map(n => n.place));
+  const places = [...s.places().values()];
+  const sides = places.filter(p => p.sides >= 2 && frontPlaces.has(p.place)).length;
+  const rel = s.relations();
+  let orph = 0;
+  for (const part of parts.slice(1)) orph += new Set(part.nodes.map(n => n.place)).size;
+  const terms = parts.map(p => ({ n: p.nodes.length, d: p.depth, v: p.nodes.length * p.nodes.length / p.depth }));
+  const v = terms.reduce((t, p) => t + p.v, 0) + s.turns;
+  const unit = env.mp + 1;
+  const base = v * unit;
+  const leaving = rel.reduce((t, r) => t + (r[3] + 1) / (r[3] + 2), 0);   // the twist of each relation splits by depth: d / (d + 1) leaves
+  const cutShare = sides * 1.5 * env.E;
+  const relShare = (rel.length + leaving) * env.E;
+  const joinShare = cutShare + relShare;
+  const orphShare = orph * 0.5 * env.E;
+  const oneStroke = s.neutrons.length === 1;                               // one stroke alone takes the rate at one stroke, not the layer
+  const layer = oneStroke ? env.rate1 : env.eps2;
+  const share = joinShare + orphShare + layer;
+  const pred = base * (1 - share);
+  const meas = a.m / ME_U;
+  // the two leads, not in the reported result
+  const whole = places.filter(p => p.sides >= 2).length, half = places.length - whole;
+  const closes = s.pylons.length === 1 && s.turns === 0 && half === 0 && whole >= 3 && 1 / whole > LONE;
+  const lone1 = whole === 1 && half === 1;
+  const leadChange = (closes ? env.eps / a.W : 0) - (lone1 ? 2 * (env.eps2 - env.rate1) / a.W : 0);
+  const predL = base * (1 - share - leadChange);
+  // depth of the act, from the top of the earliest pylon still active to the front
+  const front = Math.max(...s.neutrons.map(n => n.depth));
+  const active = new Set(s.neutrons.filter(n => front - n.depth <= END).map(n => n.pid));
+  const top = Math.min(...s.neutrons.filter(n => active.has(n.pid)).map(n => n.depth));
+  const lv = {};
+  for (const n of s.neutrons) if (n.depth >= top) (lv[n.depth] = lv[n.depth] || new Set()).add(n.pid + '/' + n.side);
+  let depth = 0; for (const d in lv) depth += lv[d].size >= 2 ? 1 : 0.5;
+  return { s, parts, places, frontPlaces, sides, rel, leaving, orph, terms, v, base, cutShare, relShare, joinShare, orphShare, layer, oneStroke, share,
+           pred, predU: pred * ME_U, meas, off: pred / meas - 1, closes, lone1, leadChange, predL, predLU: predL * ME_U, offL: predL / meas - 1, depth };
+}
+
+function environment() {
+  const act = theAct();
+  const s5 = sOpen(5);
+  const eps = act.E / (K - s5);
+  const eps2 = (K * K - act.c * act.c) / (K * K - K * s5);
+  const mov = movement(act);
+  const mp = 1 / (2 * mov.shares[2] * (1 + eps));
+  const rateJoined = n => act.E / (sOpen(n) - sOpen(n + 1));     // one more joined at n strokes; eps is this at four
+  return { act, s5, eps, eps2, mov, mp, E: act.E, c: act.c, pull: act.pull, rateJoined, rate1: rateJoined(1) };
+}
+
+</script>
+<script>
+const ATOMS = [["H-2",1,2,0,[],1,2.01410177784],["He-4",2,4,1,[],0,4.00260325413],["Li-6",3,6,1,[],1,6.0151228874],["Li-7",3,7,1,[[1,0]],1,7.016003434],["Be-9",4,9,1,[[1,1]],0,9.01218306],["B-10",5,10,2,[],1,10.012936862],["B-11",5,11,1,[[1,1]],1,11.009305167],["C-12",6,12,3,[],0,12],["C-13",6,13,1,[[1,2]],0,13.00335483534],["N-14",7,14,3,[],1,14.00307400425],["N-15",7,15,1,[[1,2]],1,15.0001088983],["O-16",8,16,4,[],0,15.9949146193],["O-17",8,17,1,[[1,3]],0,16.999131756],["O-18",8,18,1,[[1,0],[1,3]],0,17.9991596121],["F-19",9,19,1,[[1,3]],1,18.9984031621],["Ne-20",10,20,5,[],0,19.9924401753],["Ne-21",10,21,1,[[1,4]],0,20.99384669],["Ne-22",10,22,1,[[1,0],[1,4]],0,21.991385114],["Na-23",11,23,1,[[1,4]],1,22.989769282],["Mg-24",12,24,6,[],0,23.985041689],["Mg-25",12,25,1,[[1,5]],0,24.98583697],["Mg-26",12,26,1,[[1,0],[1,5]],0,25.98259297],["Al-27",13,27,1,[[1,5]],1,26.98153841],["Si-28",14,28,7,[],0,27.9769265344],["Si-29",14,29,1,[[1,6]],0,28.9764946643],["Si-30",14,30,1,[[1,0],[1,6]],0,29.973770137],["P-31",15,31,1,[[1,6]],1,30.9737619977],["S-32",16,32,8,[],0,31.9720711735],["S-33",16,33,1,[[1,7]],0,32.9714589086],["S-34",16,34,1,[[1,0],[1,7]],0,33.96786701],["S-36",16,36,1,[[1,0],[1,0],[1,0],[1,7]],0,35.96708069],["Cl-35",17,35,1,[[1,7]],1,34.96885269],["Cl-37",17,37,1,[[1,0],[1,0],[1,7]],1,36.96590257],["Ar-36",18,36,9,[],0,35.967545106],["Ar-38",18,38,1,[[1,0],[1,8]],0,37.9627321],["Ar-40",18,40,1,[[1,0],[1,0],[1,0],[1,8]],0,39.962383122],["K-39",19,39,1,[[1,8]],1,38.963706485],["K-41",19,41,1,[[1,0],[1,0],[1,8]],1,40.961825256],["Ca-40",20,40,10,[],0,39.962590851],["Ca-42",20,42,1,[[1,0],[1,9]],0,41.95861778],["Ca-43",20,43,1,[[1,0],[1,0],[1,9]],0,42.95876638],["Ca-44",20,44,1,[[1,0],[1,0],[1,0],[1,9]],0,43.9554815],["Ca-46",20,46,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,9]],0,45.9536877],["Ca-48",20,48,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,9]],0,47.952522654],["Sc-45",21,45,1,[[1,0],[1,0],[1,9]],1,44.9559071],["Ti-46",22,46,1,[[1,0],[1,10]],0,45.95262636],["Ti-47",22,47,1,[[1,0],[1,0],[1,10]],0,46.95175749],["Ti-48",22,48,1,[[1,0],[1,0],[1,0],[1,10]],0,47.94794068],["Ti-49",22,49,1,[[1,0],[1,0],[1,0],[1,0],[1,10]],0,48.94786439],["Ti-50",22,50,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,10]],0,49.94478562],["V-51",23,51,1,[[1,0],[1,0],[1,0],[1,0],[1,10]],1,50.94395766],["Cr-50",24,50,1,[[1,0],[1,11]],0,49.94604221],["Cr-52",24,52,1,[[1,0],[1,0],[1,0],[1,11]],0,51.94050471],["Cr-53",24,53,1,[[1,0],[1,0],[1,0],[1,0],[1,11]],0,52.9406463],["Cr-54",24,54,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,11]],0,53.93887736],["Mn-55",25,55,1,[[1,0],[1,0],[1,0],[1,0],[1,11]],1,54.93804304],["Fe-54",26,54,1,[[1,0],[1,12]],0,53.9396082],["Fe-56",26,56,1,[[1,0],[1,0],[1,0],[1,12]],0,55.93493554],["Fe-57",26,57,1,[[1,0],[1,0],[1,0],[1,0],[1,12]],0,56.93539195],["Fe-58",26,58,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,12]],0,57.9332736],["Co-59",27,59,1,[[1,0],[1,0],[1,0],[1,0],[1,12]],1,58.9331935],["Ni-58",28,58,1,[[1,0],[1,13]],0,57.9353417],["Ni-60",28,60,1,[[1,0],[1,0],[1,0],[1,13]],0,59.9307851],["Ni-61",28,61,1,[[1,0],[1,0],[1,0],[1,0],[1,13]],0,60.9310548],["Ni-62",28,62,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,13]],0,61.9283448],["Ni-64",28,64,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,13]],0,63.9279662],["Cu-63",29,63,1,[[1,0],[1,0],[1,0],[1,0],[1,13]],1,62.9295971],["Cu-65",29,65,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,13]],1,64.9277895],["Zn-64",30,64,1,[[1,0],[1,0],[1,0],[1,14]],0,63.9291418],["Zn-66",30,66,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,65.9260336],["Zn-67",30,67,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,66.9271274],["Zn-68",30,68,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,67.9248442],["Zn-70",30,70,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,69.9253192]].map(a => ({ name: a[0], x: a[1], W: a[2], h: a[3], joins: a[4], half: !!a[5], m: a[6] }));
+const ENV = environment();
+const RES = ATOMS.map(a => weigh(a, ENV));
+const $ = id => document.getElementById(id);
+const fmt = (v, d) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/* ---------- what comes out ---------- */
+(function tiles() {
+  const n = RES.length, a = RES.filter(r => Math.abs(r.off) <= 1e-4).length, b = RES.filter(r => Math.abs(r.off) <= 2e-4).length - a, c = n - a - b;
+  const out = ATOMS.filter((_, i) => Math.abs(RES[i].off) > 2e-4).map(x => x.name);
+  $('t-alpha').textContent = ENV.act.invAlpha.toFixed(6);
+  $('t-proton').textContent = fmt(ENV.mp, 3);
+  $('t-atoms').textContent = `${a + b} of ${n} within 0.02 %`;
+  $('t-meter').innerHTML = `<i style="flex:${a};background:var(--c3)"></i><i style="flex:${b};background:var(--c1)"></i><i style="flex:${c};background:var(--turn)"></i>`;
+  $('t-key').innerHTML = `<span><i style="background:var(--c3)"></i>${a} within 0.01 %</span><span><i style="background:var(--c1)"></i>${b} more within 0.02 %</span><span><i style="background:var(--turn)"></i>${c} further off</span>`;
+  const worst = RES.reduce((m, r, i) => Math.abs(r.off) > Math.abs(RES[m].off) ? i : m, 0);
+  $('t-open').textContent = `Further off: ${out.join(', ')}. The largest miss is ${ATOMS[worst].name}, ${Math.abs(100 * RES[worst].off).toFixed(2)} % too light.`;
+  $('s-open').textContent = `The smallest atoms (${out.filter(x => /^(Li|Be|B-)/.test(x)).join(', ')}) are off by up to ${Math.abs(100 * RES[worst].off).toFixed(2)} %. The framework has no account yet of why isotopes of one element differ in the way they do, and it says nothing about motion, charge, spin or decay.`;
+})();
+
+/* ---------- the comparison ---------- */
+const TOPICS = [
+  ['What is basic',
+   'Matter is made of quantum fields; particles are ripples in them, and forces follow from symmetries. About two dozen numbers, such as particle masses and the strengths of forces, are measured and put in by hand.',
+   'One kind of event, a break, and the geometry of directions. Every number is meant to come out of counting and shares.',
+   'The framework tries to compute numbers that standard physics takes from measurement.'],
+  ['The constant',
+   '1/α, about 137.036, is measured to about ten digits. Nothing in the standard picture predicts its value.',
+   () => `Computed: two full turns divided by c, where c comes from k. The code gives ${ENV.act.invAlpha.toFixed(9)}.`,
+   'A derived number where physics has a measured one. That is a strong claim, and it stands or falls with the digits.'],
+  ['The proton',
+   'The proton is three quarks held together by gluons. Almost all of its mass is the energy of that binding, calculated on supercomputers to about a percent. Its ratio to the electron, 1836.15, is measured.',
+   () => `The proton is half of a three-part movement, less a small rate: ${fmt(ENV.mp, 3)} electrons. The same three parts line up with the electron, the muon and the tau.`,
+   'Standard physics has no link between the proton’s mass and the masses of the electron family. The framework is built on one.'],
+  ['The nucleus',
+   'Z protons and N neutrons: two kinds of particle of nearly equal mass, held together by the strong nuclear force.',
+   'A stack of cuts made by breaks. A “neutron” is a node of the stack and a “proton” is that node when the stack acts. Extra weight comes from breaks that join, not from a second kind of particle.',
+   'There is no separate neutron. The mass number is a count of nodes and joins.'],
+  ['Binding',
+   'A bound nucleus weighs less than its parts. The missing mass is the binding energy, set by the nuclear force, electric repulsion between protons, and quantum shells.',
+   'The missing mass is what “leaves” when the structure acts: one fixed share for every atom, plus a small amount for each join.',
+   'A count of joins in place of forces. From carbon to zinc it reaches about 0.01 % of the mass, roughly the level of the simplest textbook formula, but it has no electric repulsion, pairing or shells.'],
+  ['Forces and motion',
+   'Four interactions, and equations that say how things move and change in time. From them come collisions, spectra, chemistry and decay rates.',
+   'As coded there are no forces, no fields and no time. Rules say which structures hold and where they are cut off.',
+   'The framework gives fixed numbers, such as masses and which atoms last. It does not yet describe anything happening.'],
+  ['Chance',
+   'Quantum mechanics gives probabilities. Single events, such as when a nucleus decays, are random.',
+   'No chance: every share is exact and every allowed structure is listed.',
+   'Opposite starting points. The framework would have to recover the observed randomness, and it does not address it.'],
+  ['How far it reaches',
+   'Tested from particle colliders to the early universe, with some predictions confirmed to better than one part in a billion.',
+   () => `Three kinds of number so far: the constant, the proton ratio, and ${ATOMS.length} atomic masses, plus a rule for which atoms last.`,
+   'Scope. Its appeal is economy, few ingredients for these particular numbers; whether that reflects something real is not settled.'],
+];
+let topic = 0;
+function showTopic(i) {
+  topic = (i + TOPICS.length) % TOPICS.length; const t = TOPICS[topic], val = v => typeof v === 'function' ? v() : v;
+  $('v-std').textContent = val(t[1]); $('v-fw').textContent = val(t[2]); $('v-gap').textContent = val(t[3]);
+  [...$('topics').children].forEach((b, k) => { b.classList.toggle('on', k === topic); b.setAttribute('aria-selected', k === topic); });
+  const on = $('topics').children[topic]; if (on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+$('topics').innerHTML = TOPICS.map((t, k) => `<button type="button" role="tab" data-k="${k}">${t[0]}</button>`).join('');
+$('topics').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) showTopic(+b.dataset.k); });
+$('v-prev').addEventListener('click', () => showTopic(topic - 1)); $('v-next').addEventListener('click', () => showTopic(topic + 1));
+
+/* ---------- the words ---------- */
+const WORDS = [
+  ['break', 'The one basic event: something undivided is divided, along a direction.', 'No direct counterpart.'],
+  ['stroke', 'One run of a break. Two strokes side by side make a cut.', 'Half of a pair of nucleons. One stroke alone is deuterium.'],
+  ['cut, place', 'Where two strokes sit side by side. A place has two sides, and each side is a node.', 'A pair of nucleons. One place alone is helium-4.'],
+  ['neutron', 'A node of the structure, before the structure acts. It has no weight of its own.', 'Not the neutron particle. The framework has no separate neutron mass.'],
+  ['proton', 'A node read at the moment the structure acts. Their number is x.', 'x is the atomic number Z.'],
+  ['pylon', 'A break together with its own run of places.', 'No counterpart; it is how a chain is divided up.'],
+  ['joiner', 'A further break that attaches to a structure that is already there.', 'Each one adds to the neutron excess, N − Z.'],
+  ['held turn', 'What a join leaves behind. Each adds one to the weight number.', 'Weight number W is the mass number A; held turns are N − Z.'],
+  ['front', 'The deepest place, where the structure is still growing.', 'No counterpart.'],
+  ['orphan', 'The top of a chain that grew past 9.9 steps and is cut off. It stays part of the atom.', 'No counterpart; it appears from scandium on.'],
+  ['the act', 'The moment the structure stops growing and the whole is read at once as an atom.', 'No counterpart; there is no time in the code.'],
+  ['light', 'What the atom lacks compared with its parts, as a share.', 'The mass defect, or binding energy. Not photons.'],
+  ['the layer', 'A fixed share, 0.70 %, taken off every atom once.', 'About 6.6 MeV per nucleon, the bulk of nuclear binding.'],
+  ['c, k, E', 'Three pure numbers: k is the patch on the sphere, c and E are its two pieces.', 'c is not the speed of light and E is not an energy.'],
+];
+function showWord(i) {
+  const w = WORDS[i]; $('w-term').textContent = w[0]; $('w-plain').textContent = w[1]; $('w-std').textContent = 'In standard terms: ' + w[2];
+  [...$('words').children].forEach((b, k) => b.classList.toggle('on', k === i));
+}
+$('words').innerHTML = WORDS.map((w, k) => `<button type="button" data-k="${k}">${w[0]}</button>`).join('');
+$('words').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) showWord(+b.dataset.k); });
+
+/* ---------- the two doors ---------- */
+const overlay = $('overlay'), frame = $('oframe');
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+  $('otitle').textContent = b.dataset.title; frame.src = b.dataset.open; overlay.classList.add('on'); $('oclose').focus();
+}));
+function closeOverlay() { overlay.classList.remove('on'); frame.src = 'about:blank'; }
+$('oclose').addEventListener('click', closeOverlay);
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && overlay.classList.contains('on')) closeOverlay(); });
+
+showTopic(0); showWord(0);
+</script>
+</body>
+</html>

@@ -75,6 +75,12 @@ C, E, PULL = ACT['c'], ACT['E'], ACT['pull']
 EPS = E / (float(K) - float(s_open(5)))            # step 37: the rate of one more joined (0.35225 %)
 EPS2 = (float(K) ** 2 - C ** 2) / (float(K) ** 2 - float(K) * float(s_open(5)))   # 7 Dec: the atom layer's creation
 
+def rate_joined(n):
+    """The rate of one more joined at n strokes: E / (s(n) - s(n + 1)). EPS is this at four strokes (k = s(4)).
+    At one stroke, s(1) is the lone turn, 0.211325, and the rate is 0.0778 % (10 Dec)."""
+    use('NOT_COHERING')
+    return float(E) / (float(s_open(n)) - float(s_open(n + 1)))
+
 # limits (blueprint)
 LADDER_END = Blueprint(1 / float(K) - 1)          # 9.899 depths (step 13a)
 TURN = Blueprint(2 * (1 / float(K) - 1))          # 19.798 places, two per depth in 720 deg (16:30)

@@ -4,7 +4,8 @@ The vortex spiral's movement is the relational movement itself. It is present in
 discrete behaviours (relations + turns + joins + glow added up): in a relational framework that loses what holds it
 together.
 
-What the exact results (1/alpha = 137.035999198; proton/electron = 1836.152674) say the movement is:
+What the exact results (1/alpha = 137.035999198; proton/electron = 1836.152674, which this code gives as
+1836.152671) say the movement is:
   1. It turns in three parts, 120 degrees apart, turned together by the twist t (2/9, less its small departure).
   2. It leans at the edge of coherence: lean^2 = 1/2 - 0.2411481 * E * pull, so r = sqrt(2 (1/lean^2 - 1)) ~ sqrt 2.
   3. THE EXACT CONVERSION: the movement gives amplitudes  a_i = 1 + r cos(t + phi_i),  phi = 0, -120, +120 degrees.
@@ -17,7 +18,7 @@ from math import sqrt, cos, pi
 from .constants import E, PULL, S_CHANCE, EPS
 from .rules import use
 
-TWIST = 0.2222209462          # step 39 (2/9 less 0.459 * E * pull)
+TWIST = 0.2222209462          # step 39 (2/9 less 0.459 * E * pull). The 0.459 is recorded, not derived (README)
 PHASES = (0.0, -2 * pi / 3, 2 * pi / 3)
 
 

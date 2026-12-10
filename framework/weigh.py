@@ -99,7 +99,7 @@ class Weigher:
         use('MOVEMENT')
         return radius(), TWIST, 0.0
 
-    def releases(self, structure, turns_too=False, layer=True):
+    def releases(self, structure, turns_too=False, layer=True, split='depth', leads=False):
         """What leaves when the structure acts, as a share of W breaks alone.
         Every join is an act and creates E, and one end of its twist, E/2, is released (R0308; the parent connects as well). The joins are taken from the classes, not counted here:
           - the two sides of every cut (a place with both sides), joiners not being special;
@@ -108,9 +108,12 @@ class Weigher:
           - if turns_too: the joined pylons' held turns as joins as well (their joint is also a relation of span 1, so
             this may count it twice: both computed).
         Every orphan cut releases the held ends (E/2) of the places cut off (R1300). If layer: the layer's rate ε₂ once
-        per atom (one layer out)."""
+        per atom (one layer out).
+        split (10 Dec): how much of a relation's twist leaves. 'depth': by the join's own depth-weighted split
+        (`structure.relations_leaving()`: d / (d + 1) at foundation depth d). 'flat': one half for every join, as before;
+        kept for comparison. A cut's two sides are of equal depth, so half leaves either way."""
         from collections import Counter
-        from .constants import E, EPS2
+        from .constants import E, EPS2, rate_joined
         from .pylons import parts
         use('ONE_JOIN_ONE_ACT'); use('TWIST_SPLIT'); use('ORPHAN'); use('JOIN_RULE'); use('PYLON_STRENGTH')
         Ev = float(E)
@@ -121,19 +124,44 @@ class Weigher:
         sides = sum(1 for p, c in Counter(n.place for n in structure.neutrons).items() if c >= 2 and p in front)
         joins = sides + structure.relations_held() + (structure.turns if turns_too else 0)
         share = joins * 1.5 * Ev
+        if split == 'depth':                     # the relations' leaving ends by depth, in place of the flat half
+            share += (structure.relations_leaving() - 0.5 * structure.relations_held()) * Ev
+        elif split != 'flat':
+            raise KeyError(split)
         for d, nodes in pl[1:]:
             share += 0.5 * Ev * len({n.place for n in nodes})
         if layer:
-            share += float(EPS2)
+            # ONE STROKE ALONE (10 Dec): the layer's rate ε₂ is the proton's rate, one more joined at FOUR strokes, taken one
+            # layer out. One stroke is not four: it takes the rate of one more joined at one stroke, once.
+            # READING, adopted after seeing that H-2 lacks 0.0768 % where this rate is 0.0778 %; one atom, not exact.
+            share += rate_joined(1) if len(structure.neutrons) == 1 else float(EPS2)
+        if leads:
+            share += self.leads(structure)
         return share
 
-    def mass_released(self, structure, turns_too=False, layer=True):
+    def leads(self, structure):
+        """LEADS, NOT IN THE REPORTED RESULT (10 Dec). Two readings found by grouping the atoms that were left over; each
+        rests on two atoms. Returned as a change to the share that leaves:
+          - the bubble closes (`pylons.closes`): one more joined, ε, once for the atom (C-12, O-16);
+          - a stroke left alone on a single whole cut (`pylons.lone_stroke_on_one_cut`) takes the rate of one more joined
+            at one stroke on its two units of weight, as one stroke alone does, in place of the layer (Li-6, Li-7)."""
+        from .constants import EPS, EPS2, rate_joined
+        from .pylons import closes, lone_stroke_on_one_cut
+        W = 2 * len(structure.neutrons) + structure.turns
+        change = 0.0
+        if closes(structure):
+            change += float(EPS) / W
+        if lone_stroke_on_one_cut(structure):
+            change -= 2 * (float(EPS2) - rate_joined(1)) / W
+        return change
+
+    def mass_released(self, structure, turns_too=False, layer=True, split='depth', leads=False):
         """The mass with what leaves taken off (electron units).
         FIX (9 Dec): the releases are shares of W breaks alone. Taking them off W m_p + x m_e counted the missing instantiations twice: He-4 came out exactly one
         electron share (0.0272 %) light. The base is W breaks alone, W (m_p + m_e)."""
         m, v = self.mass(structure)
         base = v * (self.m_p + self.m_e)
-        return base * (1 - self.releases(structure, turns_too, layer)), v
+        return base * (1 - self.releases(structure, turns_too, layer, split, leads)), v
 
     def mass(self, structure):
         """The mass from what is derived, in electron units: weight of nodes (through the actualisation depth, each node

@@ -74,7 +74,7 @@ def mass_in_electrons(symbol, W):
 
 
 def lasting_forms(xmax=30):
-    """The lasting forms of the table: [(name, x, W)] with W >= 2x."""
+    """The lasting forms of the table: [(name, x, W)] with W >= 2x. That leaves out H-1 (the unit) and He-3."""
     import csv, os
     here = os.path.dirname(os.path.abspath(__file__))
     out = []

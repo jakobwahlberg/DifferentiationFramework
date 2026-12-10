@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One break, a film</title>
+<meta name="claude:search" content="A short animated film of the Differentiation framework with captions: a sphere of directions gets a patch called k, the movement leans and twists into the proton, and bubbles stack into a spiral that becomes every atom up to zinc. It plays by itself; tap to pause, or jump to the constant, the proton or the atom. A dark, glassy 3D animation rather than charts.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* layout idea: one dark stage that fills the screen; the picture moves, one caption at a time sits under it */
+:root{color-scheme:dark;--bg:#0b0e1f;--ink:#eef0fa;--muted:#a3acc8;--line:#2a3156;--teal:#2cc4b2;--amber:#ffb53d;--coral:#ff7a63;--indigo:#8795ff;
+--display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--body);overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+p,h1{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{height:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+.hud{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.hud .chap{font:600 12px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hud .tag{text-align:right;transition:opacity .4s}
+.hud .tag b{display:block;font:600 34px/1 var(--display)}
+.hud .tag span{display:block;font-size:13px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+#film{flex:1;min-height:0;width:100%;display:block;touch-action:manipulation;cursor:pointer}
+.cap{min-height:104px;padding:4px 20px 0;display:flex;align-items:flex-start;justify-content:center}
+.cap p{font:600 19px/1.32 var(--body);text-align:center;text-wrap:balance;max-width:30ch;transition:opacity .35s}
+.bar{padding:6px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.prog{height:14px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.prog div{height:4px;border-radius:2px;background:var(--line);width:100%;position:relative;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:2px}
+.btns{display:flex;gap:8px}
+.btns button{flex:1;min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font:600 14px var(--display);cursor:pointer}
+.btns button.on{border-color:var(--ink)}
+.btns #pp{flex:0 0 84px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.end{position:absolute;inset:0 0 150px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 24px;opacity:0;pointer-events:none;transition:opacity .6s}
+.end.on{opacity:1}
+.end h1{font:600 26px/1.2 var(--display);text-wrap:balance}
+.end .n{font:600 22px/1.25 var(--display)}
+.end small{font-size:13px;color:var(--muted);max-width:34ch}
+.end a{color:var(--muted)}
+</style>
+<div class="stage">
+  <div class="hud"><span class="chap" id="chap">1 · The constant</span><div class="tag" id="tag" style="opacity:0"><b id="tname"></b><span id="tsub"></span><span id="tmass"></span></div></div>
+  <canvas id="film" aria-label="Animated film of the framework: a sphere of directions, a leaning arrow, and a spiral stack of bubbles"></canvas>
+  <div class="cap" aria-live="polite"><p id="cap">Start with a whole: every direction there is.</p></div>
+  <div class="bar">
+    <div class="prog" id="prog"><div><i id="progi" style="width:0"></i></div></div>
+    <div class="btns"><button type="button" id="pp">Pause</button><button type="button" data-t="0">Constant</button><button type="button" data-t="46">Proton</button><button type="button" data-t="92">Atom</button></div>
+  </div>
+  <div class="end" id="end">
+    <h1>All from one kind of break</h1>
+    <p class="n" style="color:var(--teal)" id="e1"></p><p class="n" style="color:var(--coral)" id="e2"></p><p class="n" style="color:var(--indigo)" id="e3"></p>
+    <small id="e4"></small>
+    <small id="e5"></small>
+    <small>Drawn from the code in <a href="https://github.com/jakobwahlberg/DifferentiationFramework">DifferentiationFramework</a>. Every size and angle in the film is the one the code computes.</small>
+  </div>
+</div>
+<script>
+/* The framework's rules, ported line for line from framework/*.py of the repo. */
+const K = (1 - Math.sqrt(2 / 3)) / 2;
+const sOpen = n => (1 - Math.sqrt(n / (n + 2))) / 2;
+const S_CHANCE = 0.2411481;            // taken as recorded in constants.py
+const TWIST = 0.2222209462;            // taken as recorded in movement.py
+const END = 1 / K - 1;                 // 9.899 steps a node bears
+const LONE = (1 - 1 / Math.sqrt(3)) / 2; // 0.211325, the load of one turn
+const ME_U = 0.000548579909065;        // electron mass in u (measure.py)
+
+function theAct() {
+  let c = 0.0917, E = 0, pull = 0;
+  const passes = [];
+  for (let i = 0; i < 10000; i++) {
+    pull = K / (1 + (2 / 3) / (1 + E));
+    const En = Math.pow(c / (4 * Math.PI), 2) / (1 + pull);
+    const cn = K - En;
+    passes.push({ c: cn, E: En, pull });
+    const done = Math.abs(cn - c) < 1e-18 && Math.abs(En - E) < 1e-18;
+    c = cn; E = En;
+    if (done) break;
+  }
+  return { c, E, pull, passes, invAlpha: 4 * Math.PI / c };
+}
+
+function movement(act) {
+  const lean2 = 0.5 - S_CHANCE * act.E * act.pull;
+  const r = Math.sqrt(2 * (1 / lean2 - 1));
+  const phases = [0, -2 * Math.PI / 3, 2 * Math.PI / 3];
+  const amps = phases.map(ph => 1 + r * Math.cos(TWIST + ph));
+  const sq = amps.map(a => a * a);
+  const tot = sq[0] + sq[1] + sq[2];
+  return { lean2, r, amps, sq, tot, shares: sq.map(v => v / tot) };
+}
+
+class Structure {
+  constructor(firstStrokeOnly) {
+    this.pylons = []; this.neutrons = []; this.turns = 0; this.jointOf = {}; this.joinsAt = {};
+    const p = this.newPylon(0);
+    this.frontDepth = 1;
+    this.put(p, 1, 1, firstStrokeOnly ? [0] : [0, 1]);
+  }
+  newPylon(D) { const p = { id: this.pylons.length + 1, D }; this.pylons.push(p); return p; }
+  put(p, step, depth, sides) {
+    for (const side of sides) this.neutrons.push({ place: p.id + ':' + step, pid: p.id, step, side, depth });
+  }
+  step(sides) {
+    let front = this.neutrons[0];
+    for (const n of this.neutrons) if (n.depth > front.depth) front = n;
+    this.frontDepth += 1;
+    this.put(this.pylons[front.pid - 1], front.step + 1, this.frontDepth, sides || [0, 1]);
+  }
+  halfStep() { this.step([0]); }
+  join(depth, D) {
+    const anchor = this.neutrons.find(n => n.depth === depth);
+    if (!anchor) throw new Error('no live neutron at that depth');
+    const p = this.newPylon(D);
+    this.jointOf[p.id] = anchor.place;
+    this.joinsAt[anchor.place] = (this.joinsAt[anchor.place] || 0) + 1;
+    for (let i = 1; i <= D; i++) this.put(p, i, depth + i, [0, 1]);
+    this.frontDepth = Math.max(this.frontDepth, depth + D);
+    this.turns += 1;
+  }
+  places() {
+    const out = new Map();
+    for (const n of this.neutrons) {
+      if (!out.has(n.place)) out.set(n.place, { place: n.place, pid: n.pid, step: n.step, depth: n.depth, sides: 0 });
+      out.get(n.place).sides += 1;
+    }
+    return out;
+  }
+  parent() {
+    const par = {};
+    for (const p of this.places().values()) {
+      par[p.place] = p.step > 1 ? p.pid + ':' + (p.step - 1) : (this.jointOf[p.pid] || null);
+    }
+    return par;
+  }
+  span(a, b, par) {
+    const up = p => { const o = {}; let d = 0; while (p) { o[p] = d; p = par[p]; d++; } return o; };
+    const ua = up(a), ub = up(b);
+    let best = null;
+    for (const c in ua) if (c in ub) { const v = ua[c] + ub[c]; if (best === null || v < best) best = v; }
+    return best;
+  }
+  /* parts: the configuration read at the act. A part more than 9.899 behind the front is cut off. */
+  parts() {
+    let nodes = this.neutrons.slice();
+    const out = [];
+    while (nodes.length) {
+      const front = Math.max(...nodes.map(n => n.depth));
+      const here = nodes.filter(n => front - n.depth <= END);
+      const rest = nodes.filter(n => front - n.depth > END);
+      const levels = {};
+      for (const n of here) (levels[n.depth] = levels[n.depth] || new Set()).add(n.pid + '/' + n.side);
+      let depth = 0;
+      for (const d in levels) depth += levels[d].size >= 2 ? 1 : 0.5;
+      out.push({ depth, nodes: here });
+      nodes = rest;
+    }
+    return out;
+  }
+  /* relations that hold: span 1 to 3 AND foundation at steps 0 to 3 from the front part's top */
+  relations() {
+    const pl = this.parts();
+    const frontTop = Math.min(...pl[0].nodes.map(n => n.depth));
+    const topStep = {};
+    for (const part of pl) for (const n of part.nodes) topStep[n.place] = n.depth - frontTop;
+    const ps = [...this.places().keys()], par = this.parent(), held = [];
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      const m = this.span(ps[i], ps[j], par);
+      if (m === null || !(1 / (m + 1) > LONE)) continue;
+      const s = Math.min(topStep[ps[i]], topStep[ps[j]]);
+      if (s < 0 || !(1 / (s + 1) > LONE)) continue;
+      held.push([ps[i], ps[j], m, s]);            // s: the foundation's step from the top; its depth is s + 1
+    }
+    return held;
+  }
+}
+
+function buildAtom(a) {
+  const s = new Structure(a.x === 1);
+  for (let i = 0; i < a.h - 1; i++) s.step();
+  for (const [j, D] of a.joins) s.join(j, D);
+  if (a.half && a.x > 1) s.halfStep();
+  return s;
+}
+
+function weigh(a, env) {
+  const s = buildAtom(a);
+  const parts = s.parts();
+  const frontPlaces = new Set(parts[0].nodes.map(n => n.place));
+  const places = [...s.places().values()];
+  const sides = places.filter(p => p.sides >= 2 && frontPlaces.has(p.place)).length;
+  const rel = s.relations();
+  let orph = 0;
+  for (const part of parts.slice(1)) orph += new Set(part.nodes.map(n => n.place)).size;
+  const terms = parts.map(p => ({ n: p.nodes.length, d: p.depth, v: p.nodes.length * p.nodes.length / p.depth }));
+  const v = terms.reduce((t, p) => t + p.v, 0) + s.turns;
+  const unit = env.mp + 1;
+  const base = v * unit;
+  const leaving = rel.reduce((t, r) => t + (r[3] + 1) / (r[3] + 2), 0);   // the twist of each relation splits by depth: d / (d + 1) leaves
+  const cutShare = sides * 1.5 * env.E;
+  const relShare = (rel.length + leaving) * env.E;
+  const joinShare = cutShare + relShare;
+  const orphShare = orph * 0.5 * env.E;
+  const oneStroke = s.neutrons.length === 1;                               // one stroke alone takes the rate at one stroke, not the layer
+  const layer = oneStroke ? env.rate1 : env.eps2;
+  const share = joinShare + orphShare + layer;
+  const pred = base * (1 - share);
+  const meas = a.m / ME_U;
+  // the two leads, not in the reported result
+  const whole = places.filter(p => p.sides >= 2).length, half = places.length - whole;
+  const closes = s.pylons.length === 1 && s.turns === 0 && half === 0 && whole >= 3 && 1 / whole > LONE;
+  const lone1 = whole === 1 && half === 1;
+  const leadChange = (closes ? env.eps / a.W : 0) - (lone1 ? 2 * (env.eps2 - env.rate1) / a.W : 0);
+  const predL = base * (1 - share - leadChange);
+  // depth of the act, from the top of the earliest pylon still active to the front
+  const front = Math.max(...s.neutrons.map(n => n.depth));
+  const active = new Set(s.neutrons.filter(n => front - n.depth <= END).map(n => n.pid));
+  const top = Math.min(...s.neutrons.filter(n => active.has(n.pid)).map(n => n.depth));
+  const lv = {};
+  for (const n of s.neutrons) if (n.depth >= top) (lv[n.depth] = lv[n.depth] || new Set()).add(n.pid + '/' + n.side);
+  let depth = 0; for (const d in lv) depth += lv[d].size >= 2 ? 1 : 0.5;
+  return { s, parts, places, frontPlaces, sides, rel, leaving, orph, terms, v, base, cutShare, relShare, joinShare, orphShare, layer, oneStroke, share,
+           pred, predU: pred * ME_U, meas, off: pred / meas - 1, closes, lone1, leadChange, predL, predLU: predL * ME_U, offL: predL / meas - 1, depth };
+}
+
+function environment() {
+  const act = theAct();
+  const s5 = sOpen(5);
+  const eps = act.E / (K - s5);
+  const eps2 = (K * K - act.c * act.c) / (K * K - K * s5);
+  const mov = movement(act);
+  const mp = 1 / (2 * mov.shares[2] * (1 + eps));
+  const rateJoined = n => act.E / (sOpen(n) - sOpen(n + 1));     // one more joined at n strokes; eps is this at four
+  return { act, s5, eps, eps2, mov, mp, E: act.E, c: act.c, pull: act.pull, rateJoined, rate1: rateJoined(1) };
+}
+
+</script>
+<script>
+const ATOMS = [["H-2",1,2,0,[],1,2.01410177784],["He-4",2,4,1,[],0,4.00260325413],["Li-6",3,6,1,[],1,6.0151228874],["Li-7",3,7,1,[[1,0]],1,7.016003434],["Be-9",4,9,1,[[1,1]],0,9.01218306],["B-10",5,10,2,[],1,10.012936862],["B-11",5,11,1,[[1,1]],1,11.009305167],["C-12",6,12,3,[],0,12],["C-13",6,13,1,[[1,2]],0,13.00335483534],["N-14",7,14,3,[],1,14.00307400425],["N-15",7,15,1,[[1,2]],1,15.0001088983],["O-16",8,16,4,[],0,15.9949146193],["O-17",8,17,1,[[1,3]],0,16.999131756],["O-18",8,18,1,[[1,0],[1,3]],0,17.9991596121],["F-19",9,19,1,[[1,3]],1,18.9984031621],["Ne-20",10,20,5,[],0,19.9924401753],["Ne-21",10,21,1,[[1,4]],0,20.99384669],["Ne-22",10,22,1,[[1,0],[1,4]],0,21.991385114],["Na-23",11,23,1,[[1,4]],1,22.989769282],["Mg-24",12,24,6,[],0,23.985041689],["Mg-25",12,25,1,[[1,5]],0,24.98583697],["Mg-26",12,26,1,[[1,0],[1,5]],0,25.98259297],["Al-27",13,27,1,[[1,5]],1,26.98153841],["Si-28",14,28,7,[],0,27.9769265344],["Si-29",14,29,1,[[1,6]],0,28.9764946643],["Si-30",14,30,1,[[1,0],[1,6]],0,29.973770137],["P-31",15,31,1,[[1,6]],1,30.9737619977],["S-32",16,32,8,[],0,31.9720711735],["S-33",16,33,1,[[1,7]],0,32.9714589086],["S-34",16,34,1,[[1,0],[1,7]],0,33.96786701],["S-36",16,36,1,[[1,0],[1,0],[1,0],[1,7]],0,35.96708069],["Cl-35",17,35,1,[[1,7]],1,34.96885269],["Cl-37",17,37,1,[[1,0],[1,0],[1,7]],1,36.96590257],["Ar-36",18,36,9,[],0,35.967545106],["Ar-38",18,38,1,[[1,0],[1,8]],0,37.9627321],["Ar-40",18,40,1,[[1,0],[1,0],[1,0],[1,8]],0,39.962383122],["K-39",19,39,1,[[1,8]],1,38.963706485],["K-41",19,41,1,[[1,0],[1,0],[1,8]],1,40.961825256],["Ca-40",20,40,10,[],0,39.962590851],["Ca-42",20,42,1,[[1,0],[1,9]],0,41.95861778],["Ca-43",20,43,1,[[1,0],[1,0],[1,9]],0,42.95876638],["Ca-44",20,44,1,[[1,0],[1,0],[1,0],[1,9]],0,43.9554815],["Ca-46",20,46,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,9]],0,45.9536877],["Ca-48",20,48,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,9]],0,47.952522654],["Sc-45",21,45,1,[[1,0],[1,0],[1,9]],1,44.9559071],["Ti-46",22,46,1,[[1,0],[1,10]],0,45.95262636],["Ti-47",22,47,1,[[1,0],[1,0],[1,10]],0,46.95175749],["Ti-48",22,48,1,[[1,0],[1,0],[1,0],[1,10]],0,47.94794068],["Ti-49",22,49,1,[[1,0],[1,0],[1,0],[1,0],[1,10]],0,48.94786439],["Ti-50",22,50,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,10]],0,49.94478562],["V-51",23,51,1,[[1,0],[1,0],[1,0],[1,0],[1,10]],1,50.94395766],["Cr-50",24,50,1,[[1,0],[1,11]],0,49.94604221],["Cr-52",24,52,1,[[1,0],[1,0],[1,0],[1,11]],0,51.94050471],["Cr-53",24,53,1,[[1,0],[1,0],[1,0],[1,0],[1,11]],0,52.9406463],["Cr-54",24,54,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,11]],0,53.93887736],["Mn-55",25,55,1,[[1,0],[1,0],[1,0],[1,0],[1,11]],1,54.93804304],["Fe-54",26,54,1,[[1,0],[1,12]],0,53.9396082],["Fe-56",26,56,1,[[1,0],[1,0],[1,0],[1,12]],0,55.93493554],["Fe-57",26,57,1,[[1,0],[1,0],[1,0],[1,0],[1,12]],0,56.93539195],["Fe-58",26,58,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,12]],0,57.9332736],["Co-59",27,59,1,[[1,0],[1,0],[1,0],[1,0],[1,12]],1,58.9331935],["Ni-58",28,58,1,[[1,0],[1,13]],0,57.9353417],["Ni-60",28,60,1,[[1,0],[1,0],[1,0],[1,13]],0,59.9307851],["Ni-61",28,61,1,[[1,0],[1,0],[1,0],[1,0],[1,13]],0,60.9310548],["Ni-62",28,62,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,13]],0,61.9283448],["Ni-64",28,64,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,13]],0,63.9279662],["Cu-63",29,63,1,[[1,0],[1,0],[1,0],[1,0],[1,13]],1,62.9295971],["Cu-65",29,65,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,13]],1,64.9277895],["Zn-64",30,64,1,[[1,0],[1,0],[1,0],[1,14]],0,63.9291418],["Zn-66",30,66,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,65.9260336],["Zn-67",30,67,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,66.9271274],["Zn-68",30,68,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,67.9248442],["Zn-70",30,70,1,[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,14]],0,69.9253192]].map(a => ({ name: a[0], x: a[1], W: a[2], h: a[3], joins: a[4], half: !!a[5], m: a[6] }));
+const ENV = environment();
+const RES = ATOMS.map(a => weigh(a, ENV));
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, q) => a + (b - a) * q;
+const ease = q => q * q * (3 - 2 * q);
+const seg = (T, a, b) => clamp((T - a) / (b - a));
+const es = (T, a, b) => ease(seg(T, a, b));
+const fmt = (v, d) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const TEAL = '#2cc4b2', AMBER = '#ffb53d', CORAL = '#ff7a63', INDIGO = '#8795ff', INK = '#eef0fa', MUTED = '#a3acc8', BG = '#0b0e1f';
+const END_T = 162;
+
+/* ---------- canvas and camera ---------- */
+const cv = $('film'), ctx = cv.getContext('2d');
+let W = 300, H = 400, DPR = 1, cx = 150, cy = 170, S = 100, az = 0, el = 0.5;
+function resize() { DPR = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); }
+function P(p) {                      // world (z up) to screen; z of the result points at the viewer
+  const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+  const x1 = p[0] * ca + p[1] * sa, y1 = -p[0] * sa + p[1] * ca, z1 = p[2];
+  return { x: cx + x1 * S, y: cy - (y1 * se + z1 * ce) * S, z: -y1 * ce + z1 * se };
+}
+const mul = (p, k) => [p[0] * k, p[1] * k, p[2] * k], add = (p, q) => [p[0] + q[0], p[1] + q[1], p[2] + q[2]];
+const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2], unit = p => mul(p, 1 / Math.sqrt(dot(p, p)));
+const dir = (pol, azi) => [Math.sin(pol) * Math.cos(azi), Math.sin(pol) * Math.sin(azi), Math.cos(pol)];
+function line3(a, b, col, w, alpha, dash) {
+  const p = P(a), q = P(b); ctx.save(); ctx.globalAlpha *= alpha; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); ctx.restore();
+}
+function arrow3(tip, col, w, alpha) {
+  const p = P([0, 0, 0]), q = P(tip), dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, hd = Math.min(11, L * 0.5);
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.strokeStyle = ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x - ux * hd * 0.6, q.y - uy * hd * 0.6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - ux * hd - uy * hd * 0.5, q.y - uy * hd + ux * hd * 0.5); ctx.lineTo(q.x - ux * hd + uy * hd * 0.5, q.y - uy * hd - ux * hd * 0.5); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function poly3(pts, col, w, alpha, close, fill) {
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.beginPath();
+  pts.forEach((p, i) => { const q = P(p); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); });
+  if (close) ctx.closePath();
+  if (fill) { ctx.fillStyle = col; ctx.fill(); } else { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+  ctx.restore();
+}
+function text(s, x, y, px, col, alpha, align, weight) {
+  if (alpha <= 0.01) return; ctx.save(); ctx.globalAlpha *= alpha; ctx.fillStyle = col; ctx.textAlign = align || 'center';
+  ctx.font = `${weight || 600} ${px}px Fredoka, "Trebuchet MS", sans-serif`; ctx.fillText(s, x, y); ctx.restore();
+}
+
+/* ---------- the geometry the code implies ---------- */
+const TK = Math.acos(1 - 2 * K);                    // the angle whose share of all directions is k (half rule)
+const BETA = Math.acos(1 / Math.sqrt(3));            // the three directions, from their shared centre line
+const LEGS = [0, 2 * Math.PI / 3, -2 * Math.PI / 3].map(a => dir(BETA, a));
+const UP = [0, 0, 1], BDIR = unit(add(LEGS[0], LEGS[1])), BAZ = Math.atan2(BDIR[1], BDIR[0]);
+const LEAN = Math.acos(Math.sqrt(ENV.mov.lean2));    // lean squared is the cosine squared: 45 degrees less a hair
+const VEND = dir(LEAN, TWIST), SH = LEGS.map(a => dot(VEND, a)), SHARE = SH.map(v => v * v);
+const PERP = LEGS.map(a => unit(add(UP, mul(a, -dot(UP, a)))));
+const SHCOL = [INK, AMBER, CORAL];
+
+/* ---------- the glass sphere, shaded pixel by pixel ---------- */
+const SP = 240, off = document.createElement('canvas'); off.width = off.height = SP;
+const octx = off.getContext('2d'), img = octx.createImageData(SP, SP);
+function paintSphere(o) {
+  const d = img.data, ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el), ck = Math.cos(TK);
+  const b0 = TK + o.lift, b1 = b0 + 0.05, cb0 = Math.cos(b0), cb1 = Math.cos(b1);
+  for (let j = 0, k = 0; j < SP; j++) for (let i = 0; i < SP; i++, k += 4) {
+    const X = (i + 0.5) / SP * 2 - 1, Y = 1 - (j + 0.5) / SP * 2, rr = X * X + Y * Y;
+    if (rr > 1) { d[k + 3] = 0; continue; }
+    const Z = Math.sqrt(1 - rr), y1 = Y * se - Z * ce, wz = Y * ce + Z * se;
+    const light = 0.3 + 0.7 * Math.max(0, -0.35 * X + 0.55 * Y + 0.76 * Z), rim = 1 - Z;
+    let r = 70 * light + 40 * rim, g = 92 * light + 60 * rim, b = 200 * light + 55 * rim, a = 0.22 + 0.55 * rim * rim;
+    if (o.sweep > 0 && wz > ck) {
+      const wx = X * ca - y1 * sa, wy = X * sa + y1 * ca;
+      let f = (Math.atan2(wy, wx) - BAZ) / (2 * Math.PI); f -= Math.floor(f);
+      if (f <= o.sweep) { const m = o.cap; r = lerp(r, 44 * (0.55 + 0.6 * light), m); g = lerp(g, 196 * (0.55 + 0.6 * light), m); b = lerp(b, 178 * (0.55 + 0.6 * light), m); a = lerp(a, 0.92, m); }
+    }
+    if (o.band > 0 && wz < cb0 && wz > cb1) { const m = o.band; r = lerp(r, 255, m); g = lerp(g, 181, m); b = lerp(b, 61, m); a = lerp(a, 0.95, m); }
+    d[k] = r; d[k + 1] = g; d[k + 2] = b; d[k + 3] = 255 * a * clamp((1 - rr) * SP / 5);
+  }
+  octx.putImageData(img, 0, 0);
+}
+
+/* ---------- acts 1 and 2: the sphere of directions ---------- */
+function sphereScene(T) {
+  cx = W / 2; cy = H * 0.44; S = Math.min(W * 0.4, H * 0.31); az = 0.75 + 0.1 * T; el = 0.5;
+  const all = 1 - seg(T, 91, 93), dim = T < 80 ? 1 : 1 - 0.82 * seg(T, 80, 81.5);
+  if (all <= 0) return;
+  ctx.save(); ctx.globalAlpha = all * dim;
+  const capA = T < 33 ? 0.85 : T < 46 ? lerp(0.85, 0.3, seg(T, 33, 35)) : lerp(0.3, 0.12, seg(T, 46, 48));
+  paintSphere({ sweep: es(T, 19, 24), cap: capA, band: seg(T, 26, 27.2) * (1 - seg(T, 31.5, 33)), lift: es(T, 28, 32) * 0.3 });
+  ctx.imageSmoothingEnabled = true; ctx.drawImage(off, cx - S, cy - S, 2 * S, 2 * S);
+
+  // the three directions of a break
+  LEGS.forEach((a, i) => { const g = es(T, 4 + i * 0.6, 6.4 + i * 0.6); if (!g) return;
+    line3(mul(a, -g), [0, 0, 0], INK, 1.2, 0.22); line3([0, 0, 0], mul(a, g), INK, 2, 0.85);
+    const q = P(mul(a, g)); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(q.x, q.y, 3.4, 0, 7); ctx.fill(); });
+  // equal among three, equal among two
+  const gn = es(T, 9, 11); if (gn) arrow3(mul(UP, 1.2 * gn), TEAL, 3, 1);
+  const gb = es(T, 14, 16) * (1 - seg(T, 44, 46.5)); if (gb) arrow3(mul(BDIR, 1.2 * gb), INK, 3, clamp(gb * 2));
+  const ga = es(T, 16, 18.5) * (1 - seg(T, 44, 46.5));
+  if (ga) poly3(Array.from({ length: 16 }, (_, i) => mul(dir(TK * ga * i / 15, BAZ), 1.01)), AMBER, 3, 1);
+  const tn = P(mul(UP, 1.2)), tb = P(mul(BDIR, 1.2));
+  text('equal among three', tn.x, tn.y - 10, 13, TEAL, seg(T, 10.5, 11.5) * (1 - seg(T, 25, 26.5)));
+  text('equal among two', tb.x, tb.y - 10, 13, INK, seg(T, 15.5, 16.5) * (1 - seg(T, 25, 26.5)));
+
+  // walking round in steps of c: two full turns
+  const beadsA = seg(T, 33.2, 34) * (1 - seg(T, 46, 47.5));
+  if (beadsA > 0) {
+    const n = Math.floor(lerp(0, 137.999, seg(T, 34, 41.5)));
+    for (let i = 0; i <= n; i++) {
+      const ph = i * ENV.c, lat = 0.5 * Math.sin(ph / 2), q = P(mul([Math.cos(lat) * Math.cos(ph), Math.cos(lat) * Math.sin(ph), Math.sin(lat)], 1.03));
+      ctx.globalAlpha = all * dim * beadsA * (q.z > 0 ? 1 : 0.22); ctx.fillStyle = i === n && n < 137 ? AMBER : TEAL;
+      ctx.beginPath(); ctx.arc(q.x, q.y, i === n && n < 137 ? 4.5 : 2.5, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = all * dim;
+  }
+
+  // act 2: the movement leans, swirls, twists
+  const va = seg(T, 46.5, 47.5);
+  if (va > 0) {
+    const lean = LEAN * es(T, 47.5, 51);
+    const vaz = T < 52 ? 1.2 : T < 59 ? lerp(1.2, 4 * Math.PI, es(T, 52, 58)) : TWIST * es(T, 59.5, 62.5);
+    const v = dir(lean, vaz), ringA = seg(T, 50.5, 52) * 0.75;
+    if (ringA) { const ring = Array.from({ length: 73 }, (_, i) => dir(LEAN, i * Math.PI / 36));
+      poly3(ring, CORAL, 1.4, ringA, true);
+      for (let i = 0; i < 72; i += 6) line3([0, 0, 0], ring[i], CORAL, 1, ringA * 0.25); }
+    if (T >= 52 && T < 59) { const n = 26; for (let i = 1; i < n; i++) { const a0 = vaz - i * 0.06, a1 = vaz - (i - 1) * 0.06; if (a0 < 1.2) break; line3(dir(LEAN, a0), dir(LEAN, a1), CORAL, 3, 0.8 * (1 - i / n)); } }
+    const tw = seg(T, 59.5, 60);
+    if (tw) { const n = 12, arc = Array.from({ length: n + 1 }, (_, i) => dir(LEAN, vaz * i / n)); poly3(arc, AMBER, 4, tw);
+      line3(dir(LEAN - 0.06, 0), dir(LEAN + 0.06, 0), AMBER, 2, tw); const q = P(dir(LEAN + 0.16, TWIST / 2)); text('twist', q.x, q.y + 4, 13, AMBER, seg(T, 61, 62) * (1 - seg(T, 71, 72.5))); }
+    // shadows on the three directions, and their squares
+    for (let i = 0; i < 3; i++) {
+      const g = es(T, 64 + i * 2, 65.6 + i * 2); if (!g) continue;
+      const foot = mul(LEGS[i], SH[i]), sq = es(T, 72 + i, 73.5 + i);
+      if (sq) poly3([[0, 0, 0], foot, add(foot, mul(PERP[i], SH[i] * sq)), mul(PERP[i], SH[i] * sq)], SHCOL[i], 0, 0.3, true, true);
+      line3(VEND, add(VEND, mul(add(foot, mul(VEND, -1)), g)), INK, 1.2, 0.6, [3, 4]);
+      line3([0, 0, 0], mul(foot, g), SHCOL[i], 5, 1);
+      if (i === 2) { const q = P(foot), pulse = 7 + 3 * Math.sin(T * 5); ctx.strokeStyle = CORAL; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q.x, q.y, pulse, 0, 7); ctx.stroke(); }
+      const lq = P(mul(LEGS[i], 1.16)), sh = SHARE[i];
+      text(sh > 0.01 ? fmt(100 * sh, 1) + ' %' : fmt(100 * sh, 3) + ' %', lq.x, lq.y + 4, 15, SHCOL[i], seg(T, 73 + i, 74 + i));
+    }
+    arrow3(v, CORAL, 4, va);
+    const lq = P(dir(LEAN / 2, vaz)); text('leans halfway over', lq.x + 62, lq.y - 6, 13, CORAL, seg(T, 49, 50) * (1 - seg(T, 51.5, 52.5)));
+  }
+  ctx.restore();
+
+  // the readout under the sphere
+  const ry = cy + S + 44; ctx.save(); ctx.globalAlpha = all;
+  text(`k = ${fmt(100 * K, 1)} % of the whole`, cx, ry, 21, TEAL, seg(T, 23.5, 24.5) * (1 - seg(T, 26, 27)));
+  text('k = c + E', cx, ry, 24, INK, seg(T, 27, 28) * (1 - seg(T, 32.5, 33.3)));
+  text(`E is 1 part in ${fmt(K / ENV.E, 0)} of k, drawn thicker here`, cx, ry + 22, 13, AMBER, seg(T, 28, 29) * (1 - seg(T, 32.5, 33.3)));
+  if (T > 33.6 && T < 47) { const n = Math.floor(lerp(0, 137.999, seg(T, 34, 41.5))), done = T > 41.6;
+    text(done ? fmt(ENV.act.invAlpha, 3) : String(n), cx, ry + 6, done ? 40 : 34, TEAL, 1 - seg(T, 45.5, 46.8));
+    text(done ? 'steps of c in two full turns' : 'steps of c', cx, ry + 28, 13, MUTED, 1 - seg(T, 45.5, 46.8)); }
+  text('three shares of the whole', cx, ry + 6, 15, MUTED, seg(T, 75, 76) * (1 - seg(T, 79.5, 80.5)));
+  ctx.restore();
+
+  // the proton, counted in electrons
+  if (T > 80.5) {
+    const n = Math.floor(1836 * es(T, 81.5, 88.5)), Rd = S * 0.92, a = all * seg(T, 80.5, 81.2);
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = CORAL;
+    for (let i = 0; i < n; i++) { const r = Rd * Math.sqrt((i + 0.5) / 1836), t = i * 2.399963; ctx.beginPath(); ctx.arc(cx + r * Math.cos(t), cy + r * Math.sin(t), 1.9, 0, 7); ctx.fill(); }
+    ctx.restore(); ctx.save(); ctx.globalAlpha = all;
+    text(n >= 1836 ? fmt(ENV.mp, 2) : fmt(n, 0), cx, ry + 6, 40, CORAL, seg(T, 81, 81.8));
+    text('electrons in one proton', cx, ry + 28, 13, MUTED, seg(T, 81, 81.8)); ctx.restore();
+  }
+}
+
+/* ---------- act 3: bubbles stack into atoms ---------- */
+const SLOTS = 15, TH = Math.acos(-2 / 3), RH = 3 * Math.sqrt(3) / 10, HH = 1 / Math.sqrt(10);   // the spiral of bubbles that each rest on the last three
+function stateOf(r) {
+  const slots = Array.from({ length: SLOTS }, () => ({ p: 0, two: 1, col: 0, front: 1 })), depthOf = {};
+  for (const pl of r.places) { depthOf[pl.place] = pl.depth; slots[pl.depth - 1] = { p: 1, two: pl.sides >= 2 ? 1 : 0, col: pl.pid === 1 ? 0 : 1, front: r.frontPlaces.has(pl.place) ? 1 : 0 }; }
+  const arcs = {}; for (const [a, b] of r.rel) arcs[depthOf[a] + '-' + depthOf[b]] = 1;
+  return { slots, arcs, rings: r.s.turns, maxD: Math.max(...r.places.map(p => p.depth)) };
+}
+const EMPTY = { slots: Array.from({ length: SLOTS }, () => ({ p: 0, two: 1, col: 0, front: 1 })), arcs: {}, rings: 0, maxD: 1 };
+const STATES = RES.map(stateOf), ARCKEYS = [...new Set(STATES.flatMap(s => Object.keys(s.arcs)))];
+const idx = n => ATOMS.findIndex(a => a.name === n), NE22 = idx('Ne-22');
+const SEQ = ['H-2', 'He-4', 'Li-6', 'B-10', 'C-12', 'N-14', 'O-16', 'Ne-20', 'Ne-21', 'Ne-22'].map(idx), AT = [93.3, 96.3, 100, 101.6, 103.2, 104.8, 106.4, 108, 110.5, 113];
+for (let i = NE22 + 1; i < ATOMS.length; i++) { SEQ.push(i); AT.push(125 + (i - NE22 - 1) * 0.5); }
+const T_ORPH = AT[SEQ.indexOf(idx('Sc-45'))];
+function stackAt(T) {
+  let k = 0; while (k + 1 < AT.length && AT[k + 1] <= T) k++;
+  const gap = k + 1 < AT.length ? AT[k + 1] - AT[k] : 1.5;
+  return { prev: k > 0 ? STATES[SEQ[k - 1]] : EMPTY, cur: STATES[SEQ[k]], q: ease(clamp((T - AT[k]) / Math.min(1.4, gap * 0.85))), atom: SEQ[k] };
+}
+function mix(c0, c1, q) { return `rgb(${Math.round(lerp(c0[0], c1[0], q))},${Math.round(lerp(c0[1], c1[1], q))},${Math.round(lerp(c0[2], c1[2], q))})`; }
+function stackScene(T) {
+  const a0 = seg(T, 92, 93.5) * (T > 152 ? lerp(1, 0.16, seg(T, 152, 153.5)) : 1); if (a0 <= 0) return;
+  const { prev, cur, q } = stackAt(T), L = f => lerp(f(prev), f(cur), q);
+  const maxD = L(s => s.maxD), span = (maxD - 1) * HH;
+  const lift = 0.75 * (1 - L(s => s.slots[0].front));
+  cx = W / 2; cy = H * 0.55 + lift * 0.5 * Math.min(W * 0.3, H * 0.66 / (2 + span + lift)); S = Math.min(W * 0.3, H * 0.66 / (2 + span + lift)); az = 0.45 * T; el = 0.3;
+  const items = [];
+  for (let i = 0; i < SLOTS; i++) {
+    const A = prev.slots[i], B = cur.slots[i], p = lerp(A.p, B.p, q); if (p < 0.01) continue;
+    const pick = k => lerp(A.p ? A[k] : B[k], B.p ? B[k] : A[k], q), front = pick('front');
+    const w = [RH * Math.cos(i * TH), RH * Math.sin(i * TH), -i * HH + span / 2 + (1 - front) * 0.75];
+    items.push({ i, p, two: pick('two'), col: pick('col'), front, w, s: P(w) });
+  }
+  const by = {}; items.forEach(it => by[it.i] = it);
+  const flash = T > 116 && T < 121 ? lerp(-2, maxD + 2, seg(T, 116.3, 119)) : null;
+  ctx.save(); ctx.globalAlpha = a0;
+  const rings = L(s => s.rings), top = by[0], se = Math.sin(el);
+  const ringArc = (from, to) => { for (let k = 0; k < 10; k++) { const v = clamp(rings - k); if (!v || !top) continue; const rx = S * (0.62 + k * 0.075); ctx.globalAlpha = a0 * v * (0.4 + 0.6 * top.front); ctx.strokeStyle = AMBER; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.ellipse(top.s.x, top.s.y, rx, rx * se, 0, from, to); ctx.stroke(); } ctx.globalAlpha = a0; };
+  ringArc(Math.PI, 2 * Math.PI);                                   // the far half of each held turn, behind the bubbles
+  items.slice().sort((u, v) => u.s.z - v.s.z).forEach(it => {
+    const r = S * 0.5 * (0.35 + 0.65 * it.p), x = it.s.x, y = it.s.y, ghost = 1 - it.front;
+    const base = mix(mix([214, 222, 255], [135, 149, 255], it.col).match(/\d+/g).map(Number), [150, 158, 190], ghost * 0.7);
+    const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.45, r * 0.08, x, y, r);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, base); g.addColorStop(1, mix(base.match(/\d+/g).map(Number), [11, 14, 31], 0.62));
+    ctx.fillStyle = g; const al = a0 * it.p * lerp(0.92, 0.6, ghost);
+    ctx.globalAlpha = al; ctx.beginPath(); ctx.arc(x, y, r, Math.PI, 2 * Math.PI); ctx.ellipse(x, y, r, r * se, 0, 0, Math.PI); ctx.closePath(); ctx.fill();   // the upper side of the cut
+    if (it.two > 0.01) { ctx.globalAlpha = al * it.two; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI); ctx.ellipse(x, y, r, r * se, 0, Math.PI, 0, true); ctx.closePath(); ctx.fill(); }   // the lower side
+    ctx.globalAlpha = al; ctx.strokeStyle = BG; ctx.lineWidth = Math.max(1.5, r * 0.07); ctx.beginPath(); ctx.ellipse(x, y, r, r * se, 0, 0, Math.PI); ctx.stroke();   // the cut itself
+    if (flash !== null) { const b = Math.exp(-Math.pow(it.i + 1 - flash, 2) / 1.6); if (b > 0.02) { ctx.globalAlpha = a0 * b * 0.85; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r * (1 + 0.25 * b), 0, 7); ctx.fill(); } }
+  });
+  ringArc(0, Math.PI);                                              // the near half, in front
+  ctx.globalAlpha = a0;
+  for (const k of ARCKEYS) {                                        // relations that hold: the contacts between a cut and the three before it
+    const v = lerp(prev.arcs[k] ? 1 : 0, cur.arcs[k] ? 1 : 0, q); if (v < 0.02) continue;
+    const [a, b] = k.split('-').map(Number), u = by[a - 1], w = by[b - 1]; if (!u || !w) continue;
+    ctx.globalAlpha = a0 * v * 0.8; ctx.strokeStyle = TEAL; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(u.s.x, u.s.y); ctx.lineTo(w.s.x, w.s.y); ctx.stroke();
+  }
+  const cut = items.filter(it => it.front < 0.5);
+  if (cut.length) { const lo = Math.max(...cut.map(it => it.s.y)), firstFront = items.find(it => it.front >= 0.5), yy = firstFront ? (lo + firstFront.s.y) / 2 + S * 0.1 : lo + S * 0.5, a = clamp(cut.length ? 1 - L(s => s.slots[0].front) : 0);
+    ctx.globalAlpha = a0 * a; ctx.setLineDash([4, 5]); ctx.strokeStyle = MUTED; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx - S * 1.3, yy); ctx.lineTo(cx + S * 1.3, yy); ctx.stroke(); ctx.setLineDash([]);
+    text('cut off', cx + S * 1.3, yy - 6, 13, MUTED, 1, 'right'); }
+  if (T > 119 && T < 123.5) {                                       // the little that leaves when it acts
+    const g = seg(T, 119.2, 123), n = 34;
+    for (let k = 0; k < n; k++) { const t = k * 2.399963, rr = S * (0.7 + 2.4 * g) * (0.8 + 0.4 * ((k * 7) % 5) / 5); ctx.globalAlpha = a0 * (1 - g) * 0.9; ctx.fillStyle = AMBER; ctx.beginPath(); ctx.arc(cx + rr * Math.cos(t), cy + (k / n - 0.5) * span * S + rr * 0.6 * Math.sin(t), 3, 0, 7); ctx.fill(); }
+  }
+  ctx.restore();
+}
+
+/* ---------- captions, tags, timeline ---------- */
+const CAPS = [
+  [0, 'Start with a whole: every direction there is.'], [4, 'A break has three directions.'], [9, 'One way of pointing is equal among all three.'], [14, 'Another is equal among only two.'],
+  [19, 'Sweep the gap between them all the way round. The patch it covers is k.'], [26, 'When the break acts, k splits. Nearly all of it is c. A thin rim, E, is let go.'],
+  [33, 'Now walk around in steps of c. The movement only closes after two full turns.'], [41.6, '137 steps and a little more. That count is the constant.'],
+  [46, 'Next, the proton. The movement leans away from the centre line, halfway over.'], [52, 'It swirls around the centre line like a vortex.'],
+  [59, 'It comes to rest a small twist round from the first direction: about two ninths of a radian.'], [64, 'Each of the three directions catches a shadow of it. The third shadow is almost nothing.'],
+  [72, 'Square each shadow and you have its share of the whole.'], [80, 'The speck is the electron. Half of the whole, trimmed by a small rate, holds 1,836 of them. That is the proton.'],
+  [92, 'Now an atom. It starts with one break. One stroke alone is hydrogen-2.'], [96, 'A second stroke joins it: a cut with two sides, two nodes. That is helium-4.'],
+  [99.5, 'The front goes deeper, cut by cut. Each new cut rests on the last three, so the stack winds into a spiral.'], [105.2, 'The deeper a cut rests, the more of its twist leaves when it joins.'],
+  [110, 'A second break can join on below the first. Each join leaves a held turn: an amber ring.'], [116, 'When the front stops, the whole acts at once. Each node counts 2 and each held turn 1: weight 22.'],
+  [120.2, 'Weigh 22 breaks, each a proton and an electron, and take off the little that leaves. That is neon-22.'], [125, 'Keep going and every atom comes by, built and weighed the same way.'],
+  [T_ORPH - 0.3, 'A node can bear 9.9 steps. Past that, the top is cut off and carried along.'], [T_ORPH + 7.5, 'All the way to zinc: 73 atoms from one kind of break.'], [152, ''],
+];
+let T = 0, playing = false, last = 0, capShown = -1, tagShown = -2;
+const capEl = $('cap'), chapEl = $('chap'), tagEl = $('tag'), jumpBtns = [...document.querySelectorAll('.btns button[data-t]')];
+function swapCaption(i) {
+  capShown = i; capEl.style.opacity = 0;
+  setTimeout(() => { if (capShown === i) { capEl.textContent = CAPS[i][1]; capEl.style.opacity = 1; } }, 180);
+}
+function hud() {
+  let i = 0; while (i + 1 < CAPS.length && CAPS[i + 1][0] <= T) i++;
+  if (i !== capShown) swapCaption(i);
+  const ch = T < 46 ? 0 : T < 92 ? 1 : 2;
+  chapEl.textContent = ['1 · The constant', '2 · The proton', '3 · The atom'][ch];
+  jumpBtns.forEach((b, k) => b.classList.toggle('on', k === ch));
+  const show = T >= 93.8 && T < 152; tagEl.style.opacity = show ? 1 : 0;
+  if (show) { const a = stackAt(T).atom; if (a !== tagShown || true) { tagShown = a; const at = ATOMS[a], r = RES[a];
+    $('tname').textContent = at.name; $('tsub').textContent = `${at.x} protons · weight ${at.W}`;
+    $('tmass').textContent = T >= 120.2 ? `calculated ${r.predU.toFixed(4)} · measured ${at.m.toFixed(4)}` : ''; } }
+  $('end').classList.toggle('on', T >= 153);
+  $('progi').style.width = (100 * T / END_T) + '%';
+}
+function draw() { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H); if (T < 93.2) sphereScene(T); if (T >= 92) stackScene(T); hud(); }
+function setPlaying(on) { playing = on; $('pp').textContent = on ? 'Pause' : T >= END_T - 0.05 ? 'Replay' : 'Play'; if (on) { last = 0; requestAnimationFrame(tick); } }
+function tick(now) { if (!playing) return; const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now; T = Math.min(END_T, T + dt); draw(); if (T >= END_T) setPlaying(false); else requestAnimationFrame(tick); }
+function seek(t) { T = clamp(t, 0, END_T); draw(); if (!playing) $('pp').textContent = T >= END_T - 0.05 ? 'Replay' : 'Play'; }
+function toggle() { if (!playing && T >= END_T - 0.05) T = 0; setPlaying(!playing); }
+$('pp').addEventListener('click', toggle); cv.addEventListener('click', toggle);
+jumpBtns.forEach(b => b.addEventListener('click', () => { seek(+b.dataset.t); if (!playing) setPlaying(true); }));
+const prog = $('prog'), scrubTo = ev => { const box = prog.getBoundingClientRect(); seek((ev.clientX - box.left) / box.width * END_T); };
+prog.addEventListener('pointerdown', ev => { prog.setPointerCapture(ev.pointerId); scrubTo(ev); });
+prog.addEventListener('pointermove', ev => { if (ev.buttons) scrubTo(ev); });
+(function endCard() {
+  const c0 = RES.filter(r => Math.abs(r.off) <= 1e-4).length, c1 = RES.filter(r => Math.abs(r.off) <= 2e-4).length;
+  $('e1').textContent = `The constant: ${fmt(ENV.act.invAlpha, 3)}`; $('e2').textContent = `The proton: ${fmt(ENV.mp, 2)} electrons`; $('e3').textContent = `${ATOMS.length} atoms, up to zinc-70`;
+  $('e4').textContent = `${c1} of the ${ATOMS.length} calculated masses land within 0.02 % of the measured ones, ${c0} within 0.01 %.`;
+  const worst = RES.reduce((m, r, i) => Math.abs(r.off) > Math.abs(RES[m].off) ? i : m, 0);
+  $('e5').textContent = `Furthest off: ${ATOMS[worst].name}, ${(100 * RES[worst].off).toFixed(2)} %. The smallest atoms are still open.`;
+})();
+window.addEventListener('resize', () => { resize(); draw(); });
+resize(); draw();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { seek(24.5); } else setPlaying(true);
+</script>
+</body>
+</html>
